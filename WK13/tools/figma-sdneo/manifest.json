@@ -1,0 +1,9 @@
+{
+  "name": "Noto Sans KR → Apple SD Gothic Neo",
+  "id": "ips-noto-to-apple-sd-gothic-neo",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
