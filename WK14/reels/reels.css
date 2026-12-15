@@ -120,3 +120,5 @@ html.embed .status,html.embed .homebar{display:none}
 html.embed.framed .phone{--top:54px}
 html.embed.framed .status,html.embed.framed .homebar{display:block}
 .tabbar .t{cursor:pointer}
+/* 앱 안에서는 앱(WK14/proto)이 어두운 유리 탭 막대를 위에 띄우므로 이 화면의 탭 막대는 감춘다 */
+html.embed .tabbar{display:none}

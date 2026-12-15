@@ -47,8 +47,12 @@ img{-webkit-user-drag:none;user-select:none}
   background:linear-gradient(#fff 55%,rgba(255,255,255,0))}
 .top h1{position:absolute;left:0;right:0;text-align:center;font-size:16px;font-weight:600;pointer-events:none}
 .top .r{display:flex;gap:8px;margin-left:auto}
+/* 동그란 유리 단추: WK14/proto 탭 막대와 같은 리퀴드 글래스(반투명 흰색 + 흐림·채도 + 가장자리 빛), 누르면 살짝 커진다 */
 .circ{position:relative;z-index:1;display:grid;place-items:center;width:45px;height:45px;border-radius:50%;
-  background:rgba(255,255,255,.86);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.04);backdrop-filter:blur(14px) saturate(1.9) brightness(1.04);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),inset 1.5px 1.5px 1px -1px #fff,inset -1px -1.5px 1px -1px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.1);
+  transition:scale .35s cubic-bezier(.3,1.3,.5,1)}
+.circ:active{scale:1.08}
 
 /* 칩, 컬렉션, 제목 */
 .chips{display:flex;gap:6px;padding:0 16px;overflow-x:auto;scrollbar-width:none}

@@ -25,11 +25,26 @@ img{-webkit-user-drag:none;user-select:none}
 
 /* 폰. PC(폭 500 넘음)는 html.framed: 402x874 틀, 상태 막대 보임. 폰에서는 화면 가득 */
 .phone{position:relative;width:100vw;height:100vh;height:100dvh;background:#fff;overflow:hidden;--top:var(--sat,0px)}
-:root{--tab:83px}
+:root{--tab:92px;
+  --spring:cubic-bezier(.3,1.3,.5,1);
+  /* 유리(밝은): 뒤를 흐리고 채도를 올린 반투명 흰색 + 가장자리 빛(안쪽 그림자) + 옅은 바깥 그림자 */
+  --g-bg:rgba(255,255,255,.8);
+  --g-bf:blur(14px) saturate(1.9) brightness(1.04);
+  --g-sh:inset 0 0 0 .5px rgba(255,255,255,.9),inset 1.5px 1.5px 1px -1px rgba(255,255,255,1),inset -1px -1.5px 1px -1px rgba(0,0,0,.08),
+    0 0 0 .5px rgba(0,0,0,.06),0 8px 26px rgba(0,0,0,.12);
+  --g-pill:rgba(0,0,0,.075);--g-pill-press:rgba(0,0,0,.11);
+  /* 유리(어두운): 릴스 위 */
+  --gd-bg:rgba(30,30,32,.5);
+  --gd-bf:blur(16px) saturate(1.6) brightness(.9);
+  --gd-sh:inset 0 0 0 .5px rgba(255,255,255,.16),inset 1.5px 1.5px 1px -1px rgba(255,255,255,.35),inset -1px -1.5px 1px -1px rgba(255,255,255,.12),
+    0 8px 26px rgba(0,0,0,.35)}
+/* 크롬 계열만: 가장자리가 뒤 화면을 굴절시킨다(SVG 필터 #lens). 사파리는 흐림만 */
+html.lens .tabbar:not(.dk){--g-bf:url(#lens) blur(14px) saturate(1.9) brightness(1.04)}
+html.lens .tabbar.dk{--g-bf:url(#lens) blur(16px) saturate(1.6) brightness(.9)}
 html.framed .phone{width:402px;height:874px;max-height:calc(100vh - 70px);border-radius:44px;box-shadow:0 20px 60px rgba(0,0,0,.18);--top:54px}
 html:not(.framed) body{display:block}
 html:not(.framed) .mode{position:fixed;right:10px;bottom:calc(var(--tab) + 10px);transform:scale(.8);transform-origin:100% 100%;box-shadow:0 4px 20px rgba(0,0,0,.2)}
-.status{position:absolute;inset:0 0 auto;z-index:20;height:54px;background:#fff;pointer-events:none;display:none}
+.status{position:absolute;inset:0 0 auto;z-index:20;height:54px;pointer-events:none;display:none}  /* 바탕은 화면의 내비 막대·위쪽 흐림이 깐다 */
 .status img{position:absolute;left:42px;top:23px;display:block}  /* 피그마 x42, y23 */
 html.framed .status{display:block}
 .homebar{position:absolute;left:129.3px;bottom:8.5px;z-index:21;width:143.5px;height:4.5px;border-radius:2.25px;background:#000;pointer-events:none;display:none}
@@ -37,17 +52,43 @@ html.framed .homebar{display:block}
 .phone.dark .status,.phone.dark .homebar{display:none}  /* 릴스·저장됨은 끼운 화면이 직접 그린다 */
 
 /* 화면 */
-.scr{position:absolute;inset:0 0 var(--tab);z-index:1;display:none;flex-direction:column;background:#fff;border:0;width:100%}
+/* 화면은 폰 전체를 쓴다. 내용은 위 내비 막대와 아래 떠 있는 탭 막대 밑으로 지나간다(iOS 26) */
+.scr{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;background:#fff;border:0;width:100%;
+  --nh:calc(var(--top) + 41px)}
 .scr.on{display:flex}
-.scr.full{bottom:0}
-iframe.scr{display:block;visibility:hidden;height:100%;bottom:0}
+#s-search{--nh:calc(var(--top) + 52px)}
+iframe.scr{display:block;visibility:hidden;height:100%}
 iframe.scr.on{visibility:visible;z-index:2}
 .body{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .body::-webkit-scrollbar{display:none}
+.body::before{content:"";display:block;flex:none;height:var(--nh)}           /* 내비 막대 자리. 패딩 대신(패딩은 sticky 기준을 밀어낸다) */
+.scr:not(#s-chat) .body::after{content:"";display:block;height:104px}       /* 탭 막대 밑으로 끝까지 올라오게 */
+
+/* 위쪽: 내리면 상태 막대 뒤가 점점 흐려지고(progressive blur), 홈은 내비 막대가 위로 숨었다가 올리면 돌아온다 */
+.scr::after{content:"";position:absolute;left:0;right:0;top:0;z-index:4;height:calc(var(--nh) + 14px);pointer-events:none;opacity:0;
+  background:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.72) 55%,rgba(255,255,255,0));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);
+  transition:opacity .25s,height .35s var(--spring)}
+.scr.scrolled::after{opacity:1}
+.scr.hidehead::after{height:calc(var(--top) + 12px)}
 
 /* 내비 막대 (키트 Navigation Bar: 높이 41, 아이콘 24는 x16 / 오른쪽 16, 제목 SF Pro Display Bold 21) */
-.nav{position:relative;flex:none;height:calc(var(--top) + 41px);padding-top:var(--top);background:#fff}
-.nav .ic{position:absolute;top:calc(var(--top) + 8px);width:24px;height:24px}
+.nav{position:absolute;left:0;right:0;top:0;z-index:5;height:var(--nh);padding-top:var(--top);background:#fff;
+  transition:background .25s,transform .4s var(--spring),opacity .3s}
+.scr.scrolled>.nav{background:transparent}
+.scr.hidehead>.nav{transform:translateY(-100%);opacity:0;pointer-events:none}
+.nav .ic{position:absolute;top:calc(var(--top) + 8px);width:24px;height:24px;isolation:isolate}
+/* 내리면 내비 막대 아이콘 뒤에 유리 동그라미가 생긴다 */
+.nav .ic::before{content:"";position:absolute;inset:-9px;z-index:-1;border-radius:50%;opacity:0;transform:scale(.6);
+  transition:opacity .25s,transform .45s var(--spring)}
+.scr.scrolled>.nav .ic::before{opacity:1;transform:none}
+.nav .ic::before,.glass{background:var(--g-bg);box-shadow:var(--g-sh);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf)}
+/* 뒤로 단추는 늘 유리 동그라미(설정 및 활동·저장됨과 같이) */
+.nav .ic[data-back]::before{opacity:1;transform:none}
+.nav .ic[data-back]{left:17px}
+.nav .ic{transition:scale .35s var(--spring)}
+.nav .ic:active{scale:1.12}
 .nav .l1{left:16px}.nav .l0{left:8px}.nav .r1{right:16px}
 .ttl{position:absolute;left:0;right:0;top:calc(var(--top) + 8px);display:flex;align-items:center;justify-content:center;gap:2px;height:25px;font-size:21px;font-weight:700;line-height:25px;pointer-events:none}
 .ttl span{width:16px;height:16px}
@@ -150,7 +191,7 @@ iframe.scr.on{visibility:visible;z-index:2}
 .pbtns button{flex:1;height:28px;border-radius:6px;background:#f3f4f6;font-size:13px;font-weight:600}
 .pbtns .sq{flex:none;width:28px;display:grid;place-items:center}
 .pbtns .sq svg{width:16px;height:16px}
-.ptabs{position:sticky;top:0;z-index:3;display:flex;height:39px;background:#fff;border-bottom:1px solid #dbdfe4}  /* 키트 Profile Tabs */
+.ptabs{position:sticky;top:var(--nh);z-index:3;display:flex;height:39px;background:#fff;border-bottom:1px solid #dbdfe4}  /* 키트 Profile Tabs */
 .ptabs button{flex:1;display:grid;place-items:center;color:#6f7680;margin-bottom:-1px;border-bottom:1px solid transparent}
 .ptabs button.on{color:#0c1014;border-bottom-color:#0c1014}
 .ptabs span{width:24px;height:24px}
@@ -167,18 +208,36 @@ iframe.scr.on{visibility:visible;z-index:2}
 .row .chev{width:16px;height:16px;color:#6f7680}
 .row .chev svg{width:16px;height:16px}
 
-/* 탭 막대: 피그마 'A안_1' 탭바(3448:9508, 402x83) 그대로. 자리·크기는 피그마 값(가로는 402 기준 비율),
-   색만 흰 화면용으로 바꿈: 바탕 #0c1014→#fff, 아이콘 흰색→#0c1014, 알림 점 테두리 #0c1014→#fff, 프로필 자리 #333→#dbdfe4 */
-.tabbar{position:absolute;left:0;right:0;bottom:0;z-index:10;height:var(--tab);background:#fff;color:#0c1014}
-.tabbar .t{position:absolute;top:13px;width:24px;height:24px;padding:0}
-.tabbar .t::after{content:"";position:absolute;inset:-13px -24px -10px}  /* 누르는 자리 넓히기 */
-.tabbar .home{left:7.2%}                                   /* x29 */
-.tabbar .reels{left:27.74%;top:13.8px;width:19px;height:22.5px}  /* x111.5 */
-.tabbar .dm{left:47.01%;top:14.4px;height:21.1px}           /* x189 */
-.tabbar .search{left:66.92%}                                /* x269 */
-.tabbar .me{left:86.82%;border-radius:50%;background:#dbdfe4}  /* x349 */
-.tabbar .dot{position:absolute;left:17.5px;top:18px;width:6px;height:6px;border-radius:50%;background:#ea3336;box-shadow:0 0 0 1.5px #fff}
-.phone.notab .tabbar{display:none}
+/* 탭 막대: iOS 26 리퀴드 글래스처럼 바닥에서 떠 있는 유리 알약(사용자 화면 녹화 15:51 기준, 402pt 폰에서 잰 값).
+   펼침 354x60 r30, 바닥에서 20 / 아래로 내리면 바닥 가운데를 기준으로 0.83배로 줄고, 올리면 돌아온다.
+   선택 알약은 탭을 옮길 때 늘어났다 줄며 미끄러진다. 누르는 동안 막대가 1.04배로 살짝 커진다.
+   아이콘은 피그마 'A안_1' 탭바(3448:9508)에서 내보낸 그대로, 선택된 탭만 채운 모양(kit.js tb*On) */
+.tabbar{position:absolute;left:24px;right:24px;bottom:20px;z-index:10;height:60px;border-radius:30px;color:#0c1014;
+  background:var(--g-bg);box-shadow:var(--g-sh);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);
+  transform-origin:50% 100%;transition:transform .5s var(--spring),scale .35s var(--spring),background .3s,box-shadow .3s,color .3s}
+.tabbar.mini{transform:scale(.83)}
+.tabbar.press{scale:1.04}
+/* 실제 앱처럼: 선택 알약(77x48)은 위·아래·양끝 여백이 모두 6으로 같고, 아이콘은 알약 가운데. 그래서 아이콘 간격 = (막대 폭 - 12 - 77) / 4 */
+.tabbar{--pad:6px;--pw:77px;--step:calc((100% - 2 * var(--pad) - var(--pw)) / 4)}
+.tabbar .t{position:absolute;z-index:1;top:0;bottom:0;left:calc(var(--pad) + var(--step) * var(--n));width:var(--pw);display:grid;place-items:center;padding:0}
+.tabbar .home{--n:0}.tabbar .reels{--n:1}.tabbar .dm{--n:2}.tabbar .search{--n:3}.tabbar .me{--n:4}
+.tabbar .t>span{display:block;width:24px;height:24px;transition:transform .3s var(--spring)}
+.tabbar .t:active>span{transform:scale(.88)}
+.tabbar .reels>span{width:19px;height:22.5px}
+.tabbar .dm>span{position:relative;height:22px}
+.tabbar .dm .ic{display:block;line-height:0}
+.tabbar .dm .dot{left:16.5px;top:16px}  /* 실제 앱처럼 종이비행기 오른쪽 아래 */
+.tabbar .me>span{position:relative;width:26px;height:26px;border-radius:50%;background:#dbdfe4}
+.tabbar .dot{position:absolute;left:19px;top:19px;width:6.5px;height:6.5px;border-radius:50%;background:#ea3336;box-shadow:0 0 0 1.5px var(--dotb,#fff)}
+.tabbar .pill{position:absolute;z-index:0;top:var(--pad);bottom:var(--pad);width:var(--pw);left:calc(var(--pad) + var(--step) * var(--i,0));
+  border-radius:25px;background:var(--g-pill);transition:left .5s var(--spring),background .3s}
+.tabbar .pill.move{animation:stretch .5s var(--spring)}
+@keyframes stretch{35%{scale:1.22 .88}}
+.tabbar.press .pill{background:var(--g-pill-press)}
+.phone.notab .tabbar{transform:translateY(130%);pointer-events:none}
+/* 릴스 위에서는 어두운 유리 */
+.tabbar.dk{color:#fff;--g-bg:var(--gd-bg);--g-sh:var(--gd-sh);--g-bf:var(--gd-bf);--g-pill:rgba(255,255,255,.16);--g-pill-press:rgba(255,255,255,.24);--dotb:#1c1c1e}
+.tabbar.dk .me>span{background:#3a3a3c}
 
 /* 아이콘 자리 */
 [data-k]{display:block}

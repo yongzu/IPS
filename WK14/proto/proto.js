@@ -117,14 +117,59 @@
   }
   renderPGrid("grid");
 
-  // ---- 탭 막대 ----
-  // 피그마 탭바 그대로라 선택 표시는 없다(릴스 탭에서는 끼운 릴스 화면이 자기 탭바를 그린다)
+  // ---- 탭 막대 (떠 있는 유리 알약) ----
+  const tabbar = $("#tabbar"), pill = tabbar.querySelector(".pill");
+  const TABS = ["home", "reels", "dm", "search", "profile"];
+  const ICON = { home: ["tbHome2", "tbHomeOn"], reels: ["tbReels", "tbReelsOn"], dm: ["tbDm", "tbDmOn"], search: ["tbSearch", "tbSearchOn"] };
+  let curTab = null;
   function paintTabs(tab) {
-    document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+    const i = TABS.indexOf(tab);
+    tabbar.querySelectorAll(".t").forEach(b => {
+      const t = b.dataset.tab, on = t === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-current", on ? "page" : "false");
+      if (ICON[t]) (b.querySelector(".ic") || b.firstElementChild).innerHTML = K(ICON[t][on ? 1 : 0]);
+    });
+    if (curTab !== null && curTab !== tab) { pill.classList.remove("move"); void pill.offsetWidth; pill.classList.add("move"); }
+    pill.style.setProperty("--i", Math.max(0, i));
+    curTab = tab;
+    tabbar.classList.toggle("dk", S.scr === "reels");
+  }
+  pill.addEventListener("animationend", () => pill.classList.remove("move"));
+  const mini = on => tabbar.classList.toggle("mini", on);
+  // 누르는 동안 살짝 커진다
+  tabbar.addEventListener("pointerdown", () => { tabbar.classList.add("press"); mini(false); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => tabbar.addEventListener(ev, () => setTimeout(() => tabbar.classList.remove("press"), 120)));
+
+  // 내리면 탭 막대가 작아지고 위쪽이 흐려진다. 홈은 내비 막대가 위로 숨는다. 올리면 돌아온다
+  document.addEventListener("scroll", e => {
+    const b = e.target;
+    if (!b.classList || !b.classList.contains("body")) return;
+    const sc = b.closest(".scr"); if (!sc || !sc.classList.contains("on")) return;
+    const y = b.scrollTop, dy = y - (b._y || 0); b._y = y;
+    sc.classList.toggle("scrolled", y > 2);
+    if (y <= 10) { mini(false); sc.classList.remove("hidehead"); return; }
+    if (y + b.clientHeight >= b.scrollHeight - 2 && dy < 0) return;   // 맨 아래에서 튕기는 것은 무시
+    if (Math.abs(dy) < 4) return;
+    const down = dy > 0;
+    mini(down);
+    if (sc.id === "s-home") sc.classList.toggle("hidehead", down && y > 80);
+  }, true);
+
+  // 크롬 계열에서만 가장자리 굴절. 지도: 빨강은 왼쪽→오른쪽, 초록은 위→아래로 커지고, 가운데는 흐린 회색(=밀지 않음)
+  if (navigator.userAgentData && navigator.userAgentData.brands && navigator.userAgentData.brands.some(x => /Chromium/.test(x.brand))) {
+    const map = `<svg xmlns="http://www.w3.org/2000/svg" width="354" height="62" viewBox="0 0 354 62">
+      <defs><linearGradient id="r"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>
+      <linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>
+      <filter id="b" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+      <rect width="354" height="62" fill="url(#r)"/><rect width="354" height="62" fill="url(#g)" style="mix-blend-mode:screen"/>
+      <rect x="12" y="10" width="330" height="42" rx="21" fill="#808000" filter="url(#b)"/></svg>`;
+    document.getElementById("lensMap").setAttribute("href", "data:image/svg+xml;charset=utf-8," + encodeURIComponent(map));
+    root.classList.add("lens");
   }
 
   // ---- 화면 이동 ----
-  const NOTAB = new Set(["reels", "chat", "menu", "saved"]);
+  const NOTAB = new Set(["chat", "menu", "saved"]);   // 릴스는 어두운 유리 탭 막대를 띄운다
   const DARK = new Set(["reels", "saved"]);
   function go(scr, back) {
     if (back) S.from[scr] = back;
@@ -140,6 +185,9 @@
     phone.classList.toggle("dark", DARK.has(scr));
     S.scr = scr;
     paintTabs(el.dataset.tab);
+    mini(false);
+    const bd = el.querySelector && el.querySelector(".body");
+    if (bd) { bd._y = bd.scrollTop; el.classList.toggle("scrolled", bd.scrollTop > 2); el.classList.remove("hidehead"); }
     // 릴스 영상은 릴스 화면에 있을 때만 돈다
     try { const rv = $("#s-reels").contentDocument && $("#s-reels").contentDocument.getElementById("vid"); if (rv && rv.src) scr === "reels" ? rv.play().catch(() => {}) : rv.pause(); } catch (_) {}
   }
