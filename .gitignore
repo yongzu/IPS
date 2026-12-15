@@ -12,3 +12,6 @@ node_modules/
 Thumbs.db
 desktop.ini
 ~$*
+# WK14 UT: thumbnails captured from other people's posts, local only
+WK14/ut/img/
+WK14/ut/capture/

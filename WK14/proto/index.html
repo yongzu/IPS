@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>인스타그램 저장 — 앱 전체 프로토타입 (IPS WK14)</title>
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 프로토타입. 메타, 인스타그램과 관계없다(비공식).
+     홈·메시지·탐색·프로필은 피그마 IPS_WK12 Section 2의 UI 키트(내비 막대, 프로필 탭, 버튼, 아이콘)로 짰고, 상태 막대·탭 막대는 피그마 A안_1(3448:9444) 그대로(흰 화면용 색만 바꿈),
+     릴스는 WK14/reels, 저장됨은 WK14/app 을 그대로 끼워 넣는다 -->
+<nav class="mode" aria-label="화면 고르기">
+  <button data-mode="asis">지금</button>
+  <button data-mode="tobe">새 화면</button>
+</nav>
+
+<div class="phone" id="phone">
+  <div class="status" id="status" aria-hidden="true"><img src="statusbar.svg" width="325" height="19" alt=""></div>
+
+  <!-- 홈 -->
+  <section class="scr" id="s-home" data-tab="home">
+    <header class="nav">
+      <button class="ic l1" data-k="plus" aria-label="만들기"></button>
+      <h1 class="ttl">For you<span data-k="chevD"></span></h1>
+      <button class="ic r1 dotted" data-k="like" aria-label="알림"></button>
+    </header>
+    <div class="body" id="homeBody">
+      <div class="stories" id="stories"></div>
+      <div id="feed"></div>
+    </div>
+  </section>
+
+  <!-- 메시지 -->
+  <section class="scr" id="s-dm" data-tab="dm">
+    <header class="nav">
+      <h1 class="ttl left">username<span data-k="chevD"></span></h1>
+      <button class="ic r1" data-k="create" aria-label="새 메시지"></button>
+    </header>
+    <div class="body">
+      <label class="sbox"><span data-k="search16"></span><input placeholder="검색" aria-label="검색"></label>
+      <div class="shead"><b>메시지</b><span>요청</span></div>
+      <div id="threads"></div>
+    </div>
+  </section>
+
+  <!-- 대화 -->
+  <section class="scr" id="s-chat" data-tab="dm">
+    <header class="nav">
+      <button class="ic l0" data-k="chevL" data-back aria-label="뒤로"></button>
+      <div class="who"><i class="av"></i><p><b id="chatName">친구</b><small>활동 중</small></p></div>
+      <button class="ic r1" data-k="camera" aria-label="영상 통화"></button>
+    </header>
+    <div class="body chat" id="chatBody"></div>
+    <div class="cbar"><span class="cam" data-k="cam16"></span><input placeholder="메시지 입력..." aria-label="메시지 입력" id="chatIn"></div>
+  </section>
+
+  <!-- 탐색 -->
+  <section class="scr" id="s-search" data-tab="search">
+    <header class="nav plain">
+      <label class="sbox top"><span data-k="search16"></span><input placeholder="검색" aria-label="검색"></label>
+    </header>
+    <div class="body"><div class="xgrid" id="xgrid"></div></div>
+  </section>
+
+  <!-- 게시물 (탐색·프로필에서 열기) -->
+  <section class="scr" id="s-post" data-tab="search">
+    <header class="nav">
+      <button class="ic l0" data-k="chevL" data-back aria-label="뒤로"></button>
+      <h1 class="ttl sm" id="postTitle">탐색 탭</h1>
+    </header>
+    <div class="body" id="postBody"></div>
+  </section>
+
+  <!-- 프로필 -->
+  <section class="scr" id="s-profile" data-tab="profile">
+    <header class="nav">
+      <button class="ic l1" data-k="plus" aria-label="만들기"></button>
+      <h1 class="ttl">username<span data-k="chevD"></span></h1>
+      <button class="ic r1 dotted" data-k="menu" data-open="menu" aria-label="설정 및 활동"></button>
+    </header>
+    <div class="body">
+      <div class="phead">
+        <i class="pav"></i>
+        <div class="pinfo">
+          <b class="pname">이름</b>
+          <div class="stats"><p><b>12</b>게시물</p><p><b>348</b>팔로워</p><p><b>291</b>팔로잉</p></div>
+        </div>
+      </div>
+      <p class="bio">소개 첫째 줄<br>소개 둘째 줄</p>
+      <div class="pbtns"><button>프로필 편집</button><button>프로필 공유</button><button class="sq" data-k="addUser" aria-label="사람 찾기"></button></div>
+      <nav class="ptabs" id="ptabs">
+        <button class="on" data-pt="grid" aria-label="게시물"><span data-k="grid"></span></button>
+        <button data-pt="reels" aria-label="릴스"><span data-k="reels"></span></button>
+        <button data-pt="repost" aria-label="리포스트"><span data-k="repost"></span></button>
+        <button data-pt="tag" aria-label="태그됨"><span data-k="tag"></span></button>
+      </nav>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+  </section>
+
+  <!-- 설정 및 활동 -->
+  <section class="scr" id="s-menu" data-tab="profile">
+    <header class="nav">
+      <button class="ic l0" data-k="chevL" data-back aria-label="뒤로"></button>
+      <h1 class="ttl sm">설정 및 활동</h1>
+    </header>
+    <div class="body">
+      <label class="sbox"><span data-k="search16"></span><input placeholder="검색" aria-label="검색"></label>
+      <p class="glabel">회원님의 Instagram 이용 방법</p>
+      <button class="row" data-open="saved"><span data-k="save"></span><b>저장됨</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="activity"></span><b>내 활동</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="bell"></span><b>알림</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="people"></span><b>친한 친구</b><span class="chev" data-k="chevR"></span></button>
+    </div>
+  </section>
+
+  <!-- 끼워 넣는 화면: 처음 열 때 주소를 단다 -->
+  <iframe class="scr fr" id="s-reels" data-tab="reels" data-src="../reels/index.html" title="릴스"></iframe>
+  <iframe class="scr fr" id="s-saved" data-tab="profile" data-src="../app/index.html" title="저장됨"></iframe>
+
+  <!-- 탭 막대: 피그마 'A안_1'(3448:9444)의 탭바(3448:9508)를 그대로. 흰 화면이라 색만 바꿈(바탕 #0c1014→흰색, 아이콘 흰색→#0c1014) -->
+  <nav class="tabbar" id="tabbar" aria-label="탭">
+    <button class="t home" data-tab="home" data-k="tbHome" aria-label="홈"></button>
+    <button class="t reels" data-tab="reels" data-k="tbReels" aria-label="릴스"></button>
+    <button class="t dm" data-tab="dm" data-k="tbDm" aria-label="메시지"></button>
+    <button class="t search" data-tab="search" data-k="tbSearch" aria-label="탐색"></button>
+    <button class="t me" data-tab="profile" aria-label="프로필"><i class="dot"></i></button>
+  </nav>
+  <span class="homebar" id="homebar" aria-hidden="true"></span>
+  <div class="layer" id="layer"></div>
+</div>
+
+<script src="kit.js"></script>
+<script src="../app/data.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

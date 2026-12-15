@@ -1,0 +1,203 @@
+/* 인스타그램 저장 — 앱 전체 프로토타입. 폰 402x874(피그마 iPhone 16 Pro), 치수는 UI 키트(375 폭) 값을 그대로 쓰고 폭만 늘린다 */
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+/* 글꼴: WK14/app 과 같다. 영문·숫자 SF Pro Text, 한글 산돌고딕네오. 글꼴 파일은 넣지 않는다 */
+@font-face{font-family:"IPS Latin";font-weight:400;src:local("SF Pro Text Regular"),local("SFProText-Regular")}
+@font-face{font-family:"IPS Latin";font-weight:500;src:local("SF Pro Text Medium"),local("SFProText-Medium")}
+@font-face{font-family:"IPS Latin";font-weight:600;src:local("SF Pro Text Semibold"),local("SFProText-Semibold")}
+@font-face{font-family:"IPS Latin";font-weight:700 900;src:local("SF Pro Text Bold"),local("SFProText-Bold")}
+@font-face{font-family:"IPS Ko";font-weight:400;src:local("AppleSDGothicNeoR00"),local("AppleSDGothicNeo-Regular")}
+@font-face{font-family:"IPS Ko";font-weight:500;src:local("AppleSDGothicNeoM00"),local("AppleSDGothicNeo-Medium")}
+@font-face{font-family:"IPS Ko";font-weight:600;src:local("AppleSDGothicNeoSB00"),local("AppleSDGothicNeo-SemiBold")}
+@font-face{font-family:"IPS Ko";font-weight:700 900;src:local("AppleSDGothicNeoB00"),local("AppleSDGothicNeo-Bold")}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#e9e9ec;color:#0c1014;
+  font-family:"IPS Latin","IPS Ko",-apple-system,"SF Pro Text","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{font:inherit;color:inherit;background:none;border:0;outline:0;min-width:0}
+svg{display:block}
+img{-webkit-user-drag:none;user-select:none}
+
+/* 화면 고르기 (폰 밖) — WK14/app 과 같은 모양 */
+.mode{display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:40}
+.mode button{height:32px;padding:0 16px;border-radius:9px;font-size:14px;font-weight:600;color:#737373;white-space:nowrap}
+.mode button.on{background:#000;color:#fff}
+
+/* 폰. PC(폭 500 넘음)는 html.framed: 402x874 틀, 상태 막대 보임. 폰에서는 화면 가득 */
+.phone{position:relative;width:100vw;height:100vh;height:100dvh;background:#fff;overflow:hidden;--top:var(--sat,0px)}
+:root{--tab:83px}
+html.framed .phone{width:402px;height:874px;max-height:calc(100vh - 70px);border-radius:44px;box-shadow:0 20px 60px rgba(0,0,0,.18);--top:54px}
+html:not(.framed) body{display:block}
+html:not(.framed) .mode{position:fixed;right:10px;bottom:calc(var(--tab) + 10px);transform:scale(.8);transform-origin:100% 100%;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.status{position:absolute;inset:0 0 auto;z-index:20;height:54px;background:#fff;pointer-events:none;display:none}
+.status img{position:absolute;left:42px;top:23px;display:block}  /* 피그마 x42, y23 */
+html.framed .status{display:block}
+.homebar{position:absolute;left:129.3px;bottom:8.5px;z-index:21;width:143.5px;height:4.5px;border-radius:2.25px;background:#000;pointer-events:none;display:none}
+html.framed .homebar{display:block}
+.phone.dark .status,.phone.dark .homebar{display:none}  /* 릴스·저장됨은 끼운 화면이 직접 그린다 */
+
+/* 화면 */
+.scr{position:absolute;inset:0 0 var(--tab);z-index:1;display:none;flex-direction:column;background:#fff;border:0;width:100%}
+.scr.on{display:flex}
+.scr.full{bottom:0}
+iframe.scr{display:block;visibility:hidden;height:100%;bottom:0}
+iframe.scr.on{visibility:visible;z-index:2}
+.body{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+
+/* 내비 막대 (키트 Navigation Bar: 높이 41, 아이콘 24는 x16 / 오른쪽 16, 제목 SF Pro Display Bold 21) */
+.nav{position:relative;flex:none;height:calc(var(--top) + 41px);padding-top:var(--top);background:#fff}
+.nav .ic{position:absolute;top:calc(var(--top) + 8px);width:24px;height:24px}
+.nav .l1{left:16px}.nav .l0{left:8px}.nav .r1{right:16px}
+.ttl{position:absolute;left:0;right:0;top:calc(var(--top) + 8px);display:flex;align-items:center;justify-content:center;gap:2px;height:25px;font-size:21px;font-weight:700;line-height:25px;pointer-events:none}
+.ttl span{width:16px;height:16px}
+.ttl.left{justify-content:flex-start;left:16px}
+.ttl.sm{font-size:14px;line-height:17px;top:calc(var(--top) + 12px);height:17px}
+.dotted::after{content:"";position:absolute;right:0;top:0;width:8px;height:8px;border-radius:50%;background:#ea3336}  /* 키트 Dot 8px, 색은 릴스 프레임 알림 점 */
+.nav.plain{height:calc(var(--top) + 52px)}
+.who{position:absolute;left:40px;top:calc(var(--top) + 4px);display:flex;align-items:center;gap:10px}
+.who .av{width:32px;height:32px}
+.who b{display:block;font-size:14px;font-weight:600}
+.who small{display:block;color:#6f7680;font-size:11px}
+
+/* 검색칸 */
+.sbox{display:flex;align-items:center;gap:8px;height:36px;margin:4px 16px 8px;padding:0 12px;border-radius:10px;background:#f3f4f6;color:#6f7680;font-size:15px}
+.sbox span{flex:none;width:16px;height:16px}
+.sbox input{flex:1;height:100%}
+.sbox input::placeholder{color:#6f7680}
+.sbox.top{margin:8px 16px}
+
+/* 동그라미 사진 자리 */
+.av{flex:none;display:block;border-radius:50%;background:#dbdfe4}
+.ring{padding:2px;border-radius:50%;background:linear-gradient(135deg,#FFD600,#FF0069 50%,#D400C4)}  /* 색: 피그마 릴스 프레임의 프로필 고리 */
+.ring>.av{border:2px solid #fff;width:100%;height:100%}
+
+/* 홈: 스토리 */
+.stories{display:flex;gap:12px;padding:6px 12px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #f0f1f3}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:none;width:72px;text-align:center;font-size:11px;color:#0c1014}
+.st .ring,.st .me{display:block;width:72px;height:72px;margin-bottom:4px}
+.st .me{position:relative;padding:4px}
+.st .me .av{width:100%;height:100%}
+.st .me em{position:absolute;right:2px;bottom:2px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0c1014;color:#fff;border:2px solid #fff}
+.st .me em svg{width:14px;height:14px}
+.st small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 피드 게시물 (키트 'Type=User Reel (Feed)': 머리 50, 버튼 줄 40, 좋아요 24, 설명 2줄, 시간 11px) */
+.fp{padding-bottom:12px}
+.fph{display:flex;align-items:center;gap:8px;height:50px;padding:0 8px 0 6px}
+.fph .ring{width:34px;height:34px}
+.fph p{flex:1;min-width:0;line-height:15px}
+.fph b{display:block;font-size:13px;font-weight:600}
+.fph small{display:block;color:#0c1014;font-size:11px}
+.fph .ic{width:24px;height:24px}
+.fpm{position:relative;aspect-ratio:3/4;overflow:hidden;background:#efefef}
+.fpm img{display:block;width:100%;height:100%;object-fit:cover}
+.fpa{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;font-size:13px;font-weight:600}
+.fpa span{display:flex;align-items:center;gap:4px}
+.fpa .ic{width:24px;height:24px}
+.fpa .sv{margin-left:auto}
+.ic.liked{color:#ff3040}
+.fpl{display:flex;align-items:center;gap:4px;height:24px;padding:0 12px;font-size:13px}
+.fpl i{display:flex}
+.fpl i b{width:16px;height:16px;border-radius:50%;background:#dbdfe4;border:1.5px solid #fff;margin-right:-5px}
+.fpl i b:last-child{margin-right:3px}
+.fpd{padding:4px 12px 0;font-size:13px;line-height:16px}
+.fpd b,.fpl strong{font-weight:600}
+.fpd .m{color:#6f7680}
+.fpt{padding:4px 12px 0;color:#6f7680;font-size:11px;line-height:16px}
+
+/* 메시지 */
+.shead{display:flex;justify-content:space-between;align-items:baseline;padding:10px 16px 6px;font-size:16px}
+.shead span{color:#6f7680;font-size:14px;font-weight:600}
+.th{display:flex;align-items:center;gap:12px;width:100%;height:72px;padding:0 16px;text-align:left}
+.th .av{width:56px;height:56px}
+.th p{flex:1;min-width:0}
+.th b{display:block;font-size:14px;font-weight:400}
+.th small{display:block;color:#6f7680;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th.new b,.th.new small{font-weight:600;color:#0c1014}
+.th .cam{width:24px;height:24px;color:#6f7680}
+.chat{display:flex;flex-direction:column;gap:4px;padding:12px 12px 8px}
+.chat .day{align-self:center;margin:8px 0;color:#6f7680;font-size:11px}
+.bub{max-width:70%;padding:8px 12px;border-radius:18px;background:#efefef;font-size:15px;line-height:20px}
+.bub.me{align-self:flex-end;background:#3797f0;color:#fff}
+.bub.post{padding:0;overflow:hidden;width:200px;background:#efefef}
+.bub.post .pm{aspect-ratio:3/4;background:#dbdfe4}
+.bub.post .pm img{display:block;width:100%;height:100%;object-fit:cover}
+.bub.post p{padding:8px 12px;font-size:13px;font-weight:600}
+.cbar{flex:none;display:flex;align-items:center;gap:8px;height:44px;margin:4px 12px 10px;padding:0 6px;border-radius:22px;background:#f3f4f6;font-size:15px}
+.cbar .cam{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#3797f0;color:#fff}
+.cbar .cam svg{width:16px;height:16px}
+.cbar input{flex:1;height:100%}
+
+/* 탐색 격자 (키트 Search: 3열, 묶음마다 세로로 긴 칸 하나) */
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((min(402px,100vw) - 2px) / 3 * 4 / 3);grid-auto-flow:dense;gap:1px}
+.xt{position:relative;overflow:hidden;background:#efefef}
+.xt.tall{grid-row:span 2}
+.xt img{display:block;width:100%;height:100%;object-fit:cover}
+.xt .rb{position:absolute;right:6px;top:6px;width:16px;height:16px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.4))}
+
+/* 프로필 */
+.phead{display:flex;align-items:center;gap:20px;padding:8px 16px 0}
+.pav{flex:none;width:86px;height:86px;border-radius:50%;background:#dbdfe4}
+.pinfo{flex:1}
+.pname{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.stats{display:flex;justify-content:space-between;padding-right:20px}
+.stats p{font-size:13px;line-height:17px}
+.stats b{display:block;font-size:16px;font-weight:600}
+.bio{padding:10px 16px 0;font-size:13px;line-height:17px}
+.pbtns{display:flex;gap:4px;padding:12px 12px}  /* 키트 Button Groups 'My Profile': 위아래 12, 높이 28, 둥글기 6 */
+.pbtns button{flex:1;height:28px;border-radius:6px;background:#f3f4f6;font-size:13px;font-weight:600}
+.pbtns .sq{flex:none;width:28px;display:grid;place-items:center}
+.pbtns .sq svg{width:16px;height:16px}
+.ptabs{position:sticky;top:0;z-index:3;display:flex;height:39px;background:#fff;border-bottom:1px solid #dbdfe4}  /* 키트 Profile Tabs */
+.ptabs button{flex:1;display:grid;place-items:center;color:#6f7680;margin-bottom:-1px;border-bottom:1px solid transparent}
+.ptabs button.on{color:#0c1014;border-bottom-color:#0c1014}
+.ptabs span{width:24px;height:24px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.pgrid i{display:block;aspect-ratio:3/4;background:#efefef}
+.pgrid.r i{aspect-ratio:9/16}
+.pempty{grid-column:1/-1;padding:60px 20px;color:#6f7680;font-size:14px;text-align:center}
+
+/* 설정 및 활동 */
+.glabel{padding:14px 16px 6px;color:#6f7680;font-size:13px;font-weight:600}
+.row{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0 16px;text-align:left}
+.row>span{flex:none;width:24px;height:24px}
+.row b{flex:1;font-size:15px;font-weight:400}
+.row .chev{width:16px;height:16px;color:#6f7680}
+.row .chev svg{width:16px;height:16px}
+
+/* 탭 막대: 피그마 'A안_1' 탭바(3448:9508, 402x83) 그대로. 자리·크기는 피그마 값(가로는 402 기준 비율),
+   색만 흰 화면용으로 바꿈: 바탕 #0c1014→#fff, 아이콘 흰색→#0c1014, 알림 점 테두리 #0c1014→#fff, 프로필 자리 #333→#dbdfe4 */
+.tabbar{position:absolute;left:0;right:0;bottom:0;z-index:10;height:var(--tab);background:#fff;color:#0c1014}
+.tabbar .t{position:absolute;top:13px;width:24px;height:24px;padding:0}
+.tabbar .t::after{content:"";position:absolute;inset:-13px -24px -10px}  /* 누르는 자리 넓히기 */
+.tabbar .home{left:7.2%}                                   /* x29 */
+.tabbar .reels{left:27.74%;top:13.8px;width:19px;height:22.5px}  /* x111.5 */
+.tabbar .dm{left:47.01%;top:14.4px;height:21.1px}           /* x189 */
+.tabbar .search{left:66.92%}                                /* x269 */
+.tabbar .me{left:86.82%;border-radius:50%;background:#dbdfe4}  /* x349 */
+.tabbar .dot{position:absolute;left:17.5px;top:18px;width:6px;height:6px;border-radius:50%;background:#ea3336;box-shadow:0 0 0 1.5px #fff}
+.phone.notab .tabbar{display:none}
+
+/* 아이콘 자리 */
+[data-k]{display:block}
+[data-k] svg{width:100%;height:100%}
+
+/* 새 화면: 저장 팝오버 (WK14/reels 와 같은 치수 193x78 r26 → 193x282 r23, 흰 화면에서는 그림자) */
+.layer:empty{display:none}
+.shield{position:absolute;inset:0;z-index:30}
+.pop{position:absolute;z-index:31;width:193px;height:78px;border-radius:26px;background:#fff;color:#000;overflow:hidden;
+  box-shadow:0 4px 24px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.06);transition:height .22s ease,border-radius .22s ease;animation:popin .16s ease-out}
+@keyframes popin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.pop .chev{position:absolute;left:86px;top:3px;width:20px;height:15px;display:grid;place-items:center}
+.pop .row2{position:absolute;left:0;right:0;bottom:0;height:78px}
+.pop .c{position:absolute;top:18px;width:35px;height:35px;border-radius:50%;background:#f3f4f6}
+.pop .c.on{box-shadow:0 0 0 2px #000}
+.pop .c:nth-child(1){left:10px}.pop .c:nth-child(2){left:55px}.pop .c:nth-child(3){left:100px}.pop .c:nth-child(4){left:145px}
+.pop .l{position:absolute;top:55px;width:26px;height:17px;font-size:10px;line-height:16.6px;white-space:nowrap;pointer-events:none}
+.pop .l1{left:15px}.pop .l2{left:60px}.pop .l3{left:108px}.pop .l4{left:156px}
+.pop.open{height:282px;border-radius:23px}
+.pop.open .chev,.pop.open .l{display:none}
+.pop.open .row2{height:51px}
+.pop.open .c{top:8px}

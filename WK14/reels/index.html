@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>릴스에서 저장 — 지금과 새 화면 (IPS WK14)</title>
+<link rel="stylesheet" href="reels.css">
+</head>
+<body>
+<!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 시안. 메타, 인스타그램과 관계없다(비공식). -->
+<nav class="mode" aria-label="화면 고르기">
+  <button data-mode="asis">지금</button>
+  <button data-mode="tobe">새 화면</button>
+  <label class="file">영상 넣기<input type="file" id="pick" accept="video/*"></label>
+</nav>
+
+<div class="phone" id="phone">
+  <!-- 영상 자리: media/ 에 넣은 파일(reels.js 의 REELS) 또는 '영상 넣기'로 고른 파일 -->
+  <div class="media" id="media">
+    <video id="vid" muted loop playsinline autoplay></video>
+    <p class="hint" id="hint">영상 자리<br>'영상 넣기'로 고르거나 여기로 끌어 놓기</p>
+  </div>
+
+  <!-- 상태 막대: 피그마 'Reels / 보기 화면'(3434:15634)의 상태 막대(3434:15684)를 SVG로 내보낸 그대로 -->
+  <div class="status" aria-hidden="true"><img src="statusbar.svg" width="325" height="19" alt=""></div>
+
+  <div class="ui" id="ui">
+    <button class="a back" aria-label="뒤로" data-i="back" data-go="back"></button>
+    <div class="a tabs-top"><b class="t1">릴스</b><b class="t2">친구</b><span class="fr" data-i="friends"></span></div>
+    <button class="a plus" aria-label="만들기" data-i="plus"></button>
+    <div class="a count">1/3</div>
+
+    <button class="a ic like" aria-label="좋아요" data-i="like"></button><span class="a n n1">2,194</span>
+    <button class="a ic comment" aria-label="댓글" data-i="comment"></button><span class="a n n2">95</span>
+    <button class="a ic repost" aria-label="리포스트" data-i="repost"></button><span class="a n n3">20</span>
+    <button class="a ic share" aria-label="공유" data-i="share"></button><span class="a n n4">3,909</span>
+    <button class="a ic save" id="save" aria-label="저장" aria-pressed="false"></button>
+    <button class="a ic more" aria-label="더 보기" data-i="more"></button>
+
+    <span class="a ring" data-i="ring"></span><span class="a pf"></span>
+    <b class="a user">username</b>
+    <span class="a music" data-i="music"></span><span class="a audio">오리지널 오디오</span>
+    <button class="a follow" aria-label="팔로우" data-i="follow"></button>
+    <p class="a cap">캡션 첫째 줄캡션 첫째 줄캡션 첫째 줄캡션 첫째 줄<br>캡션 둘째 줄캡션 둘째 줄캡션 둘째 줄캡션 둘째 줄</p>
+    <span class="a liker"></span><span class="a likes">username님 외 3,220명이 좋아합니다</span>
+
+    <div class="a prog"><i id="bar"></i></div>
+    <nav class="a tabbar" aria-label="탭">
+      <span class="t home" data-i="home" data-go="home"></span>
+      <span class="t reels" data-i="reels" data-go="reels"></span>
+      <span class="t dm" data-i="dm" data-go="dm"></span>
+      <span class="t search" data-i="search" data-go="search"></span>
+      <span class="t me" data-go="profile"><i class="dot"></i></span>
+    </nav>
+    <span class="a homebar" aria-hidden="true"></span>
+  </div>
+
+  <!-- 새 화면: 저장을 누르면 뜨는 컬렉션 팝오버 -->
+  <div class="ui" id="layer" hidden>
+    <div class="shield" id="shield"></div>
+    <div class="a pop" id="pop" role="dialog" aria-label="컬렉션에 저장">
+      <button class="chev" id="chev" aria-label="펼치기" data-i="chev"></button>
+      <div class="body"></div>
+      <div class="row">
+        <button class="c" aria-label="컬렉션 1"></button><button class="c" aria-label="컬렉션 2"></button><button class="c" aria-label="컬렉션 3"></button><button class="c" aria-label="컬렉션 4"></button>
+        <span class="l l1">컬렉션</span><span class="l l2">컬렉션</span><span class="l l3">컬렉션</span><span class="l l4">컬렉션</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../proto/embed.js"></script>
+<script src="icons.js"></script>
+<script src="reels.js"></script>
+</body>
+</html>

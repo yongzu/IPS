@@ -1,0 +1,238 @@
+// 인스타그램 저장 — 앱 전체 프로토타입.
+// 홈·메시지·탐색·프로필은 여기서 그리고, 릴스(../reels)와 저장됨(../app)은 iframe 으로 끼운다.
+// 사진은 저장됨과 같은 썸네일(../ut/capture/tiles/, 로컬에만 있음)을 쓰고, 없으면 회색 칸으로 둔다.
+(() => {
+  const IMG = window.TILE_BASE || "../ut/capture/tiles/";
+  const ALL = window.SAVED || [];
+  const $ = s => document.querySelector(s);
+  const phone = $("#phone"), layer = $("#layer"), root = document.documentElement;
+  const K = name => (window.KIT && KIT[name]) || "";
+  const img = it => it ? `<img src="${IMG}${it.f}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+  const fmt = n => n.toLocaleString("ko-KR");
+
+  const S = {
+    mode: /asis/.test(location.hash) ? "asis" : "tobe",
+    scr: "home",
+    from: {},             // 뒤로 갈 곳
+    saved: new Set(),     // 홈·탐색 게시물 저장 상태(이 화면 안에서만)
+    liked: new Set(),
+  };
+
+  // ---- PC 틀 / 폰 화면 가득 ----
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;top:0;height:env(safe-area-inset-top);visibility:hidden";
+  document.body.appendChild(probe);
+  const fit = () => {
+    root.classList.toggle("framed", innerWidth > 500);
+    root.style.setProperty("--sat", probe.offsetHeight + "px");
+  };
+  fit(); addEventListener("resize", fit);
+
+  // ---- 아이콘 채우기 ----
+  const fill = (el = document) => el.querySelectorAll("[data-k]").forEach(n => { if (!n.innerHTML) n.innerHTML = K(n.dataset.k); });
+  fill();
+
+  // ---- 홈 ----
+  const NAMES = ALL.length ? [...new Set(ALL.map(it => it.a))] : Array.from({ length: 12 }, (_, i) => `계정 ${i + 1}`);
+  $("#stories").innerHTML =
+    `<span class="st"><span class="me"><i class="av"></i><em>${K("plus")}</em></span><small>내 스토리</small></span>` +
+    NAMES.slice(0, 8).map(n => `<span class="st"><span class="ring"><i class="av"></i></span><small>${n}</small></span>`).join("");
+
+  const SUBS = ["오리지널 오디오", "추천", "서울", "오리지널 오디오", ""];
+  function postHTML(it, i) {
+    const key = it ? it.k : "p" + i;
+    const name = it ? it.a : `계정 ${i + 1}`;
+    const likes = it ? it.likes : 100 + i * 37;
+    const sv = S.saved.has(key), lk = S.liked.has(key);
+    return `<article class="fp" data-key="${key}">
+      <header class="fph"><span class="ring"><i class="av"></i></span><p><b>${name}</b>${SUBS[i % SUBS.length] ? `<small>${SUBS[i % SUBS.length]}</small>` : ""}</p><span class="ic" data-k="options"></span></header>
+      <div class="fpm">${img(it)}</div>
+      <div class="fpa">
+        <span><button class="ic${lk ? " liked" : ""}" data-act="like" aria-label="좋아요">${K(lk ? "likeOn" : "like")}</button>${fmt(likes + (lk ? 1 : 0))}</span>
+        <span><button class="ic" aria-label="댓글">${K("comment")}</button>${Math.round(likes / 23)}</span>
+        <span><button class="ic" aria-label="리포스트">${K("repost")}</button>${Math.round(likes / 90)}</span>
+        <span><button class="ic" aria-label="공유">${K("share")}</button>${Math.round(likes / 40)}</span>
+        <button class="ic sv" data-act="save" aria-label="저장" aria-pressed="${sv}">${K(sv ? "saveOn" : "save")}</button>
+      </div>
+      <p class="fpl"><i><b></b><b></b><b></b></i><span><strong>friend</strong>님 외 <strong>${fmt(likes * 11)}명</strong>이 좋아합니다</span></p>
+      <p class="fpd"><b>${name}</b> 캡션 첫째 줄 캡션 첫째 줄 캡션 첫째 줄 <span class="m">... 더 보기</span></p>
+      <p class="fpt">${(i % 20) + 1}시간 전</p>
+    </article>`;
+  }
+  const FEED = ALL.length ? ALL.filter((_, i) => i % 3 === 0) : Array.from({ length: 12 }, () => null);
+  let shown = 0;
+  const feed = $("#feed");
+  function more(n = 6) {
+    feed.insertAdjacentHTML("beforeend", FEED.slice(shown, shown + n).map((it, j) => postHTML(it, shown + j)).join(""));
+    shown = Math.min(FEED.length, shown + n);
+    fill(feed);
+  }
+  more(6);
+  $("#homeBody").addEventListener("scroll", e => { const b = e.target; if (shown < FEED.length && b.scrollTop + b.clientHeight > b.scrollHeight - 1500) more(4); });
+
+  // ---- 메시지 ----
+  const MSG = ["사진을 보냈습니다", "릴스를 보냈습니다", "ㅋㅋㅋ 이거 봐", "내일 몇 시에 봐?", "고마워!", "좋아요를 눌렀습니다", "게시물을 보냈습니다", "확인했어", "ㅇㅋ", "다음에 같이 가자"];
+  const TIMES = ["방금", "12분", "1시간", "3시간", "5시간", "1일", "2일", "3일", "1주", "2주"];
+  $("#threads").innerHTML = NAMES.slice(0, 10).map((n, i) =>
+    `<button class="th${i < 2 ? " new" : ""}" data-chat="${i}"><i class="av"></i><p><b>${n}</b><small>${MSG[i % MSG.length]} · ${TIMES[i]}</small></p><span class="cam">${K("camera")}</span></button>`).join("");
+  function openChat(i) {
+    $("#chatName").textContent = NAMES[i];
+    const it = ALL[(i * 7) % Math.max(1, ALL.length)];
+    $("#chatBody").innerHTML = `<span class="day">오늘</span>
+      <p class="bub">이거 봤어?</p>
+      <div class="bub post"><div class="pm">${img(it)}</div><p>${it ? it.a : NAMES[i]}</p></div>
+      <p class="bub me">오 저장해 둘게</p>
+      <p class="bub">${MSG[i % MSG.length]}</p>`;
+    go("chat", "dm");
+  }
+
+  // ---- 탐색 ----
+  const XS = ALL.length ? ALL : Array.from({ length: 30 }, () => null);
+  $("#xgrid").innerHTML = XS.slice(0, 60).map((it, i) => {
+    const g = Math.floor(i / 5), p = i % 5;            // 5칸씩 한 묶음, 묶음마다 세로로 긴 칸 하나(왼쪽·오른쪽 번갈아)
+    const tall = p === 0;
+    const col = tall ? (g % 2 ? 3 : 1) : 0;
+    return `<button class="xt${tall ? " tall" : ""}" data-x="${i}"${col ? ` style="grid-column:${col}"` : ""}>${img(it)}${tall ? `<span class="rb">${K("reelsOn")}</span>` : ""}</button>`;
+  }).join("");
+  function openPost(i, title, back) {
+    $("#postTitle").textContent = title;
+    const list = XS.slice(i).concat(XS.slice(0, i)).slice(0, 12);
+    $("#postBody").innerHTML = list.map((it, j) => postHTML(it, i + j)).join("");
+    fill($("#postBody"));
+    $("#postBody").scrollTop = 0;
+    $("#s-post").dataset.tab = back;
+    go("post", back);
+  }
+
+  // ---- 프로필 ----
+  function renderPGrid(t) {
+    const g = $("#pgrid");
+    g.className = "pgrid" + (t === "reels" ? " r" : "");
+    g.innerHTML = t === "grid" ? "<i></i>".repeat(12) : t === "reels" ? "<i></i>".repeat(6) : `<p class="pempty">아직 없습니다</p>`;
+    document.querySelectorAll("#ptabs button").forEach(b => {
+      const on = b.dataset.pt === t; b.classList.toggle("on", on);
+      const k = b.dataset.pt === "grid" ? (on ? "gridOn" : "grid") : b.dataset.pt === "tag" ? (on ? "tagOn" : "tag") : b.dataset.pt === "reels" ? (on ? "reelsOn" : "reels") : (on ? "repostOn" : "repost");
+      b.firstElementChild.innerHTML = K(k);
+    });
+  }
+  renderPGrid("grid");
+
+  // ---- 탭 막대 ----
+  // 피그마 탭바 그대로라 선택 표시는 없다(릴스 탭에서는 끼운 릴스 화면이 자기 탭바를 그린다)
+  function paintTabs(tab) {
+    document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  }
+
+  // ---- 화면 이동 ----
+  const NOTAB = new Set(["reels", "chat", "menu", "saved"]);
+  const DARK = new Set(["reels", "saved"]);
+  function go(scr, back) {
+    if (back) S.from[scr] = back;
+    closePop();
+    const el = $("#s-" + scr);
+    if (el.tagName === "IFRAME") {
+      if (!el.src) el.src = el.dataset.src + "#" + S.mode;
+      else if (el.contentWindow && !el.contentWindow.location.hash.endsWith(S.mode)) el.contentWindow.location.hash = S.mode;
+    }
+    document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s === el));
+    el.classList.toggle("full", NOTAB.has(scr));
+    phone.classList.toggle("notab", NOTAB.has(scr));
+    phone.classList.toggle("dark", DARK.has(scr));
+    S.scr = scr;
+    paintTabs(el.dataset.tab);
+    // 릴스 영상은 릴스 화면에 있을 때만 돈다
+    try { const rv = $("#s-reels").contentDocument && $("#s-reels").contentDocument.getElementById("vid"); if (rv && rv.src) scr === "reels" ? rv.play().catch(() => {}) : rv.pause(); } catch (_) {}
+  }
+  function back() {
+    const to = S.from[S.scr] || "home";
+    go(to);
+  }
+  function tab(t) {
+    if (t === S.scr && t !== "reels") { const b = $("#s-" + t + " .body"); if (b) b.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    go(t);
+  }
+
+  // ---- 저장 (홈·탐색 게시물) ----
+  function setSaved(art, on) {
+    const key = art.dataset.key;
+    on ? S.saved.add(key) : S.saved.delete(key);
+    document.querySelectorAll(`.fp[data-key="${key}"] [data-act="save"]`).forEach(b => { b.innerHTML = K(on ? "saveOn" : "save"); b.setAttribute("aria-pressed", on); });
+  }
+  let popArt = null;
+  function openPop(btn) {
+    popArt = btn.closest(".fp");
+    const pr = phone.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    const sc = pr.width / phone.offsetWidth || 1;                  // 폰이 줄어 보일 때(높이 제한) 배율
+    const cy = (br.top + br.height / 2 - pr.top) / sc, left = (br.left - pr.left) / sc;
+    // 릴스 프레임처럼: 아이콘 왼쪽 15px에 오른쪽을 맞추고, 아이콘 가운데보다 14px 위가 팝오버 가운데
+    const bottom = Math.max(phone.offsetHeight - (cy + 25), 12);
+    layer.innerHTML = `<div class="shield" data-act="shield"></div>
+      <div class="pop" role="dialog" aria-label="컬렉션에 저장" style="left:${Math.max(8, left - 15 - 193)}px;bottom:${bottom}px">
+        <button class="chev" data-act="chev" aria-label="펼치기">${window.REELS_CHEV || '<svg width="10" height="5" viewBox="0 0 10 5" fill="none"><path d="M9.36328 4.33335L4.99965 0.666687L0.636009 4.33335" stroke-width="1.225" stroke-linecap="round" stroke-linejoin="round" stroke="#C3C3C3"/></svg>'}</button>
+        <div class="row2">
+          ${[0, 1, 2, 3].map(i => `<button class="c" data-c="${i}" aria-label="컬렉션 ${i + 1}"></button>`).join("")}
+          <span class="l l1">컬렉션</span><span class="l l2">컬렉션</span><span class="l l3">컬렉션</span><span class="l l4">컬렉션</span>
+        </div>
+      </div>`;
+  }
+  function closePop() { layer.innerHTML = ""; popArt = null; }
+
+  // ---- 클릭 ----
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button,[data-act]"); if (!t) return;
+    if (t.dataset.mode) return setMode(t.dataset.mode);
+    if (t.closest("#tabbar")) return tab(t.dataset.tab);
+    if (t.hasAttribute("data-back")) return back();
+    if (t.dataset.chat) return openChat(+t.dataset.chat);
+    if (t.dataset.x) return openPost(+t.dataset.x, "탐색 탭", "search");
+    if (t.dataset.pt) return renderPGrid(t.dataset.pt);
+    if (t.dataset.open === "menu") return go("menu", "profile");
+    if (t.dataset.open === "saved") return go("saved", "menu");
+    switch (t.dataset.act) {
+      case "like": {
+        const art = t.closest(".fp"), key = art.dataset.key, on = !S.liked.has(key);
+        on ? S.liked.add(key) : S.liked.delete(key);
+        t.classList.toggle("liked", on); t.innerHTML = K(on ? "likeOn" : "like");
+        const n = t.parentNode.lastChild; n.textContent = fmt(+n.textContent.replace(/\D/g, "") + (on ? 1 : -1));
+        return;
+      }
+      case "save": {
+        const art = t.closest(".fp"), on = S.saved.has(art.dataset.key);
+        if (S.mode === "asis") return setSaved(art, !on);
+        // 새 화면: 릴스와 같다. 누르면 컬렉션 팝오버, 고르면 저장, 바깥을 누르면 저장 없이 닫힘, 저장된 것을 누르면 취소
+        if (on) return setSaved(art, false);
+        return openPop(t);
+      }
+      case "chev": return t.closest(".pop").classList.add("open");
+      case "shield": return closePop();
+    }
+    if (t.dataset.c && popArt) {
+      t.classList.add("on");
+      const art = popArt; setSaved(art, true);
+      setTimeout(closePop, 220);
+    }
+  });
+
+  // 끼운 화면(릴스·저장됨)에서 오는 신호
+  addEventListener("message", e => {
+    const d = e.data; if (!d || d.ips !== "go") return;
+    if (d.to === "back") return S.scr === "saved" ? go("menu") : go(S.from[S.scr] || "home");
+    if (d.to === "reels") return;
+    tab(d.to);
+  });
+
+  // ---- 지금 / 새 화면 ----
+  function setMode(m) {
+    S.mode = m;
+    try { history.replaceState(null, "", "#" + m); } catch (_) {}
+    document.querySelectorAll(".mode button").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+    document.querySelectorAll("iframe.scr").forEach(f => { if (f.src) try { f.contentWindow.location.hash = m; } catch (_) {} });
+    closePop();
+    S.saved.clear();
+    document.querySelectorAll('.fp [data-act="save"]').forEach(b => { b.innerHTML = K("save"); b.setAttribute("aria-pressed", "false"); });
+  }
+  document.querySelectorAll(".mode button").forEach(b => b.classList.toggle("on", b.dataset.mode === S.mode));
+  addEventListener("keydown", e => { if (e.key === "Escape") { if (layer.innerHTML) closePop(); else if (S.from[S.scr]) back(); } });
+
+  go("home");
+})();
