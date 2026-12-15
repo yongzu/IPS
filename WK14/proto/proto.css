@@ -95,10 +95,6 @@ iframe.scr.on{visibility:visible;z-index:2}
 .ttl.sm{font-size:14px;line-height:17px;top:calc(var(--top) + 12px);height:17px}
 .dotted::after{content:"";position:absolute;right:0;top:0;width:8px;height:8px;border-radius:50%;background:#ea3336}  /* 키트 Dot 8px, 색은 릴스 프레임 알림 점 */
 .nav.plain{height:calc(var(--top) + 52px)}
-.who{position:absolute;left:40px;top:calc(var(--top) + 4px);display:flex;align-items:center;gap:10px}
-.who .av{width:32px;height:32px}
-.who b{display:block;font-size:14px;font-weight:600}
-.who small{display:block;color:#6f7680;font-size:11px}
 
 /* 검색칸 */
 .sbox{display:flex;align-items:center;gap:8px;height:36px;margin:4px 16px 8px;padding:0 12px;border-radius:10px;background:#f3f4f6;color:#6f7680;font-size:15px}
@@ -131,7 +127,7 @@ iframe.scr.on{visibility:visible;z-index:2}
 .st .me .av{width:100%;height:100%}
 .st .me em{position:absolute;right:2px;bottom:2px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0c1014;color:#fff;border:2px solid #fff}
 .st .me em svg{width:14px;height:14px}
-.st small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st small{display:block;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}  /* 브라우저 기본 smaller(9.17) 대신 정수 */
 
 /* 피드 게시물 (키트 'Type=User Reel (Feed)': 머리 50, 버튼 줄 40, 좋아요 24, 설명 2줄, 시간 11px) */
 .fp{padding-bottom:12px}
@@ -167,18 +163,108 @@ iframe.scr.on{visibility:visible;z-index:2}
 .th small{display:block;color:#6f7680;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .th.new b,.th.new small{font-weight:600;color:#0c1014}
 .th .cam{width:24px;height:24px;color:#6f7680}
-.chat{display:flex;flex-direction:column;gap:4px;padding:12px 12px 8px}
-.chat .day{align-self:center;margin:8px 0;color:#6f7680;font-size:11px}
-.bub{max-width:70%;padding:8px 12px;border-radius:18px;background:#efefef;font-size:15px;line-height:20px}
-.bub.me{align-self:flex-end;background:#3797f0;color:#fff}
-.bub.post{padding:0;overflow:hidden;width:200px;background:#efefef}
-.bub.post .pm{aspect-ratio:3/4;background:#dbdfe4}
-.bub.post .pm img{display:block;width:100%;height:100%;object-fit:cover}
-.bub.post p{padding:8px 12px;font-size:13px;font-weight:600}
-.cbar{flex:none;display:flex;align-items:center;gap:8px;height:44px;margin:4px 12px 10px;padding:0 6px;border-radius:22px;background:#f3f4f6;font-size:15px}
-.cbar .cam{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#3797f0;color:#fff}
-.cbar .cam svg{width:16px;height:16px}
-.cbar input{flex:1;height:100%}
+/* 대화: 실제 앱 화면(402pt로 환산)에서 잰 값.
+   위: 뒤로 동그라미 44(가운데 x37.8, 상태 막대 아래 35.8), 사진 32(x71.7), 이름 13 굵게·아이디 13, 통화·영상 유리 동그라미 44(가운데 x311.6, 367.9). 내용은 위쪽 흰 흐림 밑으로 지나간다.
+   공유한 릴스 170.4x305.9 r17.5 오른쪽 8.3, 왼쪽 8.3 떨어져 공유·저장 동그라미 31.5(#EFF1F5, 사이 12.2, 카드 가운데 높이).
+   안내 줄 9 회색, 시간 10, 말풍선 높이 39.8 글자 14(내 것 #84B6F9, 상대 #EFF1F5, 사진 28), '새 메시지' 줄 좌우 20.
+   입력 막대 385.8x43.7(왼쪽 7.9, 바닥에서 42.5) #F6F5F8, 카메라 동그라미 34 #6FD0FB, 오른쪽 아이콘 24 넷(가운데 x243.8, 281.8, 321.8, 361.8) */
+#s-chat{--nh:calc(var(--top) + 64px);--cb:calc(env(safe-area-inset-bottom,0px) + 8.5px)}
+html.framed #s-chat{--cb:42.5px}
+#s-chat>.nav{background:transparent}
+/* 실제 앱처럼 위쪽은 거의 흰색(상태 막대 아래 60까지), 87쯤 반, 130쯤 사라짐 */
+#s-chat::after{opacity:1;height:calc(var(--top) + 84px);background:linear-gradient(rgba(255,255,255,.97),rgba(255,255,255,.95) 42%,rgba(255,255,255,.5) 63%,rgba(255,255,255,0));-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#s-chat .nav .ic[data-back]{left:23.8px;top:calc(var(--top) + 21.8px);width:28px;height:28px}
+#s-chat .nav .ic[data-back]::before{inset:-8px}
+.who{position:absolute;left:71.7px;top:calc(var(--top) + 19.8px);display:flex;align-items:flex-start;gap:10.8px}
+.who .av{width:32px;height:32px}
+.who p{margin-top:1.6px}
+.who b{display:block;font-size:13px;font-weight:600;line-height:16px}
+.who small{display:block;margin-top:-.6px;font-size:13px;line-height:15px}
+.gbtn{position:absolute;top:calc(var(--top) + 13.8px);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#0c1014;
+  background:var(--g-bg);box-shadow:var(--g-sh);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);transition:scale .35s var(--spring)}
+.gbtn:active{scale:1.1}
+.gbtn svg{width:24px;height:24px}
+.gbtn.call{right:68.4px}.gbtn.vid{right:12.1px}  /* 오른쪽 기준(좁은 폰에서도 오른쪽 끝 12.1) */
+.chat{display:flex;flex-direction:column}
+#s-chat .body::after{content:"";display:block;flex:none;height:calc(8.3px + 43.7px + var(--cb))}  /* 입력 막대 자리 */
+.rmsg{display:flex;justify-content:flex-end;align-items:center;gap:8.3px;margin:26px 8.3px 0 0}
+.ctime+.rmsg,.cb+.rmsg{margin-top:16px}
+.rside{display:flex;flex-direction:column;gap:12.2px}
+.rbtn{display:grid;place-items:center;width:31.5px;height:31.5px;border-radius:50%;background:#eff1f5;color:#0c1014}
+.rbtn svg{width:16.5px;height:16.5px}
+.rbtn[data-act="csave"] svg{width:15px;height:15px}
+.rcard{position:relative;flex:none;width:170.4px;height:305.9px;border-radius:17.5px;overflow:hidden;background:linear-gradient(160deg,#dde7df,#c1eebd 45%,#85c098)}
+.rcard>img{display:block;width:100%;height:100%;object-fit:cover}
+.rcard::before{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(rgba(0,0,0,.28),transparent)}
+.rh{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:11.1px;color:#fff;font-size:13px;font-weight:600;text-shadow:0 0 6px rgba(0,0,0,.25)}
+.rh .av{width:19.7px;height:19.7px;background:#1c1c1e}
+.rplay{position:absolute;left:50%;top:50%;width:30px;height:34px;transform:translate(-44%,-50%);filter:drop-shadow(0 0 8px rgba(0,0,0,.2))}
+.rbadge{position:absolute;left:14.1px;bottom:14.1px;width:19px;height:19px}
+.csys{margin-top:18.7px;text-align:center;color:#6a6c6d;font-size:9px;line-height:12px}
+.csys b{font-weight:600;color:#676a69}
+.ctime{margin-top:25.6px;text-align:center;color:#67696b;font-size:10px;font-weight:500;line-height:13px}
+.ctime:first-child{margin-top:14px}
+.cb{display:flex;align-items:flex-end;gap:12.2px;margin-top:15.1px}
+.cb span{height:39.8px;padding:0 13px;border-radius:19.9px;font-size:14px;line-height:39.8px;white-space:nowrap}
+.cb.me{justify-content:flex-end;margin-right:8.3px}
+.cb.me span{background:#84b6f9;color:#fff}
+.cb.them{margin-left:15.7px}
+.cb.them .av{width:28px;height:28px}
+.cb.them span{background:#eff1f5;color:#0c1014}
+.cnew{display:flex;align-items:center;gap:10.5px;margin:11.5px 20.1px 0;height:12px;color:#67696b;font-size:10px;line-height:12px}
+.cnew::before,.cnew::after{content:"";flex:1;height:.9px;background:#74787c}
+.cnew+.cb{margin-top:17.6px}
+.cbar{position:absolute;left:7.9px;right:8.3px;bottom:var(--cb);z-index:5;display:flex;align-items:center;height:43.7px;padding:0 19.9px 0 4.85px;border-radius:21.85px;background:#f6f5f8;font-size:14px}
+.cbar .cam{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#6fd0fb;color:#fff}
+.cbar .cam svg{width:17px;height:17px}
+.cbar input{flex:1;height:100%;margin-left:10px}
+.cbar input::placeholder{color:#68676a}
+.cbar .ci{flex:none;width:24px;height:24px;color:#0c1014;margin-left:16px}
+.cbar .ci:nth-of-type(2){margin-left:0}  /* 마이크: 입력칸 바로 뒤 */
+.cbar .ci:nth-of-type(3){margin-left:14px}
+
+/* 알림: 실제 앱 화면(402pt로 환산)에서 잰 값.
+   위: 뒤로 동그라미 44(가운데 x37.8, 상태 막대 아래 31), 제목(아이디) 22 굵게 x75.3 + 작은 화살표 + 빨간 점 7.9, 오른쪽 알림 설정 종(가운데 x374.7).
+   팔로우 요청 줄 60(겹친 사진 52, 파란 점 7.9 #5466F6, 화살표), 묶음 제목 46(14 굵게, x16.2),
+   알림 줄 75.8: 사진 고리 66 또는 겹친 사진 58(왼쪽 아래 빨간 하트), 글자 x84.3 12·줄 간격 14, 시간 10 회색, 오른쪽 썸네일 40.2x56(오른쪽 16.2), 새 알림 줄은 #EBF7FF */
+#s-notif{--nh:calc(var(--top) + 54px);--ng:#65686c}
+#s-notif .nav .ic[data-back]{left:23.8px;top:calc(var(--top) + 17px);width:28px;height:28px}
+#s-notif .nav .ic[data-back]::before{inset:-8px}
+.ntl{position:absolute;left:75.3px;top:calc(var(--top) + 17.6px);display:flex;align-items:center;height:27px;font-size:22px;font-weight:700;line-height:27px;pointer-events:none}
+.ntl .cv{width:10.4px;height:6.9px;margin-left:4.5px}
+.ntl .rd{width:7.9px;height:7.9px;margin-left:4.8px;border-radius:50%;background:#eb3236}
+.nbell{position:absolute;right:14.3px;top:calc(var(--top) + 17.8px);width:26px;height:26px;color:#0c1014}
+.nreq{position:relative;display:flex;align-items:center;width:100%;height:60px;padding:0 15px 0 84.3px;text-align:left}
+.nreq .nav2{left:17.9px;top:calc(50% - 25.5px);width:52px;height:51px}
+.nreq .nav2 .av:first-child{width:38px;height:38px}
+.nreq .nav2 .av:nth-child(2){width:42px;height:42px}
+.nreq p{flex:1;min-width:0;font-size:12px;line-height:15px}
+.nreq b{display:block;font-weight:600}
+.nreq small{display:block;color:var(--ng);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nreq .bd{flex:none;width:7.9px;height:7.9px;border-radius:50%;background:#5466f6;margin-right:6.2px}
+.nreq .chev{flex:none;width:19px;height:19px;color:#0c1014}
+.nhead{height:46px;padding-left:16.2px;font-size:14px;font-weight:700;line-height:47px}
+.nrow{position:relative;display:flex;align-items:center;height:75.8px;padding:0 69px 0 84.3px}
+.nrow.hl{background:#ebf7ff}
+.nrow p{font-size:12px;line-height:14px;overflow-wrap:anywhere}  /* 한글은 글자마다 줄바꿈(실제 앱처럼), 숫자·영문 이름은 붙여 둔다 */
+.nrow p b{font-weight:600}
+.nrow small{color:var(--ng);font-size:10px}
+.nmsg{display:block;margin-top:9.6px;color:var(--ng);font-size:10px;line-height:14px}
+.nav1,.nav2{position:absolute;display:block}
+.nav1{left:10.9px;top:calc(50% - 33px);width:66px;height:66px}
+.nav1 .ring{display:block;width:100%;height:100%;padding:2.6px;background:linear-gradient(45deg,#FFD600,#FF7A00 28%,#FF0069 60%,#D300C5)}
+.nav1 .ring>.av{border-width:2.6px}
+.nav2{left:16.2px;top:calc(50% - 29px);width:58px;height:58px}
+.nav2 .av{position:absolute}
+.nav2 .av:first-child{left:0;top:0;width:40px;height:40px}
+.nav2 .av:nth-child(2){right:0;bottom:0;width:45px;height:45px;border:2.5px solid #fff;background-clip:padding-box;background-color:#c9ced4}
+.nrow.hl .nav2 .av:nth-child(2){border-color:#ebf7ff}
+.nhrt{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:#eb3238;color:#fff}
+.nav1 .nhrt{right:1.5px;bottom:1px}
+.nrow.hl .nhrt{border-color:#ebf7ff}
+.nhrt svg{width:11px;height:11px}
+.nth{position:absolute;right:16.2px;top:calc(50% - 28px);width:40.2px;height:56px;border-radius:6px;overflow:hidden;background:#efefef}
+.nth img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* 탐색 격자 (키트 Search: 3열, 묶음마다 세로로 긴 칸 하나) */
 .xgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((min(402px,100vw) - 2px) / 3 * 4 / 3);grid-auto-flow:dense;gap:1px}
@@ -212,7 +298,7 @@ iframe.scr.on{visibility:visible;z-index:2}
 /* 설정 및 활동: 실제 앱 화면(402pt로 환산)에서 잰 값.
    뒤로 동그라미 44(가운데 x37.5, 상태 막대 아래 30), 제목 가운데도 30, 검색 알약 위 126.7·높이 41·좌우 14,
    묶음 제목 높이 43(글자 가운데 24), 줄 48(아이콘 24는 x16, 글자 x52), Meta 계정 줄 58, 묶음 사이 띠 5 #EEF2F5 */
-#s-menu{--nh:calc(var(--top) + 72.7px);--set-title:14px;--set-ph:14px;--set-head:12px;--set-row:13.7px;--set-sub:12px}  /* 글자 크기는 실제 화면의 글자 폭·높이에 맞춤. 줄 13.7은 SF Pro 영문(Meta One 대문자 높이 9.6)과 한글 폭이 함께 맞는 값 */
+#s-menu{--nh:calc(var(--top) + 72.7px);--set-title:14px;--set-ph:14px;--set-head:12px;--set-row:14px;--set-sub:12px}  /* 글자 크기는 실제 화면의 글자 폭·높이에 맞춤. 글자 크기는 소수점 없이 정수 px(2026-12-15 사용자 지시) */
 #s-menu .nav .ic[data-back]{left:23.5px;top:calc(var(--top) + 16px);width:28px;height:28px}
 #s-menu .nav .ic[data-back]::before{inset:-8px}
 #s-menu .ttl.sm{top:calc(var(--top) + 20px);height:20px;line-height:20px;font-size:var(--set-title,16px);font-weight:700}
@@ -242,6 +328,7 @@ iframe.scr.on{visibility:visible;z-index:2}
 .tabbar .t{position:absolute;z-index:1;top:0;bottom:0;left:calc(var(--pad) + var(--step) * var(--n));width:var(--pw);display:grid;place-items:center;padding:0}
 .tabbar .home{--n:0}.tabbar .reels{--n:1}.tabbar .dm{--n:2}.tabbar .search{--n:3}.tabbar .me{--n:4}
 .tabbar .t>span{display:block;width:24px;height:24px;transition:transform .3s var(--spring)}
+.tabbar svg{overflow:visible}  /* 선택된 돋보기(tbSearchOn)는 24 칸을 꽉 채우고 0.9 테두리를 더해 칸 밖으로 0.45 나간다. 폰(3배 화면)에서 잘려 보이던 것 */
 .tabbar .t:active>span{transform:scale(.88)}
 .tabbar .reels>span{width:19px;height:22.5px}
 .tabbar .dm>span{position:relative;height:22px}

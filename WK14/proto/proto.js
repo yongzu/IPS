@@ -6,7 +6,7 @@
   const ALL = window.SAVED || [];
   const $ = s => document.querySelector(s);
   const phone = $("#phone"), layer = $("#layer"), root = document.documentElement;
-  const K = name => (window.KIT && KIT[name]) || "";
+  const K = name => (window.KIT && KIT[name]) || (window.IG_ICONS && IG_ICONS[name]) || "";
   const img = it => it ? `<img src="${IMG}${it.f}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "";
   const fmt = n => n.toLocaleString("ko-KR");
 
@@ -75,16 +75,61 @@
   const TIMES = ["방금", "12분", "1시간", "3시간", "5시간", "1일", "2일", "3일", "1주", "2주"];
   $("#threads").innerHTML = NAMES.slice(0, 10).map((n, i) =>
     `<button class="th${i < 2 ? " new" : ""}" data-chat="${i}"><i class="av"></i><p><b>${n}</b><small>${MSG[i % MSG.length]} · ${TIMES[i]}</small></p><span class="cam">${K("camera")}</span></button>`).join("");
+  // 대화: 실제 앱처럼 공유한 릴스는 오른쪽 카드(옆에 공유·저장 단추), 그 아래 회색 안내 줄, 가운데 시간, 말풍선, '새 메시지' 줄
+  const pick = n => ALL.length ? ALL[n % ALL.length] : null;
+  function reelCard(it, n, saved) {
+    return `<div class="rmsg">
+      <div class="rside"><button class="rbtn" aria-label="보내기">${K("share")}</button><button class="rbtn" data-act="csave" aria-pressed="${saved}" aria-label="저장">${K(saved ? "saveOn" : "save")}</button></div>
+      <div class="rcard">${img(it)}<span class="rh"><i class="av"></i><b>${it ? it.a : NAMES[n % NAMES.length]}</b></span><span class="rplay">${K("playBig")}</span><span class="rbadge">${K("reelBadge")}</span></div>
+    </div>`;
+  }
   function openChat(i) {
     $("#chatName").textContent = NAMES[i];
-    const it = ALL[(i * 7) % Math.max(1, ALL.length)];
-    $("#chatBody").innerHTML = `<span class="day">오늘</span>
-      <p class="bub">이거 봤어?</p>
-      <div class="bub post"><div class="pm">${img(it)}</div><p>${it ? it.a : NAMES[i]}</p></div>
-      <p class="bub me">오 저장해 둘게</p>
-      <p class="bub">${MSG[i % MSG.length]}</p>`;
+    $("#chatBody").innerHTML = `
+      <p class="ctime">어제 21:14</p>
+      <p class="cb them"><i class="av"></i><span>이거 봤어?</span></p>
+      ${reelCard(pick(i * 7 + 1), i + 1, true)}
+      <p class="csys">컬렉션에 추가했습니다: <b>컬렉션 1</b></p>
+      ${reelCard(pick(i * 7 + 2), i + 2, true)}
+      <p class="csys">컬렉션에 추가했습니다: <b>컬렉션 1</b></p>
+      <p class="ctime">17:05</p>
+      <p class="cb me"><span>안녕하세요</span></p>
+      <p class="cnew"><span>새 메시지</span></p>
+      <p class="cb them"><i class="av"></i><span>안녕하세요</span></p>`;
     go("chat", "dm");
+    const b = $("#chatBody"); b.scrollTop = b.scrollHeight;    // 실제 앱처럼 맨 아래(최근)부터
   }
+
+  // ---- 알림 (홈 하트) ----
+  // 묶음 제목 + 줄. 사진 고리(스토리 있음)는 한 사람, 겹친 동그라미는 여럿. 왼쪽 아래 빨간 하트 배지
+  const nm = n => `<b>${NAMES[n % NAMES.length]}</b>`;
+  const NOTI = [
+    ["추천"],
+    { hl: 1, ring: 1, t: `${nm(0)}님이 회원님의 스토리를 좋아합니다.`, ago: "24분", msg: 1 },
+    ["오늘"],
+    { t: `${nm(1)}님과 ${nm(2)}님이 회원님이 리포스트한 ${nm(3)}님의 릴스를 좋아합니다.`, ago: "3시간" },
+    { t: `${nm(4)}님, ${nm(1)}님 외 1명이 회원님이 리포스트한 ${nm(5)}님의 게시물을 좋아합니다.`, ago: "13시간" },
+    { t: `${nm(6)}님, ${nm(7)}님 외 1,255명이 회원님의 댓글을 좋아합니다: 댓글 내용`, ago: "15시간" },
+    ["어제"],
+    { ring: 1, t: `${nm(8)}님이 회원님이 리포스트한 ${nm(9)}님의 릴스를 좋아합니다.`, ago: "1일", msg: 1 },
+    ["최근 7일"],
+    { t: `${nm(10)}님, ${nm(11)}님 외 3명이 회원님의 스토리를 좋아합니다.`, ago: "1일" },
+    { t: `${nm(10)}님과 ${nm(2)}님이 회원님의 스토리를 좋아합니다.`, ago: "1일" },
+    { t: `${nm(5)}님이 회원님의 게시물을 저장했습니다.`, ago: "2일" },
+    { t: `${nm(3)}님, ${nm(4)}님 외 12명이 회원님의 릴스를 좋아합니다.`, ago: "3일" },
+    { ring: 1, t: `${nm(7)}님이 회원님을 팔로우하기 시작했습니다.`, ago: "4일", msg: 1 },
+    { t: `${nm(6)}님과 ${nm(9)}님이 회원님의 게시물을 좋아합니다.`, ago: "6일" },
+  ];
+  const heart = `<em class="nhrt">${K("likeOn")}</em>`;
+  $("#notifBody").innerHTML =
+    `<button class="nreq"><span class="nav2"><i class="av"></i><i class="av"></i></span><p><b>팔로우 요청</b><small>${NAMES[3 % NAMES.length]}님 외 7명</small></p><i class="bd"></i><span class="chev" data-k="chevR"></span></button>` +
+    NOTI.map((n, i) => Array.isArray(n) ? `<p class="nhead">${n[0]}</p>` :
+      `<div class="nrow${n.hl ? " hl" : ""}">
+        ${n.ring ? `<span class="nav1"><span class="ring"><i class="av"></i></span>${heart}</span>` : `<span class="nav2"><i class="av"></i><i class="av"></i>${heart}</span>`}
+        <p>${n.t} <small>${n.ago}</small>${n.msg ? `<span class="nmsg">메시지</span>` : ""}</p>
+        <span class="nth">${img(pick(i * 11 + 5))}</span>
+      </div>`).join("");
+  fill($("#notifBody"));
 
   // ---- 탐색 ----
   const XS = ALL.length ? ALL : Array.from({ length: 30 }, () => null);
@@ -169,7 +214,7 @@
   }
 
   // ---- 화면 이동 ----
-  const NOTAB = new Set(["chat", "menu", "saved"]);   // 릴스는 어두운 유리 탭 막대를 띄운다
+  const NOTAB = new Set(["chat", "menu", "saved", "notif"]);   // 릴스는 어두운 유리 탭 막대를 띄운다
   const DARK = new Set(["reels", "saved"]);
   function go(scr, back) {
     if (back) S.from[scr] = back;
@@ -235,6 +280,8 @@
     if (t.dataset.x) return openPost(+t.dataset.x, "탐색 탭", "search");
     if (t.dataset.pt) return renderPGrid(t.dataset.pt);
     if (t.dataset.open === "menu") return go("menu", "profile");
+    if (t.dataset.open === "notif") return go("notif", "home");
+    if (t.dataset.act === "csave") { const on = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", on); t.innerHTML = K(on ? "saveOn" : "save"); return; }
     if (t.dataset.open === "saved") return go("saved", S.scr === "search" ? "search" : "menu");  // 탐색 검색칸 옆 저장 아이콘에서도 연다
     switch (t.dataset.act) {
       case "like": {

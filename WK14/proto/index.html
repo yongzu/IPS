@@ -23,12 +23,22 @@
     <header class="nav">
       <button class="ic l1" data-k="plus" aria-label="만들기"></button>
       <h1 class="ttl logo"><span class="lg" data-k="igLogo" role="img" aria-label="Instagram"></span><span data-k="chevD"></span></h1>
-      <button class="ic r1 dotted" data-k="like" aria-label="알림"></button>
+      <button class="ic r1 dotted" data-k="like" data-open="notif" aria-label="알림"></button>
     </header>
     <div class="body" id="homeBody">
       <div class="stories" id="stories"></div>
       <div id="feed"></div>
     </div>
+  </section>
+
+  <!-- 알림 (홈 하트에서 열기). 실제 앱(2026-12, iOS 26) 화면에서 잰 치수: 묶음 제목 46, 줄 75.8, 오른쪽 썸네일 40x56 -->
+  <section class="scr" id="s-notif" data-tab="home">
+    <header class="nav">
+      <button class="ic l0" data-k="chevL" data-back aria-label="뒤로"></button>
+      <h1 class="ntl">username<span class="cv" data-k="chevS"></span><i class="rd"></i></h1>
+      <button class="nbell" data-k="bellSet" aria-label="알림 설정"></button>
+    </header>
+    <div class="body" id="notifBody"></div>
   </section>
 
   <!-- 메시지 -->
@@ -44,15 +54,20 @@
     </div>
   </section>
 
-  <!-- 대화 -->
+  <!-- 대화. 실제 앱(2026-12, iOS 26) 화면에서 잰 치수: 공유한 릴스 170x305 r17.5, 옆 단추 31.5, 말풍선 높이 40, 입력 막대 386x43.7 -->
   <section class="scr" id="s-chat" data-tab="dm">
     <header class="nav">
       <button class="ic l0" data-k="chevL" data-back aria-label="뒤로"></button>
-      <div class="who"><i class="av"></i><p><b id="chatName">친구</b><small>활동 중</small></p></div>
-      <button class="ic r1" data-k="camera" aria-label="영상 통화"></button>
+      <div class="who"><i class="av"></i><p><b id="chatName">친구</b><small>username</small></p></div>
+      <button class="gbtn call" data-k="call" aria-label="음성 통화"></button>
+      <button class="gbtn vid" data-k="video" aria-label="영상 통화"></button>
     </header>
     <div class="body chat" id="chatBody"></div>
-    <div class="cbar"><span class="cam" data-k="cam16"></span><input placeholder="메시지 입력..." aria-label="메시지 입력" id="chatIn"></div>
+    <div class="cbar">
+      <span class="cam" data-k="camera-filled16"></span>
+      <input placeholder="메시지 보내기..." aria-label="메시지 보내기" id="chatIn">
+      <span class="ci" data-k="mic"></span><span class="ci" data-k="picture"></span><span class="ci" data-k="stickers"></span><span class="ci" data-k="plusC"></span>
+    </div>
   </section>
 
   <!-- 탐색 -->
@@ -158,6 +173,8 @@
   </filter>
 </svg>
 <script src="kit.js"></script>
+<script src="../../WK15/ig-icons/ig-icons.js"></script>  <!-- 피그마 Instagram UI Icons(109개). kit.js 에 없는 이름은 여기서 찾는다 -->
+
 <script src="../app/data.js"></script>
 <script src="proto.js"></script>
 </body>
