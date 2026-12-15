@@ -22,7 +22,7 @@
   <section class="scr" id="s-home" data-tab="home">
     <header class="nav">
       <button class="ic l1" data-k="plus" aria-label="만들기"></button>
-      <h1 class="ttl">For you<span data-k="chevD"></span></h1>
+      <h1 class="ttl logo"><span class="lg" data-k="igLogo" role="img" aria-label="Instagram"></span><span data-k="chevD"></span></h1>
       <button class="ic r1 dotted" data-k="like" aria-label="알림"></button>
     </header>
     <div class="body" id="homeBody">
@@ -59,6 +59,7 @@
   <section class="scr" id="s-search" data-tab="search">
     <header class="nav plain">
       <label class="sbox top"><span data-k="search16"></span><input placeholder="검색" aria-label="검색"></label>
+      <button class="xsave" data-k="save" data-open="saved" aria-label="저장됨"></button>
     </header>
     <div class="body"><div class="xgrid" id="xgrid"></div></div>
   </section>
@@ -105,13 +106,30 @@
       <button class="ic l0" data-k="chevL" data-back aria-label="뒤로"></button>
       <h1 class="ttl sm">설정 및 활동</h1>
     </header>
+    <!-- 실제 앱(2026-12, iOS 26) 화면 치수: 검색 41 알약, 묶음 제목 43, 줄 48, 묶음 사이 회색 띠 5 -->
     <div class="body">
-      <label class="sbox"><span data-k="search16"></span><input placeholder="검색" aria-label="검색"></label>
-      <p class="glabel">회원님의 Instagram 이용 방법</p>
+      <label class="sbox set"><span data-k="search16"></span><input placeholder="검색" aria-label="검색"></label>
+      <p class="glabel">내 계정</p>
+      <button class="row two"><span data-k="stMeta"></span><b>Meta 계정<small>비밀번호, 보안, 개인정보, 크로스 프로필 환경, 광고 기본 설정</small></b><span class="chev" data-k="chevR"></span></button>
+      <i class="gband"></i>
+      <p class="glabel">내 Instagram 사용 방식</p>
       <button class="row" data-open="saved"><span data-k="save"></span><b>저장됨</b><span class="chev" data-k="chevR"></span></button>
-      <button class="row"><span data-k="activity"></span><b>내 활동</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stArchive"></span><b>보관</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stActivity"></span><b>내 활동</b><span class="chev" data-k="chevR"></span></button>
       <button class="row"><span data-k="bell"></span><b>알림</b><span class="chev" data-k="chevR"></span></button>
-      <button class="row"><span data-k="people"></span><b>친한 친구</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stTime"></span><b>시간 관리</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stEarly"></span><b>Instagram 얼리 액세스</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stIpad"></span><b>iPad용 Instagram</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stTv"></span><b>TV용 Instagram</b><span class="chev" data-k="chevR"></span></button>
+      <i class="gband"></i>
+      <p class="glabel">구독</p>
+      <button class="row"><span data-k="stPlus"></span><b>Instagram Plus</b><em>구독하지 않음</em><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stOne"></span><b>Meta One</b><em>구독하지 않음</em><span class="chev" data-k="chevR"></span></button>
+      <i class="gband"></i>
+      <p class="glabel">내 콘텐츠를 볼 수 있는 사람</p>
+      <button class="row"><span data-k="stLock"></span><b>계정 공개 범위</b><em>공개</em><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stClose"></span><b>친한 친구</b><span class="chev" data-k="chevR"></span></button>
+      <button class="row"><span data-k="stBlock"></span><b>차단됨</b><span class="chev" data-k="chevR"></span></button>
     </div>
   </section>
 

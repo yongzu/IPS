@@ -19,6 +19,7 @@
   .ins2 li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start;padding-top:24px;border-top:1px solid var(--rule)}
   .ins2 li:first-child{border-top:0;padding-top:0}
   .ins2 .n{color:var(--ink);font-size:1.6rem;font-weight:600;line-height:1.2}
+  .ins2 .n .stg{display:block;margin-bottom:4px;font-size:12pt;font-weight:600;color:var(--faint)}
   .ins2 .n small{display:block;margin-top:6px;font-size:12pt;font-weight:400;color:var(--faint)}
   .ins2 h3{color:var(--ink);font-weight:600}
   .ins2 .to{margin-top:8px;color:var(--text)}
@@ -53,22 +54,24 @@
     </div>
     <div class="why">
       <div class="box now"><h3>저장 <span>넣을 때</span></h3><p>고르기 귀찮아 한곳에 몰아 넣는다.</p></div>
-      <div class="box"><h3>탐색 <span>찾을 때</span></h3><p>컬렉션 안에서 헤맨다.</p></div>
-      <div class="box"><h3>관리 <span>찾은 뒤</span></h3><p>자주 볼 것도 묻힌다.</p></div>
+      <div class="box"><h3>탐색 <span>찾을 때</span></h3><p>수백 개를 시간순으로 내려 본다.</p></div>
+      <div class="box"><h3>관리 <span>찾은 뒤</span></h3><p>한 번 넣으면 다시 나누지 않는다.</p></div>
     </div>
     <p class="lead" style="margin-top:14px">못 찾는 건 찾을 때지만, 원인은 <b style="color:var(--ink);font-weight:400">넣을 때</b>부터 → 저장부터 고친다.</p>
   </section>
 
   <section class="sec" id="insight">
     <div class="sec-head"><span class="num">02</span><h2>인사이트</h2></div>
-    <ol class="ins2">
-      <li><div class="n">10% ↓<small>Pinterest, 최근 보드 3개만 보여 주자 저장 시간이 줄었다</small></div>
-        <div><h3>고르려면 릴스를 멈춰야 한다.</h3><p class="to">→ <b>한 번 누르면 일단 전체에 저장</b>. 컬렉션은 최근 것 몇 개만, 고르는 건 원할 때만.</p></div></li>
-      <li><div class="n">약 60%<small>지금 저장 창이 보던 릴스를 덮는 넓이(앱 캡처로 잰 값)</small></div>
-        <div><h3>저장 창이 릴스를 덮어서 흐름이 끊긴다.</h3><p class="to">→ <b>릴스 안 가리는 자리에</b>. 알림 한 줄, 버튼 옆 정도로만.</p></div></li>
-      <li><div class="n">8 / 8<small>저장함 밖 수단을 쓴다, 인스타그램 DM 공유 25.3%</small></div>
-        <div><h3>이미 보내기를 저장처럼 쓴다.</h3><p class="to">→ <b>보내기 시트에 저장 자리</b>. 첫 번째 원을 저장됨으로.</p></div></li>
+    <p class="statement">사람은 정리하지 않는다.<br><em>정리 안 해도 다시 찾게.</em></p>
+    <ol class="ins2" style="margin-top:36px">
+      <li><div class="n"><span class="stg">저장</span>10% ↓<small>Pinterest, 최근 보드 몇 개만 보여 주자 저장 시간이 줄었다</small></div>
+        <div><h3>넣을 때는 고르기 싫다.</h3><p class="to">고르려면 릴스를 멈춰야 함 → 전체에 몰아 넣음.</p><p class="to">→ <b>한 번 누르면 일단 전체에 저장</b>. 컬렉션은 최근 것 몇 개만, 릴스 안 가리는 자리에, 보내기 시트에도.</p></div></li>
+      <li><div class="n"><span class="stg">탐색</span>56~68%<small>파일 찾을 때 둘러보기를 쓴다. 검색은 4~15% (Bergman 외, 2008)</small></div>
+        <div><h3>찾을 때는 검색 말고 둘러본다.</h3><p class="to">그런데 수백 개가 시간순 한 줄 → 어떤 맥락에서 저장했는지도 안 남음.</p><p class="to">→ <b>둘러보기 쉽게</b>. 일자별로 나누기, 크게·작게 보기, 정렬 바꾸기, 하트로 거르기, 관련 저장물 이어 보기.</p></div></li>
+      <li><div class="n"><span class="stg">관리</span>약 10번<small>저장물 하나를 다른 컬렉션으로 옮길 때 누르는 횟수</small></div>
+        <div><h3>한 번 넣으면 다시 손보지 않는다.</h3><p class="to">나누고 합치려면 하나씩 옮겨야 함 → 섞인 채로 둠.</p><p class="to">→ <b>하고 싶을 때만 가볍게</b>. 컬렉션 합치기, 나누기.</p></div></li>
     </ol>
+    <p class="lead" style="margin-top:24px">정리한 사람이 더 빨리 찾지는 않는다 (Whittaker 외, 2011) → 무게는 탐색에, 관리는 최소로.</p>
   </section>
 
   <section class="sec" id="solution">
@@ -115,20 +118,22 @@
     <div class="sec-head"><span class="num">04</span><h2>다음, 탐색과 관리</h2></div>
     <div class="concepts">
       <div class="concept">
-        <div class="concept-head"><span class="key">탐색</span><h3>기억나는 단서로 좁히기</h3></div>
+        <div class="concept-head"><span class="key">탐색</span><h3>둘러보기 쉽게</h3><span class="from">검색 대신 둘러보며 좁히기</span></div>
         <div class="shots">
-          <figure><img src="../img/e1.png" alt="저장 무렵으로 찾기" loading="lazy"><figcaption>저장 무렵으로 찾기</figcaption></figure>
-          <figure><img src="../img/e2.png" alt="오므려 촘촘하게" loading="lazy"><figcaption>오므려 촘촘하게</figcaption></figure>
-          <figure><img src="../img/e3.png" alt="비슷한 내 저장물" loading="lazy"><figcaption>비슷한 내 저장물</figcaption></figure>
+          <figure><img src="../img/e1.png" alt="일자별 구분" loading="lazy"><figcaption>일자별 구분</figcaption></figure>
+          <figure><img src="../img/e2.png" alt="확대축소해서 보기" loading="lazy"><figcaption>확대축소해서 보기</figcaption></figure>
+          <figure><img src="../img/m2.png" alt="정렬 바꾸기" loading="lazy"><figcaption>정렬 바꾸기</figcaption></figure>
+          <figure><img src="../img/m1.png" alt="하트로 거르기" loading="lazy"><figcaption>하트로 거르기</figcaption></figure>
+          <figure><img src="../img/e3.png" alt="관련 저장물" loading="lazy"><figcaption>관련 저장물</figcaption></figure>
         </div>
+        <p>하트 → 표시한 것만 모아 보면 저장물에 위계가 생김. 다만 인스타그램 좋아요(하트)와 겹침 → 표시 방법 따로 정할 것.</p>
       </div>
       <div class="concept">
-        <div class="concept-head"><span class="key">관리</span><h3>자주 볼 건 앞에 꺼내 두기</h3></div>
+        <div class="concept-head"><span class="key">관리</span><h3>하고 싶을 때만 가볍게</h3><span class="from">컬렉션 합치기, 나누기</span></div>
         <div class="shots">
-          <figure><img src="../img/m1.png" alt="앞에 두기, 하트와 고정" loading="lazy"><figcaption>앞에 두기, 하트와 고정</figcaption></figure>
-          <figure><img src="../img/m2.png" alt="정렬 바꾸기" loading="lazy"><figcaption>정렬 바꾸기</figcaption></figure>
           <figure><img src="../img/m3.png" alt="합치기, 나누기" loading="lazy"><figcaption>합치기, 나누기</figcaption></figure>
         </div>
+        <p>빼기는 지금 있는 컬렉션에서 삭제로 충분 → 새로 만들지 않음.</p>
       </div>
     </div>
     <p class="v1">리서치 출처, 단계별 원인 → <a href="../">자세한 버전(ver.1)</a></p>

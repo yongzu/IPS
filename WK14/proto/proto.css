@@ -3,16 +3,16 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 /* 글꼴: WK14/app 과 같다. 영문·숫자 SF Pro Text, 한글 산돌고딕네오. 글꼴 파일은 넣지 않는다 */
-@font-face{font-family:"IPS Latin";font-weight:400;src:local("SF Pro Text Regular"),local("SFProText-Regular")}
-@font-face{font-family:"IPS Latin";font-weight:500;src:local("SF Pro Text Medium"),local("SFProText-Medium")}
-@font-face{font-family:"IPS Latin";font-weight:600;src:local("SF Pro Text Semibold"),local("SFProText-Semibold")}
-@font-face{font-family:"IPS Latin";font-weight:700 900;src:local("SF Pro Text Bold"),local("SFProText-Bold")}
+/* 글꼴: 한글·영어 모두 SF Pro를 먼저 쓴다(사용자 지시 2026-12-15). SF Pro에는 한글 글자가 없어 한글은 iOS처럼 Apple SD Gothic Neo(없으면 시스템 한글 글꼴)로 이어진다.
+   SF-Pro.ttf(가변: 굵기 1~1000, 광학 크기 17~28은 글자 크기에 맞춰 자동으로 Text/Display)는 공개 저장소에 올리지 않는다.
+   이 PC에서는 .gitignore된 WK15/apple-ds/local의 파일을 읽고, 깃허브 페이지에서는 그 파일이 없으므로 설치된 SF Pro나 애플 기기의 시스템 글꼴을 쓴다. */
+@font-face{font-family:"SF Pro";font-weight:1 1000;font-style:normal;src:local("SF Pro"),local("SF Pro Text"),url("../../WK15/apple-ds/local/sfsym/x/Library/Fonts/SF-Pro.ttf") format("truetype")}
 @font-face{font-family:"IPS Ko";font-weight:400;src:local("AppleSDGothicNeoR00"),local("AppleSDGothicNeo-Regular")}
 @font-face{font-family:"IPS Ko";font-weight:500;src:local("AppleSDGothicNeoM00"),local("AppleSDGothicNeo-Medium")}
 @font-face{font-family:"IPS Ko";font-weight:600;src:local("AppleSDGothicNeoSB00"),local("AppleSDGothicNeo-SemiBold")}
 @font-face{font-family:"IPS Ko";font-weight:700 900;src:local("AppleSDGothicNeoB00"),local("AppleSDGothicNeo-Bold")}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#e9e9ec;color:#0c1014;
-  font-family:"IPS Latin","IPS Ko",-apple-system,"SF Pro Text","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+  font-family:"SF Pro",-apple-system,"IPS Ko","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 input{font:inherit;color:inherit;background:none;border:0;outline:0;min-width:0}
 svg{display:block}
@@ -56,7 +56,6 @@ html.framed .homebar{display:block}
 .scr{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;background:#fff;border:0;width:100%;
   --nh:calc(var(--top) + 41px)}
 .scr.on{display:flex}
-#s-search{--nh:calc(var(--top) + 52px)}
 iframe.scr{display:block;visibility:hidden;height:100%}
 iframe.scr.on{visibility:visible;z-index:2}
 .body{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
@@ -107,6 +106,16 @@ iframe.scr.on{visibility:visible;z-index:2}
 .sbox input{flex:1;height:100%}
 .sbox input::placeholder{color:#6f7680}
 .sbox.top{margin:8px 16px}
+/* 탐색: 실제 앱처럼 검색 알약(높이 43.4, 좌 16.2, 오른쪽 끝 346)과 오른쪽 저장 아이콘(가운데 x374), 격자는 알약 아래 12 */
+#s-search{--nh:calc(var(--top) + 66px);--set-ph:14px}
+#s-search .nav.plain{height:var(--nh)}
+#s-search .sbox.top{position:absolute;left:16.2px;right:56px;top:calc(var(--top) + 10.5px);height:43.4px;margin:0;padding:0 14.6px;border-radius:21.7px;background:#eef2f5;gap:8px;font-size:var(--set-ph,16px)}
+.xsave{position:absolute;right:15.5px;top:calc(var(--top) + 19.5px);width:25px;height:25px;color:#0c1014;transition:scale .35s var(--spring)}
+.xsave:active{scale:1.12}
+/* 홈 제목: For you 자리에 인스타그램 글자 로고(116x25.7, 글자 가운데가 아이콘 가운데와 같게), 오른쪽 아래 화살표 */
+.ttl.logo{top:calc(var(--top) + 10.6px);height:25.7px;align-items:flex-start;gap:5.5px}
+.ttl.logo .lg{width:116.2px;height:25.7px}
+.ttl.logo>span:last-child{margin-top:3.4px}
 
 /* 동그라미 사진 자리 */
 .av{flex:none;display:block;border-radius:50%;background:#dbdfe4}
@@ -200,13 +209,24 @@ iframe.scr.on{visibility:visible;z-index:2}
 .pgrid.r i{aspect-ratio:9/16}
 .pempty{grid-column:1/-1;padding:60px 20px;color:#6f7680;font-size:14px;text-align:center}
 
-/* 설정 및 활동 */
-.glabel{padding:14px 16px 6px;color:#6f7680;font-size:13px;font-weight:600}
-.row{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0 16px;text-align:left}
+/* 설정 및 활동: 실제 앱 화면(402pt로 환산)에서 잰 값.
+   뒤로 동그라미 44(가운데 x37.5, 상태 막대 아래 30), 제목 가운데도 30, 검색 알약 위 126.7·높이 41·좌우 14,
+   묶음 제목 높이 43(글자 가운데 24), 줄 48(아이콘 24는 x16, 글자 x52), Meta 계정 줄 58, 묶음 사이 띠 5 #EEF2F5 */
+#s-menu{--nh:calc(var(--top) + 72.7px);--set-title:14px;--set-ph:14px;--set-head:12px;--set-row:13.7px;--set-sub:12px}  /* 글자 크기는 실제 화면의 글자 폭·높이에 맞춤. 줄 13.7은 SF Pro 영문(Meta One 대문자 높이 9.6)과 한글 폭이 함께 맞는 값 */
+#s-menu .nav .ic[data-back]{left:23.5px;top:calc(var(--top) + 16px);width:28px;height:28px}
+#s-menu .nav .ic[data-back]::before{inset:-8px}
+#s-menu .ttl.sm{top:calc(var(--top) + 20px);height:20px;line-height:20px;font-size:var(--set-title,16px);font-weight:700}
+.sbox.set{height:41px;margin:0 14px 4px;padding:0 14px;border-radius:20.5px;background:#eef2f5;gap:8px;font-size:var(--set-ph,16px)}
+.glabel{height:43px;padding:5px 16px 0;line-height:38px;color:#6f7680;font-size:var(--set-head,14px);font-weight:600}
+.gband{display:block;height:5px;background:#eef2f5}
+.row{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 15px 0 16px;text-align:left}
+.row.two{height:58px}
 .row>span{flex:none;width:24px;height:24px}
-.row b{flex:1;font-size:15px;font-weight:400}
-.row .chev{width:16px;height:16px;color:#6f7680}
-.row .chev svg{width:16px;height:16px}
+.row b{flex:1;min-width:0;font-size:var(--set-row,16px);font-weight:400;line-height:20px}
+.row b small{display:block;color:#6f7680;font-size:var(--set-sub,13px);line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row em{flex:none;font-style:normal;color:#6f7680;font-size:var(--set-sub,14px);margin-right:-5px}  /* 실제 화면처럼 오른쪽 끝 x361 */
+.row .chev{width:19px;height:19px;color:#0c1014}
+.row .chev svg{width:19px;height:19px}
 
 /* 탭 막대: iOS 26 리퀴드 글래스처럼 바닥에서 떠 있는 유리 알약(사용자 화면 녹화 15:51 기준, 402pt 폰에서 잰 값).
    펼침 354x60 r30, 바닥에서 20 / 아래로 내리면 바닥 가운데를 기준으로 0.83배로 줄고, 올리면 돌아온다.

@@ -235,7 +235,7 @@
     if (t.dataset.x) return openPost(+t.dataset.x, "탐색 탭", "search");
     if (t.dataset.pt) return renderPGrid(t.dataset.pt);
     if (t.dataset.open === "menu") return go("menu", "profile");
-    if (t.dataset.open === "saved") return go("saved", "menu");
+    if (t.dataset.open === "saved") return go("saved", S.scr === "search" ? "search" : "menu");  // 탐색 검색칸 옆 저장 아이콘에서도 연다
     switch (t.dataset.act) {
       case "like": {
         const art = t.closest(".fp"), key = art.dataset.key, on = !S.liked.has(key);
@@ -264,7 +264,7 @@
   // 끼운 화면(릴스·저장됨)에서 오는 신호
   addEventListener("message", e => {
     const d = e.data; if (!d || d.ips !== "go") return;
-    if (d.to === "back") return S.scr === "saved" ? go("menu") : go(S.from[S.scr] || "home");
+    if (d.to === "back") return S.scr === "saved" ? go(S.from.saved || "menu") : go(S.from[S.scr] || "home");
     if (d.to === "reels") return;
     tab(d.to);
   });

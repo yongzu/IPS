@@ -15,3 +15,5 @@ desktop.ini
 # WK14 UT: thumbnails captured from other people's posts, local only
 WK14/ut/img/
 WK14/ut/capture/
+# WK15 애플 디자인 자료: 애플 원문·글꼴·앱 파일은 라이선스 때문에 로컬에만
+WK15/apple-ds/local/

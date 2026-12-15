@@ -5,16 +5,16 @@ html,body{height:100%}
 /* 글꼴: 영문·숫자 SF Pro Text, 한글 산돌고딕네오(Apple SD Gothic Neo).
    이 PC(윈도)에 설치된 이름으로 찾고, 아이폰·맥에서는 시스템 글꼴(-apple-system)이 같은 두 글꼴이다.
    글꼴 파일은 라이선스 때문에 저장소·아티팩트에 넣지 않는다 */
-@font-face{font-family:"IPS Latin";font-weight:400;src:local("SF Pro Text Regular"),local("SFProText-Regular")}
-@font-face{font-family:"IPS Latin";font-weight:500;src:local("SF Pro Text Medium"),local("SFProText-Medium")}
-@font-face{font-family:"IPS Latin";font-weight:600;src:local("SF Pro Text Semibold"),local("SFProText-Semibold")}
-@font-face{font-family:"IPS Latin";font-weight:700 900;src:local("SF Pro Text Bold"),local("SFProText-Bold")}
+/* 글꼴: 한글·영어 모두 SF Pro를 먼저 쓴다(사용자 지시 2026-12-15). SF Pro에는 한글 글자가 없어 한글은 iOS처럼 Apple SD Gothic Neo(없으면 시스템 한글 글꼴)로 이어진다.
+   SF-Pro.ttf(가변: 굵기 1~1000, 광학 크기 17~28은 글자 크기에 맞춰 자동으로 Text/Display)는 공개 저장소에 올리지 않는다.
+   이 PC에서는 .gitignore된 WK15/apple-ds/local의 파일을 읽고, 깃허브 페이지에서는 그 파일이 없으므로 설치된 SF Pro나 애플 기기의 시스템 글꼴을 쓴다. */
+@font-face{font-family:"SF Pro";font-weight:1 1000;font-style:normal;src:local("SF Pro"),local("SF Pro Text"),url("../../WK15/apple-ds/local/sfsym/x/Library/Fonts/SF-Pro.ttf") format("truetype")}
 @font-face{font-family:"IPS Ko";font-weight:400;src:local("AppleSDGothicNeoR00"),local("AppleSDGothicNeo-Regular")}
 @font-face{font-family:"IPS Ko";font-weight:500;src:local("AppleSDGothicNeoM00"),local("AppleSDGothicNeo-Medium")}
 @font-face{font-family:"IPS Ko";font-weight:600;src:local("AppleSDGothicNeoSB00"),local("AppleSDGothicNeo-SemiBold")}
 @font-face{font-family:"IPS Ko";font-weight:700 900;src:local("AppleSDGothicNeoB00"),local("AppleSDGothicNeo-Bold")}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#e9e9ec;color:#000;
-  font-family:"IPS Latin","IPS Ko",-apple-system,"SF Pro Text","Apple SD Gothic Neo",sans-serif;
+  font-family:"SF Pro",-apple-system,"IPS Ko","Apple SD Gothic Neo",sans-serif;
   letter-spacing:-.04em;-webkit-font-smoothing:antialiased}
 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 img{-webkit-user-drag:none;user-select:none}

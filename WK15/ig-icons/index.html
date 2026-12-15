@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인스타그램 UI 아이콘 109 (IPS WK15)</title>
+<style>
+body{margin:0;padding:28px;font:14px/1.5 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;color:#0c1014;background:#fff}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:#6f7680}
+input{width:280px;height:36px;padding:0 14px;border:0;border-radius:18px;background:#eef2f5;font:inherit;margin-bottom:12px}
+h2{font-size:14px;margin:22px 0 8px;color:#6f7680}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 10px;border:0;border-radius:12px;background:#f7f8fa;font:11px/1.3 inherit;color:#0c1014;cursor:pointer}
+button:hover{background:#eef2f5}button svg{width:24px;height:24px}button small{color:#6f7680}
+#t{position:fixed;left:50%;bottom:24px;translate:-50% 0;padding:8px 14px;border-radius:18px;background:#0c1014;color:#fff;opacity:0;transition:opacity .2s}
+</style>
+<h1>인스타그램 UI 아이콘 109</h1>
+<p>피그마 Instagram - UI Icons (Community), 페이지 Icons(5:426). 누르면 키가 복사된다. 프로토에서는 <code>ig-icons.js</code>를 불러 <code>IG_ICONS[키]</code>로 쓴다.</p>
+<input id="q" placeholder="이름으로 찾기 (save, chevron…)" aria-label="찾기">
+<div id="out"></div><div id="t"></div>
+<script src="ig-icons.js"></script>
+<script>
+fetch('icons.json').then(r=>r.json()).then(list=>{
+  const out=document.getElementById('out'),q=document.getElementById('q'),t=document.getElementById('t');
+  function draw(){const s=q.value.trim().toLowerCase();out.innerHTML='';
+    for(const size of [24,16,32]){const items=list.filter(e=>e.size===size&&(!s||e.name.toLowerCase().includes(s)||e.key.includes(s)));if(!items.length)continue;
+      out.insertAdjacentHTML('beforeend',`<h2>${size}px · ${items.length}</h2><div class="g">${items.map(e=>`<button data-k="${e.key}" title="${e.name} · node ${e.node}">${IG_ICONS[e.key]}<span>${e.name.split(' / ')[1]}</span><small>${e.key}</small></button>`).join('')}</div>`)}}
+  out.onclick=e=>{const b=e.target.closest('button');if(!b)return;navigator.clipboard?.writeText(b.dataset.k);t.textContent=b.dataset.k+' 복사됨';t.style.opacity=1;setTimeout(()=>t.style.opacity=0,900)};
+  q.oninput=draw;draw();
+});
+</script>
+</html>

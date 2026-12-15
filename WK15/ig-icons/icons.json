@@ -1,0 +1,765 @@
+[
+ {
+  "name": "16 / Gallery",
+  "size": 16,
+  "key": "gallery16",
+  "file": "svg/16/gallery.svg",
+  "node": "51:1745"
+ },
+ {
+  "name": "16 / Reel",
+  "size": 16,
+  "key": "reel16",
+  "file": "svg/16/reel.svg",
+  "node": "51:1747"
+ },
+ {
+  "name": "16 / Pinned",
+  "size": 16,
+  "key": "pinned16",
+  "file": "svg/16/pinned.svg",
+  "node": "51:1749"
+ },
+ {
+  "name": "16 / Notify",
+  "size": 16,
+  "key": "notify16",
+  "file": "svg/16/notify.svg",
+  "node": "51:1751"
+ },
+ {
+  "name": "16 / Tagged",
+  "size": 16,
+  "key": "tagged16",
+  "file": "svg/16/tagged.svg",
+  "node": "51:1753"
+ },
+ {
+  "name": "16 / Suggested Users (Filled)",
+  "size": 16,
+  "key": "suggested-users-filled16",
+  "file": "svg/16/suggested-users-filled.svg",
+  "node": "51:1755"
+ },
+ {
+  "name": "16 / Suggested Users",
+  "size": 16,
+  "key": "suggested-users16",
+  "file": "svg/16/suggested-users.svg",
+  "node": "51:1757"
+ },
+ {
+  "name": "16 / Link",
+  "size": 16,
+  "key": "link16",
+  "file": "svg/16/link.svg",
+  "node": "51:1759"
+ },
+ {
+  "name": "16 / Like",
+  "size": 16,
+  "key": "like16",
+  "file": "svg/16/like.svg",
+  "node": "51:1761"
+ },
+ {
+  "name": "16 / Like (Filled)",
+  "size": 16,
+  "key": "like-filled16",
+  "file": "svg/16/like-filled.svg",
+  "node": "51:1763"
+ },
+ {
+  "name": "16 / Comment (Filled)",
+  "size": 16,
+  "key": "comment-filled16",
+  "file": "svg/16/comment-filled.svg",
+  "node": "51:1765"
+ },
+ {
+  "name": "16 / Location",
+  "size": 16,
+  "key": "location16",
+  "file": "svg/16/location.svg",
+  "node": "51:1767"
+ },
+ {
+  "name": "16 / Location (Large)",
+  "size": 16,
+  "key": "location-large16",
+  "file": "svg/16/location-large.svg",
+  "node": "51:1771"
+ },
+ {
+  "name": "16 / Sound On",
+  "size": 16,
+  "key": "sound-on16",
+  "file": "svg/16/sound-on.svg",
+  "node": "51:1773"
+ },
+ {
+  "name": "16 / No Sound",
+  "size": 16,
+  "key": "no-sound16",
+  "file": "svg/16/no-sound.svg",
+  "node": "51:1775"
+ },
+ {
+  "name": "16 / Soundwave",
+  "size": 16,
+  "key": "soundwave16",
+  "file": "svg/16/soundwave.svg",
+  "node": "51:1777"
+ },
+ {
+  "name": "16 / Music",
+  "size": 16,
+  "key": "music16",
+  "file": "svg/16/music.svg",
+  "node": "51:1779"
+ },
+ {
+  "name": "16 / Verfied Badge",
+  "size": 16,
+  "key": "verfied-badge16",
+  "file": "svg/16/verfied-badge.svg",
+  "node": "51:1781"
+ },
+ {
+  "name": "16 / Verfied Badge Small",
+  "size": 16,
+  "key": "verfied-badge-small16",
+  "file": "svg/16/verfied-badge-small.svg",
+  "node": "51:1783"
+ },
+ {
+  "name": "16 / Check Round",
+  "size": 16,
+  "key": "check-round16",
+  "file": "svg/16/check-round.svg",
+  "node": "51:1785"
+ },
+ {
+  "name": "16 / Threads",
+  "size": 16,
+  "key": "threads16",
+  "file": "svg/16/threads.svg",
+  "node": "51:1787"
+ },
+ {
+  "name": "16 / Plays",
+  "size": 16,
+  "key": "plays16",
+  "file": "svg/16/plays.svg",
+  "node": "51:1789"
+ },
+ {
+  "name": "16 / Music Note",
+  "size": 16,
+  "key": "music-note16",
+  "file": "svg/16/music-note.svg",
+  "node": "51:1791"
+ },
+ {
+  "name": "16 / Gift",
+  "size": 16,
+  "key": "gift16",
+  "file": "svg/16/gift.svg",
+  "node": "51:1793"
+ },
+ {
+  "name": "16 / Star",
+  "size": 16,
+  "key": "star16",
+  "file": "svg/16/star.svg",
+  "node": "51:1795"
+ },
+ {
+  "name": "16 / Exclusive",
+  "size": 16,
+  "key": "exclusive16",
+  "file": "svg/16/exclusive.svg",
+  "node": "51:1797"
+ },
+ {
+  "name": "16 / Filters",
+  "size": 16,
+  "key": "filters16",
+  "file": "svg/16/filters.svg",
+  "node": "51:1799"
+ },
+ {
+  "name": "16 / Highlight",
+  "size": 16,
+  "key": "highlight16",
+  "file": "svg/16/highlight.svg",
+  "node": "51:1801"
+ },
+ {
+  "name": "16 / Expand",
+  "size": 16,
+  "key": "expand16",
+  "file": "svg/16/expand.svg",
+  "node": "51:1803"
+ },
+ {
+  "name": "16 / Sponsored",
+  "size": 16,
+  "key": "sponsored16",
+  "file": "svg/16/sponsored.svg",
+  "node": "51:1805"
+ },
+ {
+  "name": "16 / Mention",
+  "size": 16,
+  "key": "mention16",
+  "file": "svg/16/mention.svg",
+  "node": "51:1807"
+ },
+ {
+  "name": "16 / Camera (Filled)",
+  "size": 16,
+  "key": "camera-filled16",
+  "file": "svg/16/camera-filled.svg",
+  "node": "51:1809"
+ },
+ {
+  "name": "16 / Camera",
+  "size": 16,
+  "key": "camera16",
+  "file": "svg/16/camera.svg",
+  "node": "51:1811"
+ },
+ {
+  "name": "16 / Search",
+  "size": 16,
+  "key": "search16",
+  "file": "svg/16/search.svg",
+  "node": "51:1813"
+ },
+ {
+  "name": "16 / Poll",
+  "size": 16,
+  "key": "poll16",
+  "file": "svg/16/poll.svg",
+  "node": "51:1815"
+ },
+ {
+  "name": "16 / Hashtag",
+  "size": 16,
+  "key": "hashtag16",
+  "file": "svg/16/hashtag.svg",
+  "node": "51:1817"
+ },
+ {
+  "name": "16 / Donation",
+  "size": 16,
+  "key": "donation16",
+  "file": "svg/16/donation.svg",
+  "node": "51:1819"
+ },
+ {
+  "name": "16 / Lock (Open)",
+  "size": 16,
+  "key": "lock-open16",
+  "file": "svg/16/lock-open.svg",
+  "node": "51:1821"
+ },
+ {
+  "name": "16 / Lock",
+  "size": 16,
+  "key": "lock16",
+  "file": "svg/16/lock.svg",
+  "node": "51:1823"
+ },
+ {
+  "name": "16 / Quiet Mode",
+  "size": 16,
+  "key": "quiet-mode16",
+  "file": "svg/16/quiet-mode.svg",
+  "node": "51:1825"
+ },
+ {
+  "name": "16 / Chevron Down",
+  "size": 16,
+  "key": "chevron-down16",
+  "file": "svg/16/chevron-down.svg",
+  "node": "51:1827"
+ },
+ {
+  "name": "16 / Chevron Right",
+  "size": 16,
+  "key": "chevron-right16",
+  "file": "svg/16/chevron-right.svg",
+  "node": "51:1829"
+ },
+ {
+  "name": "16 / Arrow Top Right",
+  "size": 16,
+  "key": "arrow-top-right16",
+  "file": "svg/16/arrow-top-right.svg",
+  "node": "51:1831"
+ },
+ {
+  "name": "16 / Next",
+  "size": 16,
+  "key": "next16",
+  "file": "svg/16/next.svg",
+  "node": "51:1833"
+ },
+ {
+  "name": "16 / Options",
+  "size": 16,
+  "key": "options16",
+  "file": "svg/16/options.svg",
+  "node": "51:1835"
+ },
+ {
+  "name": "16 / Add",
+  "size": 16,
+  "key": "add16",
+  "file": "svg/16/add.svg",
+  "node": "51:1837"
+ },
+ {
+  "name": "16 / Close",
+  "size": 16,
+  "key": "close16",
+  "file": "svg/16/close.svg",
+  "node": "51:1839"
+ },
+ {
+  "name": "24 / Home",
+  "size": 24,
+  "key": "home",
+  "file": "svg/24/home.svg",
+  "node": "51:1844"
+ },
+ {
+  "name": "24 / Home (Filled)",
+  "size": 24,
+  "key": "home-filled",
+  "file": "svg/24/home-filled.svg",
+  "node": "51:1846"
+ },
+ {
+  "name": "24 / Search",
+  "size": 24,
+  "key": "search",
+  "file": "svg/24/search.svg",
+  "node": "51:1848"
+ },
+ {
+  "name": "24 / Search (Filled)",
+  "size": 24,
+  "key": "search-filled",
+  "file": "svg/24/search-filled.svg",
+  "node": "51:1850"
+ },
+ {
+  "name": "24 / Create",
+  "size": 24,
+  "key": "create",
+  "file": "svg/24/create.svg",
+  "node": "51:1852"
+ },
+ {
+  "name": "24 / Create (Filled)",
+  "size": 24,
+  "key": "create-filled",
+  "file": "svg/24/create-filled.svg",
+  "node": "51:1854"
+ },
+ {
+  "name": "24 / Reels",
+  "size": 24,
+  "key": "reels",
+  "file": "svg/24/reels.svg",
+  "node": "51:1856"
+ },
+ {
+  "name": "24 / Reels (Filled)",
+  "size": 24,
+  "key": "reels-filled",
+  "file": "svg/24/reels-filled.svg",
+  "node": "51:1858"
+ },
+ {
+  "name": "24 / Profile",
+  "size": 24,
+  "key": "profile",
+  "file": "svg/24/profile.svg",
+  "node": "51:1860"
+ },
+ {
+  "name": "24 / Profile (Filled)",
+  "size": 24,
+  "key": "profile-filled",
+  "file": "svg/24/profile-filled.svg",
+  "node": "51:1862"
+ },
+ {
+  "name": "24 / Like",
+  "size": 24,
+  "key": "like",
+  "file": "svg/24/like.svg",
+  "node": "51:1864"
+ },
+ {
+  "name": "24 / Like (Filled)",
+  "size": 24,
+  "key": "like-filled",
+  "file": "svg/24/like-filled.svg",
+  "node": "51:1866"
+ },
+ {
+  "name": "24 / Comment",
+  "size": 24,
+  "key": "comment",
+  "file": "svg/24/comment.svg",
+  "node": "51:1868"
+ },
+ {
+  "name": "24 / Share",
+  "size": 24,
+  "key": "share",
+  "file": "svg/24/share.svg",
+  "node": "51:1870"
+ },
+ {
+  "name": "24 / Save",
+  "size": 24,
+  "key": "save",
+  "file": "svg/24/save.svg",
+  "node": "51:1872"
+ },
+ {
+  "name": "24 / Save (Filled)",
+  "size": 24,
+  "key": "save-filled",
+  "file": "svg/24/save-filled.svg",
+  "node": "51:1874"
+ },
+ {
+  "name": "24 / Notifications Off",
+  "size": 24,
+  "key": "notifications-off",
+  "file": "svg/24/notifications-off.svg",
+  "node": "51:1876"
+ },
+ {
+  "name": "24 / Notifications On",
+  "size": 24,
+  "key": "notifications-on",
+  "file": "svg/24/notifications-on.svg",
+  "node": "51:1878"
+ },
+ {
+  "name": "24 / Camera",
+  "size": 24,
+  "key": "camera",
+  "file": "svg/24/camera.svg",
+  "node": "51:1881"
+ },
+ {
+  "name": "24 / Highlight Slides",
+  "size": 24,
+  "key": "highlight-slides",
+  "file": "svg/24/highlight-slides.svg",
+  "node": "51:1883"
+ },
+ {
+  "name": "24 / Add Highlight",
+  "size": 24,
+  "key": "add-highlight",
+  "file": "svg/24/add-highlight.svg",
+  "node": "51:1885"
+ },
+ {
+  "name": "24 / Highlight Added",
+  "size": 24,
+  "key": "highlight-added",
+  "file": "svg/24/highlight-added.svg",
+  "node": "51:1887"
+ },
+ {
+  "name": "24 / Grid",
+  "size": 24,
+  "key": "grid",
+  "file": "svg/24/grid.svg",
+  "node": "51:1889"
+ },
+ {
+  "name": "24 / Create Post",
+  "size": 24,
+  "key": "create-post",
+  "file": "svg/24/create-post.svg",
+  "node": "51:1891"
+ },
+ {
+  "name": "24 / Grid (New)",
+  "size": 24,
+  "key": "grid-new",
+  "file": "svg/24/grid-new.svg",
+  "node": "51:1893"
+ },
+ {
+  "name": "24 / Create Post (New)",
+  "size": 24,
+  "key": "create-post-new",
+  "file": "svg/24/create-post-new.svg",
+  "node": "51:1895"
+ },
+ {
+  "name": "24 / Tag",
+  "size": 24,
+  "key": "tag",
+  "file": "svg/24/tag.svg",
+  "node": "51:1897"
+ },
+ {
+  "name": "24 / Branded",
+  "size": 24,
+  "key": "branded",
+  "file": "svg/24/branded.svg",
+  "node": "51:1899"
+ },
+ {
+  "name": "24 / Activity",
+  "size": 24,
+  "key": "activity",
+  "file": "svg/24/activity.svg",
+  "node": "51:1901"
+ },
+ {
+  "name": "24 / People",
+  "size": 24,
+  "key": "people",
+  "file": "svg/24/people.svg",
+  "node": "51:1903"
+ },
+ {
+  "name": "24 / Add User",
+  "size": 24,
+  "key": "add-user",
+  "file": "svg/24/add-user.svg",
+  "node": "51:1905"
+ },
+ {
+  "name": "24 / Facebook",
+  "size": 24,
+  "key": "facebook",
+  "file": "svg/24/facebook.svg",
+  "node": "51:1907"
+ },
+ {
+  "name": "24 / Threads",
+  "size": 24,
+  "key": "threads",
+  "file": "svg/24/threads.svg",
+  "node": "51:1909"
+ },
+ {
+  "name": "24 / Instagram",
+  "size": 24,
+  "key": "instagram",
+  "file": "svg/24/instagram.svg",
+  "node": "51:1911"
+ },
+ {
+  "name": "24 / Star",
+  "size": 24,
+  "key": "star",
+  "file": "svg/24/star.svg",
+  "node": "51:1913"
+ },
+ {
+  "name": "24 / Star (Round)",
+  "size": 24,
+  "key": "star-round",
+  "file": "svg/24/star-round.svg",
+  "node": "51:1915"
+ },
+ {
+  "name": "24 / Filters",
+  "size": 24,
+  "key": "filters",
+  "file": "svg/24/filters.svg",
+  "node": "51:1918"
+ },
+ {
+  "name": "24 / Exclusive",
+  "size": 24,
+  "key": "exclusive",
+  "file": "svg/24/exclusive.svg",
+  "node": "51:1920"
+ },
+ {
+  "name": "24 / Link",
+  "size": 24,
+  "key": "link",
+  "file": "svg/24/link.svg",
+  "node": "51:1922"
+ },
+ {
+  "name": "24 / Mention",
+  "size": 24,
+  "key": "mention",
+  "file": "svg/24/mention.svg",
+  "node": "51:1924"
+ },
+ {
+  "name": "24 / Stickers",
+  "size": 24,
+  "key": "stickers",
+  "file": "svg/24/stickers.svg",
+  "node": "51:1926"
+ },
+ {
+  "name": "24 / Text",
+  "size": 24,
+  "key": "text",
+  "file": "svg/24/text.svg",
+  "node": "51:1933"
+ },
+ {
+  "name": "24 / Partnership",
+  "size": 24,
+  "key": "partnership",
+  "file": "svg/24/partnership.svg",
+  "node": "51:1935"
+ },
+ {
+  "name": "24 / Music",
+  "size": 24,
+  "key": "music",
+  "file": "svg/24/music.svg",
+  "node": "51:1937"
+ },
+ {
+  "name": "24 / Picture",
+  "size": 24,
+  "key": "picture",
+  "file": "svg/24/picture.svg",
+  "node": "51:1939"
+ },
+ {
+  "name": "24 / Chevron Up Alt.",
+  "size": 24,
+  "key": "chevron-up-alt",
+  "file": "svg/24/chevron-up-alt.svg",
+  "node": "51:1941"
+ },
+ {
+  "name": "24 / Chevron Up",
+  "size": 24,
+  "key": "chevron-up",
+  "file": "svg/24/chevron-up.svg",
+  "node": "51:1943"
+ },
+ {
+  "name": "24 / Chevron Left",
+  "size": 24,
+  "key": "chevron-left",
+  "file": "svg/24/chevron-left.svg",
+  "node": "51:1945"
+ },
+ {
+  "name": "24 / Chevron Right",
+  "size": 24,
+  "key": "chevron-right",
+  "file": "svg/24/chevron-right.svg",
+  "node": "51:1947"
+ },
+ {
+  "name": "24 / Download",
+  "size": 24,
+  "key": "download",
+  "file": "svg/24/download.svg",
+  "node": "51:1949"
+ },
+ {
+  "name": "24 / Next",
+  "size": 24,
+  "key": "next",
+  "file": "svg/24/next.svg",
+  "node": "51:1951"
+ },
+ {
+  "name": "24 / Plus",
+  "size": 24,
+  "key": "plus",
+  "file": "svg/24/plus.svg",
+  "node": "51:1953"
+ },
+ {
+  "name": "24 / Close",
+  "size": 24,
+  "key": "close",
+  "file": "svg/24/close.svg",
+  "node": "51:1955"
+ },
+ {
+  "name": "24 / Menu",
+  "size": 24,
+  "key": "menu",
+  "file": "svg/24/menu.svg",
+  "node": "51:1957"
+ },
+ {
+  "name": "24 / Options",
+  "size": 24,
+  "key": "options",
+  "file": "svg/24/options.svg",
+  "node": "51:1959"
+ },
+ {
+  "name": "32 / Like",
+  "size": 32,
+  "key": "like32",
+  "file": "svg/32/like.svg",
+  "node": "51:1964"
+ },
+ {
+  "name": "32 / Like (Filled)",
+  "size": 32,
+  "key": "like-filled32",
+  "file": "svg/32/like-filled.svg",
+  "node": "51:1966"
+ },
+ {
+  "name": "32 / Comment",
+  "size": 32,
+  "key": "comment32",
+  "file": "svg/32/comment.svg",
+  "node": "51:1968"
+ },
+ {
+  "name": "32 / Share",
+  "size": 32,
+  "key": "share32",
+  "file": "svg/32/share.svg",
+  "node": "51:1970"
+ },
+ {
+  "name": "32 / Options",
+  "size": 32,
+  "key": "options32",
+  "file": "svg/32/options.svg",
+  "node": "51:1972"
+ },
+ {
+  "name": "32 / Music",
+  "size": 32,
+  "key": "music32",
+  "file": "svg/32/music.svg",
+  "node": "51:1974"
+ },
+ {
+  "name": "32 / Instagram",
+  "size": 32,
+  "key": "instagram32",
+  "file": "svg/32/instagram.svg",
+  "node": "51:1977"
+ }
+]
