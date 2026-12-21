@@ -228,6 +228,8 @@
     el.classList.toggle("full", NOTAB.has(scr));
     phone.classList.toggle("notab", NOTAB.has(scr));
     phone.classList.toggle("dark", DARK.has(scr));
+    root.classList.toggle("dark", scr === "reels");               // 릴스만 상태 막대 뒤도 검정
+    $('meta[name="theme-color"]').content = scr === "reels" ? "#000000" : "#ffffff";
     S.scr = scr;
     if (window.SMOOTH && el.tagName !== "IFRAME") SMOOTH(el);
     paintTabs(el.dataset.tab);
@@ -331,4 +333,9 @@
   addEventListener("keydown", e => { if (e.key === "Escape") { if (layer.innerHTML) closePop(); else if (S.from[S.scr]) back(); } });
 
   go("home");
+
+  // ---- 홈 화면 앱(PWA): 인터넷 없이도 열리게 ../sw.js 를 등록한다 ----
+  // 배포한 주소(https)에서만. 이 PC에서 시험할 때는 주소에 ?sw 를 붙인다(고치는 중인 파일이 담기지 않게)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || /[?&]sw\b/.test(location.search)))
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
 })();

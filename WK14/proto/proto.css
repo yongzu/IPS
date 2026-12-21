@@ -42,7 +42,9 @@ img{-webkit-user-drag:none;user-select:none}
 html.lens .tabbar:not(.dk){--g-bf:url(#lens) blur(14px) saturate(1.9) brightness(1.04)}
 html.lens .tabbar.dk{--g-bf:url(#lens) blur(16px) saturate(1.6) brightness(.9)}
 html.framed .phone{width:402px;height:874px;max-height:calc(100vh - 70px);border-radius:44px;box-shadow:0 20px 60px rgba(0,0,0,.18);--top:54px}
-html:not(.framed) body{display:block}
+html:not(.framed) body{display:block;background:#fff;overflow:hidden;overscroll-behavior:none}  /* 폰: 상태 막대·홈 막대 뒤가 화면과 같은 색 */
+html:not(.framed).dark body{background:#000}
+@media (display-mode:standalone){body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;user-select:text}}  /* 홈 화면 앱: 길게 눌러도 글자가 선택되지 않게 */
 html:not(.framed) .mode{position:fixed;right:10px;bottom:calc(var(--tab) + 10px);transform:scale(.8);transform-origin:100% 100%;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 .status{position:absolute;inset:0 0 auto;z-index:20;height:54px;pointer-events:none;display:none}  /* 바탕은 화면의 내비 막대·위쪽 흐림이 깐다 */
 .status img{position:absolute;left:42px;top:23px;display:block}  /* 피그마 x42, y23 */

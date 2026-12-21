@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>인스타그램 저장 — 앱 전체 프로토타입 (IPS WK14)</title>
-<link rel="stylesheet" href="proto.css?v=12211943">
+<!-- 홈 화면에 추가하면 앱처럼 열린다(PWA). 상태 막대 색은 proto.js 가 화면(흰색/릴스 검정)에 맞춰 바꾼다 -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="저장">
+<link rel="stylesheet" href="proto.css?v=12212000">
 </head>
 <body>
 <!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 프로토타입. 메타, 인스타그램과 관계없다(비공식).
@@ -151,8 +160,8 @@
   </section>
 
   <!-- 끼워 넣는 화면: 처음 열 때 주소를 단다 -->
-  <iframe class="scr fr" id="s-reels" data-tab="reels" data-src="../reels/index.html?v=12211943" title="릴스"></iframe>
-  <iframe class="scr fr" id="s-saved" data-tab="profile" data-src="../app/index.html?v=12211943" title="저장됨"></iframe>
+  <iframe class="scr fr" id="s-reels" data-tab="reels" data-src="../reels/index.html?v=12212000" title="릴스"></iframe>
+  <iframe class="scr fr" id="s-saved" data-tab="profile" data-src="../app/index.html?v=12212000" title="저장됨"></iframe>
 
   <!-- 탭 막대: 떠 있는 유리 알약(iOS 26 리퀴드 글래스). 아이콘은 피그마 'A안_1'(3448:9444) 탭바(3448:9508)에서 내보낸 그대로 -->
   <nav class="tabbar" id="tabbar" aria-label="탭">
@@ -174,11 +183,11 @@
     <feDisplacementMap in="SourceGraphic" in2="map" scale="28" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </svg>
-<script src="kit.js?v=12211943"></script>
-<script src="squircle.js?v=12211943"></script>
-<script src="../../WK15/ig-icons/ig-icons.js?v=12211943"></script>  <!-- 피그마 Instagram UI Icons(109개). kit.js 에 없는 이름은 여기서 찾는다 -->
+<script src="kit.js?v=12212000"></script>
+<script src="squircle.js?v=12212000"></script>
+<script src="../../WK15/ig-icons/ig-icons.js?v=12212000"></script>  <!-- 피그마 Instagram UI Icons(109개). kit.js 에 없는 이름은 여기서 찾는다 -->
 
-<script src="../app/data.js?v=12211943"></script>
-<script src="proto.js?v=12211943"></script>
+<script src="../app/data.js?v=12212000"></script>
+<script src="proto.js?v=12212000"></script>
 </body>
 </html>
