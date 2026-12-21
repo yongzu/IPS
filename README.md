@@ -7,6 +7,8 @@
 ├─ previous/       WK12까지의 이전 작업 (기존 저장소 내용 + 로컬 자료)
 ├─ WK13/ ~ WK16/   주차별 작업
 ├─ Source/         수업 원문 PDF (로컬에만)
+├─ index.html      랜딩페이지 (https://yongzu.github.io/IPS/ , 지금은 더미)
+├─ works.html      작업 폴더 목록 (이전 첫 화면)
 ├─ COURSE.md       수업 전체 기준 요약 — 구간별 과제, 제출물 기준, 루브릭
 ├─ STATUS.md       작업 기록과 인계 (WK13부터)
 └─ README.md
