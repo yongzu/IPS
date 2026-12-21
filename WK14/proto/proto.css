@@ -83,31 +83,31 @@ iframe.scr.on{visibility:visible;z-index:2}
   transition:opacity .25s,transform .45s var(--spring)}
 .scr.scrolled>.nav .ic::before{opacity:1;transform:none}
 .nav .ic::before,.glass{background:var(--g-bg);box-shadow:var(--g-sh);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf)}
-/* 뒤로 단추는 늘 유리 동그라미(설정 및 활동·저장됨과 같이) */
-.nav .ic[data-back]::before{opacity:1;transform:none}
-.nav .ic[data-back]{left:17px}
+/* 뒤로 단추 규격(모든 화면, ../app 의 .circ 와 같다): 유리 동그라미 44, 화살표 28, 왼쪽 16, 가운데가 상태 막대 아래 30. 화면마다 따로 정하지 않는다 */
+.nav .ic[data-back]{left:24px;top:calc(var(--top) + 16px);width:28px;height:28px}
+.nav .ic[data-back]::before{inset:-8px;opacity:1;transform:none}
 .nav .ic{transition:scale .35s var(--spring)}
-.nav .ic:active{scale:1.12}
-.nav .l1{left:16px}.nav .l0{left:8px}.nav .r1{right:16px}
+.nav .ic:active{scale:1.1}
+.nav .l1{left:16px}.nav .r1{right:16px}
 .ttl{position:absolute;left:0;right:0;top:calc(var(--top) + 8px);display:flex;align-items:center;justify-content:center;gap:2px;height:25px;font-size:21px;font-weight:700;line-height:25px;pointer-events:none}
 .ttl span{width:16px;height:16px}
 .ttl.left{justify-content:flex-start;left:16px}
-.ttl.sm{font-size:14px;line-height:17px;top:calc(var(--top) + 12px);height:17px}
+.ttl.sm{top:calc(var(--top) + 20px);height:20px;font-size:14px;line-height:20px}  /* 뒤로 단추가 있는 화면의 제목(저장됨과 같다) */
+#s-post{--nh:calc(var(--top) + 60px)}
 .dotted::after{content:"";position:absolute;right:0;top:0;width:8px;height:8px;border-radius:50%;background:#ea3336}  /* 키트 Dot 8px, 색은 릴스 프레임 알림 점 */
 .nav.plain{height:calc(var(--top) + 52px)}
 
-/* 검색칸 */
-.sbox{display:flex;align-items:center;gap:8px;height:36px;margin:4px 16px 8px;padding:0 12px;border-radius:10px;background:#f3f4f6;color:#6f7680;font-size:15px}
+/* 검색칸 규격(메시지·탐색·설정 공통): 높이 44 알약(뒤로 단추와 같은 높이), 좌우 16, 글자 14 */
+.sbox{display:flex;align-items:center;gap:8px;height:44px;margin:4px 16px 8px;padding:0 14px;border-radius:22px;background:#eef2f5;color:#6f7680;font-size:14px}
 .sbox span{flex:none;width:16px;height:16px}
 .sbox input{flex:1;height:100%}
 .sbox input::placeholder{color:#6f7680}
-.sbox.top{margin:8px 16px}
-/* 탐색: 실제 앱처럼 검색 알약(높이 43.4, 좌 16.2, 오른쪽 끝 346)과 오른쪽 저장 아이콘(가운데 x374), 격자는 알약 아래 12 */
-#s-search{--nh:calc(var(--top) + 66px);--set-ph:14px}
+/* 탐색: 검색 알약(가운데가 뒤로 단추와 같은 30)과 오른쪽 저장 아이콘 24, 격자는 알약 아래 12 */
+#s-search{--nh:calc(var(--top) + 64px)}
 #s-search .nav.plain{height:var(--nh)}
-#s-search .sbox.top{position:absolute;left:16.2px;right:56px;top:calc(var(--top) + 10.5px);height:43.4px;margin:0;padding:0 14.6px;border-radius:21.7px;background:#eef2f5;gap:8px;font-size:var(--set-ph,16px)}
-.xsave{position:absolute;right:15.5px;top:calc(var(--top) + 19.5px);width:25px;height:25px;color:#0c1014;transition:scale .35s var(--spring)}
-.xsave:active{scale:1.12}
+#s-search .sbox.top{position:absolute;left:16px;right:56px;top:calc(var(--top) + 8px);margin:0}
+.xsave{position:absolute;right:16px;top:calc(var(--top) + 18px);width:24px;height:24px;color:#0c1014;transition:scale .35s var(--spring)}
+.xsave:active{scale:1.1}
 /* 홈 제목: For you 자리에 인스타그램 글자 로고(116x25.7, 글자 가운데가 아이콘 가운데와 같게), 오른쪽 아래 화살표 */
 .ttl.logo{top:calc(var(--top) + 10.6px);height:25.7px;align-items:flex-start;gap:5.5px}
 .ttl.logo .lg{width:116.2px;height:25.7px}
@@ -164,7 +164,7 @@ iframe.scr.on{visibility:visible;z-index:2}
 .th.new b,.th.new small{font-weight:600;color:#0c1014}
 .th .cam{width:24px;height:24px;color:#6f7680}
 /* 대화: 실제 앱 화면(402pt로 환산)에서 잰 값.
-   위: 뒤로 동그라미 44(가운데 x37.8, 상태 막대 아래 35.8), 사진 32(x71.7), 이름 13 굵게·아이디 13, 통화·영상 유리 동그라미 44(가운데 x311.6, 367.9). 내용은 위쪽 흰 흐림 밑으로 지나간다.
+   위: 뒤로 동그라미 44(공통 규격, 이 화면만 머리가 두 줄이라 상태 막대 아래 35.8), 사진 32(x71.7), 이름 13 굵게·아이디 13, 통화·영상 유리 동그라미 44(가운데 x311.6, 367.9). 내용은 위쪽 흰 흐림 밑으로 지나간다.
    공유한 릴스 170.4x305.9 r17.5 오른쪽 8.3, 왼쪽 8.3 떨어져 공유·저장 동그라미 31.5(#EFF1F5, 사이 12.2, 카드 가운데 높이).
    안내 줄 9 회색, 시간 10, 말풍선 높이 39.8 글자 14(내 것 #84B6F9, 상대 #EFF1F5, 사진 28), '새 메시지' 줄 좌우 20.
    입력 막대 385.8x43.7(왼쪽 7.9, 바닥에서 42.5) #F6F5F8, 카메라 동그라미 34 #6FD0FB, 오른쪽 아이콘 24 넷(가운데 x243.8, 281.8, 321.8, 361.8) */
@@ -173,8 +173,7 @@ html.framed #s-chat{--cb:42.5px}
 #s-chat>.nav{background:transparent}
 /* 실제 앱처럼 위쪽은 거의 흰색(상태 막대 아래 60까지), 87쯤 반, 130쯤 사라짐 */
 #s-chat::after{opacity:1;height:calc(var(--top) + 84px);background:linear-gradient(rgba(255,255,255,.97),rgba(255,255,255,.95) 42%,rgba(255,255,255,.5) 63%,rgba(255,255,255,0));-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#s-chat .nav .ic[data-back]{left:23.8px;top:calc(var(--top) + 21.8px);width:28px;height:28px}
-#s-chat .nav .ic[data-back]::before{inset:-8px}
+#s-chat .nav .ic[data-back]{top:calc(var(--top) + 21.8px)}
 .who{position:absolute;left:71.7px;top:calc(var(--top) + 19.8px);display:flex;align-items:flex-start;gap:10.8px}
 .who .av{width:32px;height:32px}
 .who p{margin-top:1.6px}
@@ -224,16 +223,14 @@ html.framed #s-chat{--cb:42.5px}
 .cbar .ci:nth-of-type(3){margin-left:14px}
 
 /* 알림: 실제 앱 화면(402pt로 환산)에서 잰 값.
-   위: 뒤로 동그라미 44(가운데 x37.8, 상태 막대 아래 31), 제목(아이디) 22 굵게 x75.3 + 작은 화살표 + 빨간 점 7.9, 오른쪽 알림 설정 종(가운데 x374.7).
+   위: 뒤로 동그라미 44(공통 규격), 제목(아이디) 22 굵게 x75.3 + 작은 화살표 + 빨간 점 7.9, 오른쪽 알림 설정 종 24.
    팔로우 요청 줄 60(겹친 사진 52, 파란 점 7.9 #5466F6, 화살표), 묶음 제목 46(14 굵게, x16.2),
    알림 줄 75.8: 사진 고리 66 또는 겹친 사진 58(왼쪽 아래 빨간 하트), 글자 x84.3 12·줄 간격 14, 시간 10 회색, 오른쪽 썸네일 40.2x56(오른쪽 16.2), 새 알림 줄은 #EBF7FF */
 #s-notif{--nh:calc(var(--top) + 54px);--ng:#65686c}
-#s-notif .nav .ic[data-back]{left:23.8px;top:calc(var(--top) + 17px);width:28px;height:28px}
-#s-notif .nav .ic[data-back]::before{inset:-8px}
-.ntl{position:absolute;left:75.3px;top:calc(var(--top) + 17.6px);display:flex;align-items:center;height:27px;font-size:22px;font-weight:700;line-height:27px;pointer-events:none}
+.ntl{position:absolute;left:75.3px;top:calc(var(--top) + 16.5px);display:flex;align-items:center;height:27px;font-size:22px;font-weight:700;line-height:27px;pointer-events:none}
 .ntl .cv{width:10.4px;height:6.9px;margin-left:4.5px}
 .ntl .rd{width:7.9px;height:7.9px;margin-left:4.8px;border-radius:50%;background:#eb3236}
-.nbell{position:absolute;right:14.3px;top:calc(var(--top) + 17.8px);width:26px;height:26px;color:#0c1014}
+.nbell{position:absolute;right:16px;top:calc(var(--top) + 18px);width:24px;height:24px;color:#0c1014}
 .nreq{position:relative;display:flex;align-items:center;width:100%;height:60px;padding:0 15px 0 84.3px;text-align:left}
 .nreq .nav2{left:17.9px;top:calc(50% - 25.5px);width:52px;height:51px}
 .nreq .nav2 .av:first-child{width:38px;height:38px}
@@ -282,9 +279,21 @@ html.framed #s-chat{--cb:42.5px}
 .stats p{font-size:13px;line-height:17px}
 .stats b{display:block;font-size:16px;font-weight:600}
 .bio{padding:10px 16px 0;font-size:13px;line-height:17px}
-.pbtns{display:flex;gap:4px;padding:12px 12px}  /* 키트 Button Groups 'My Profile': 위아래 12, 높이 28, 둥글기 6 */
-.pbtns button{flex:1;height:28px;border-radius:6px;background:#f3f4f6;font-size:13px;font-weight:600}
-.pbtns .sq{flex:none;width:28px;display:grid;place-items:center}
+/* 스레드 아이디·추가: 실제 앱 화면(402pt로 환산)에서 잰 값. 알약 높이 24.5, 사이 8.3, 글자 10, 소개 아래 12 */
+.plinks{display:flex;gap:8.3px;padding:12px 16px 0}
+.plinks button{display:flex;align-items:center;gap:4px;height:24.5px;padding:0 8px;border:1px solid #dbdfe4;border-radius:12.25px;font-size:10px;font-weight:600}
+.plinks span{width:14px;height:14px;margin:0 -1px}
+.plinks .add{color:#6f7680;font-weight:400}
+.plinks .add span{margin:0 -2px}
+/* 대시보드(프로페셔널): 높이 56, 글자 12 굵게 + 10 회색, 초록 화살표. 바탕·모서리는 프로필 단추와 같다 */
+.pdash{display:block;width:calc(100% - 32px);height:56px;margin:12px 16px 0;padding:0 14px;border-radius:10px;background:#f3f4f6;text-align:left;line-height:13px}
+.pdash b{display:block;font-size:12px;font-weight:600}
+.pdash small{display:flex;align-items:center;gap:4.5px;color:#6f7680;font-size:10px}
+.pdash span{width:10px;height:10px;margin-left:1px;color:#3d7f47}
+/* 프로필 단추: 실제 앱처럼 높이 32, 좌우 16, 사이 5. 둥글기 10 + iOS 스무딩 60%(index.html 의 data-smooth, squircle.js). 저장됨의 '팔로잉' 단추와 같다 */
+.pbtns{display:flex;gap:5px;padding:9px 16px 12px}
+.pbtns button{flex:1;height:32px;border-radius:10px;background:#f3f4f6;font-size:13px;font-weight:600}
+.pbtns .sq{flex:none;width:32px;display:grid;place-items:center}
 .pbtns .sq svg{width:16px;height:16px}
 .ptabs{position:sticky;top:var(--nh);z-index:3;display:flex;height:39px;background:#fff;border-bottom:1px solid #dbdfe4}  /* 키트 Profile Tabs */
 .ptabs button{flex:1;display:grid;place-items:center;color:#6f7680;margin-bottom:-1px;border-bottom:1px solid transparent}
@@ -296,13 +305,10 @@ html.framed #s-chat{--cb:42.5px}
 .pempty{grid-column:1/-1;padding:60px 20px;color:#6f7680;font-size:14px;text-align:center}
 
 /* 설정 및 활동: 실제 앱 화면(402pt로 환산)에서 잰 값.
-   뒤로 동그라미 44(가운데 x37.5, 상태 막대 아래 30), 제목 가운데도 30, 검색 알약 위 126.7·높이 41·좌우 14,
+   뒤로 동그라미·제목·검색 알약은 공통 규격(위 참고),
    묶음 제목 높이 43(글자 가운데 24), 줄 48(아이콘 24는 x16, 글자 x52), Meta 계정 줄 58, 묶음 사이 띠 5 #EEF2F5 */
-#s-menu{--nh:calc(var(--top) + 72.7px);--set-title:14px;--set-ph:14px;--set-head:12px;--set-row:14px;--set-sub:12px}  /* 글자 크기는 실제 화면의 글자 폭·높이에 맞춤. 글자 크기는 소수점 없이 정수 px(2026-12-15 사용자 지시) */
-#s-menu .nav .ic[data-back]{left:23.5px;top:calc(var(--top) + 16px);width:28px;height:28px}
-#s-menu .nav .ic[data-back]::before{inset:-8px}
-#s-menu .ttl.sm{top:calc(var(--top) + 20px);height:20px;line-height:20px;font-size:var(--set-title,16px);font-weight:700}
-.sbox.set{height:41px;margin:0 14px 4px;padding:0 14px;border-radius:20.5px;background:#eef2f5;gap:8px;font-size:var(--set-ph,16px)}
+#s-menu{--nh:calc(var(--top) + 72.7px);--set-head:12px;--set-row:14px;--set-sub:12px}  /* 글자 크기는 실제 화면의 글자 폭·높이에 맞춤. 글자 크기는 소수점 없이 정수 px(2026-12-15 사용자 지시) */
+.sbox.set{margin:0 16px 4px}
 .glabel{height:43px;padding:5px 16px 0;line-height:38px;color:#6f7680;font-size:var(--set-head,14px);font-weight:600}
 .gband{display:block;height:5px;background:#eef2f5}
 .row{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 15px 0 16px;text-align:left}

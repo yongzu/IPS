@@ -45,14 +45,17 @@ img{-webkit-user-drag:none;user-select:none}
 .scroll::-webkit-scrollbar{display:none}
 .top{position:absolute;left:0;right:0;top:var(--top);z-index:5;display:flex;align-items:center;height:60px;padding:0 16px;
   background:linear-gradient(#fff 55%,rgba(255,255,255,0))}
-.top h1{position:absolute;left:0;right:0;text-align:center;font-size:16px;font-weight:600;pointer-events:none}
+.top h1{position:absolute;left:0;right:0;text-align:center;font-size:14px;font-weight:700;letter-spacing:0;pointer-events:none}  /* ../proto 의 .ttl.sm 과 같다 */
 .top .r{display:flex;gap:8px;margin-left:auto}
-/* 동그란 유리 단추: WK14/proto 탭 막대와 같은 리퀴드 글래스(반투명 흰색 + 흐림·채도 + 가장자리 빛), 누르면 살짝 커진다 */
-.circ{position:relative;z-index:1;display:grid;place-items:center;width:45px;height:45px;border-radius:50%;
-  background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.04);backdrop-filter:blur(14px) saturate(1.9) brightness(1.04);
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),inset 1.5px 1.5px 1px -1px #fff,inset -1px -1.5px 1px -1px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.1);
+/* 동그란 유리 단추: WK14/proto 탭 막대와 같은 리퀴드 글래스(반투명 흰색 + 흐림·채도 + 가장자리 빛), 누르면 살짝 커진다.
+   크기는 ../proto 의 뒤로 단추와 같은 규격: 동그라미 44, 뒤로 화살표 28, 나머지 아이콘 24 */
+.circ{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.04);backdrop-filter:blur(14px) saturate(1.9) brightness(1.04);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),inset 1.5px 1.5px 1px -1px #fff,inset -1px -1.5px 1px -1px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.06),0 8px 26px rgba(0,0,0,.12);
   transition:scale .35s cubic-bezier(.3,1.3,.5,1)}
-.circ:active{scale:1.08}
+.circ:active{scale:1.1}
+.circ svg{display:block;width:24px;height:24px}
+.circ.back svg{width:28px;height:28px}
 
 /* 칩, 컬렉션, 제목 */
 .chips{display:flex;gap:6px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
@@ -95,25 +98,27 @@ img{-webkit-user-drag:none;user-select:none}
 .mgap{grid-column:1/-1;height:8px}
 .empty{grid-column:1/-1;padding:60px 20px;color:#8e8e8e;font-size:14px;text-align:center}
 
-/* 게시물 (캡처 기준: 계정 줄 46, 사진 3:4, 버튼 줄, 좋아요, 설명, 시간) */
-.post .scroll{padding-bottom:60px}
-.post .scroll::before{height:calc(var(--top) + 69px)}
+/* 게시물: 홈·탐색 게시물(../proto 의 .fp)과 같은 규격. 계정 줄 50·사진 34, 사진 3:4, 버튼 줄 40·아이콘 24, 글자 13, 시간 11 */
+.post .scroll{padding-bottom:60px;letter-spacing:0}
+.post .scroll::before{height:calc(var(--top) + 60px)}
 .pitem{padding-bottom:18px}
-.acc{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px 0 8px;border-bottom:1px solid #efefef}
-.av{flex:none;width:38px;height:38px;border-radius:50%;padding:2px;border:1.5px solid #d6d6d6}
+.acc{display:flex;align-items:center;gap:8px;height:50px;padding:0 8px 0 6px}
+.av{flex:none;width:34px;height:34px;border-radius:50%;padding:2px;border:1.5px solid #d6d6d6}
 .av i{display:block;width:100%;height:100%;border-radius:50%;background:hsl(var(--h) 30% 78%)}
-.acc b{flex:1;font-size:14px;font-weight:600}
-.follow{height:32px;padding:0 16px;border-radius:8px;background:#efefef;font-size:14px;font-weight:600}
-.more{display:grid;place-items:center;width:32px;height:32px}
+.acc b{flex:1;font-size:13px;font-weight:600}
+.follow{height:32px;padding:0 16px;border-radius:10px;background:#f3f4f6;font-size:13px;font-weight:600}  /* 프로필 단추와 같다 */
+.more{width:24px;height:24px}
 .pimg{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f2f2f2}
 .pimg img{display:block;width:100%;height:100%;object-fit:cover}
-.acts{display:flex;align-items:center;gap:14px;height:48px;padding:0 12px;font-size:14px;font-weight:600}
-.acts span{display:flex;align-items:center;gap:6px}
+.acts{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;font-size:13px;font-weight:600}
+.acts span{display:flex;align-items:center;gap:4px}
 .acts .bm{margin-left:auto}
-.likes,.cap,.when{padding:0 12px;font-size:13px;line-height:1.5}
+.likes,.cap,.when{padding:0 12px;font-size:13px;line-height:16px}
+.likes{line-height:24px}
+.cap{padding-top:4px}
 .likes b,.cap b{font-weight:600}
-.cap .m{color:#8e8e8e}
-.when{margin-top:2px;color:#8e8e8e;font-size:12px}
+.cap .m{color:#6f7680}
+.when{padding-top:4px;color:#6f7680;font-size:11px}
 
 /* 새 화면: 저장 정보와 관련 저장물 */
 .sinfo{display:flex;align-items:center;gap:8px;margin:12px 12px 0;padding:10px 12px;border-radius:12px;background:#f6f6f7;font-size:13px;color:#3c3c3c}

@@ -15,18 +15,16 @@
   const phone = $("#phone"), scroll = $("#scroll"), grid = $("#grid"), tools = $("#tools");
   const post = $("#post"), feed = $("#feed"), layer = $("#layer");
 
-  // ---- 아이콘 (직접 그린 것) ----
+  // ---- 아이콘 ----
+  // 머리 단추와 게시물은 앱 전체와 같은 아이콘(../proto/kit.js), 나머지 작은 것은 직접 그린 것
+  const K = n => (window.KIT && KIT[n]) || "";
+  document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = K(el.dataset.i); });
   const I = {
     cal: c => `<svg width="14" height="14" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="2.5" width="9" height="8" rx="1.5" stroke="${c}"/><path d="M1.5 5h9M4 1.5v2M8 1.5v2" stroke="${c}"/></svg>`,
     caret: c => `<svg width="9" height="9" viewBox="0 0 8 8" fill="none"><path d="M1.5 3l2.5 2.5L6.5 3" stroke="${c}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     sort: c => `<svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M3.5 2v8M1.5 8l2 2 2-2M8.5 10V2M6.5 4l2-2 2 2" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     heart: (c, s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 2.9 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.1 1.4-1.8 3.1-3.1 5.3-3.1 3.8 0 5.8 4 4.3 7.3C19.5 16.4 12 21 12 21z" fill="${c}"/></svg>`,
-    heartO: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-9-8.6C1.6 8.3 3.5 4.8 6.9 4.8c2 0 3.6 1.2 5.1 3 1.5-1.8 3.1-3 5.1-3 3.4 0 5.3 3.5 3.9 6.6-2 4.3-9 8.6-9 8.6z" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
-    comment: `<svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M20.5 12a8.5 8.5 0 1 1-3.2-6.6A8.5 8.5 0 0 1 20.5 12z" stroke="#000" stroke-width="1.8"/><path d="M17.5 18.5l3.5 2.5-1-4" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
-    repost: `<svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M5 11V9a3 3 0 0 1 3-3h10M15 3l3 3-3 3M19 13v2a3 3 0 0 1-3 3H6M9 21l-3-3 3-3" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    send: `<svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M21 3L3 10l7 3 3 7 8-17z" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
     bookmark: (fill = "#000", s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5.5L5 21z" fill="${fill}" stroke="${fill === "none" ? "#000" : fill}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-    more: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 8h16M3 14h11" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>`,
     minus: `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7" stroke="#000" stroke-width="1.4" stroke-linecap="round"/></svg>`,
     plus: `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5v7" stroke="#000" stroke-width="1.4" stroke-linecap="round"/></svg>`,
     check: `<svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -160,9 +158,9 @@
     const tobe = S.mode === "tobe", h = hearts.has(it.k);
     const liker = `계정 ${(it.k * 37) % 300 + 3}`;
     return `<article class="pitem" data-k="${it.k}">
-      <div class="acc"><span class="av" style="--h:${accHue(it.a)}"><i></i></span><b>${it.a}</b><button class="follow">팔로잉</button><button class="more" aria-label="더 보기">${I.more}</button></div>
+      <div class="acc"><span class="av" style="--h:${accHue(it.a)}"><i></i></span><b>${it.a}</b><button class="follow" data-smooth="10">팔로잉</button><button class="more" aria-label="더 보기">${K("options")}</button></div>
       <div class="pimg"><img src="${IMG}${it.f}.jpg" alt="" decoding="async" onerror="this.remove()"></div>
-      <div class="acts"><span>${I.heartO}${num(it.likes)}</span><span>${I.comment}</span><span>${I.repost}${Math.max(1, Math.round(it.likes / 85))}</span><span>${I.send}</span><span class="bm">${I.bookmark()}</span></div>
+      <div class="acts"><span>${K("like")}${num(it.likes)}</span><span>${K("comment")}</span><span>${K("repost")}${Math.max(1, Math.round(it.likes / 85))}</span><span>${K("share")}</span><span class="bm">${K("saveOn")}</span></div>
       <p class="likes"><b>${liker}</b>님 외 여러 명이 좋아합니다</p>
       <p class="cap"><b>${it.a}</b> 게시물 설명 자리<span class="m">... 더 보기</span></p>
       <p class="when">${ago(it.d)} · 번역 보기</p>
@@ -175,6 +173,7 @@
     const end = Math.min(top.order.length, top.shown + n);
     feed.insertAdjacentHTML("beforeend", top.order.slice(top.shown, end).map(k => postHTML(BY.get(k))).join(""));
     top.shown = end;
+    if (window.SMOOTH) SMOOTH(feed);
   }
   function showTop() {
     const top = stack[stack.length - 1];

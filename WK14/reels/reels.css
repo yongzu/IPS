@@ -47,7 +47,8 @@ svg{display:block}
 .ui>*{pointer-events:auto}
 
 /* 위 (top = --top + (피그마 y - 54)) */
-.back{left:23.4px;top:calc(var(--top) + 21.7px)}
+.back{left:16px;top:calc(var(--top) + 10.7px);display:grid;place-items:center;width:44px;height:44px}  /* 앱 전체 뒤로 단추와 같은 누르는 자리 44, 화살표 28. 영상 위라 유리 동그라미는 없다(피그마) */
+.back svg{width:28px;height:28px}
 .tabs-top{left:50%;top:calc(var(--top) + 16px);height:31px}
 .tabs-top b{position:absolute;top:0;width:39px;height:31px;font-size:22px;font-weight:600;line-height:31px;text-align:center;white-space:nowrap}
 .tabs-top .t1{left:-71px}

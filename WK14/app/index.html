@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>저장됨 — 지금과 새 화면 (IPS WK14)</title>
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=12211943">
 </head>
 <body>
 <!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 시안. 메타, 인스타그램과 관계없다(비공식). -->
@@ -20,11 +20,11 @@
   <!-- 저장됨 목록 -->
   <section class="view" id="list">
     <header class="top">
-      <button class="circ back" aria-label="뒤로" data-go="back"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M14 4L7 11l7 7" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="circ back" aria-label="뒤로" data-go="back" data-i="chevL"></button>
       <h1>저장됨</h1>
       <span class="r">
-        <button class="circ" aria-label="검색"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="9.5" cy="9.5" r="6.5" stroke="#000" stroke-width="2"/><path d="M14.5 14.5L19 19" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <button class="circ" aria-label="추가"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3v16M3 11h16" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="circ" aria-label="검색" data-i="search"></button>
+        <button class="circ" aria-label="추가" data-i="plus"></button>
       </span>
     </header>
     <div class="scroll" id="scroll">
@@ -47,7 +47,7 @@
   <!-- 게시물 열기 -->
   <section class="view post" id="post" hidden>
     <header class="top">
-      <button class="circ back" id="postBack" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M14 4L7 11l7 7" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="circ back" id="postBack" aria-label="뒤로" data-i="chevL"></button>
       <h1>저장됨</h1>
       <span class="r"></span>
     </header>
@@ -58,8 +58,10 @@
   <div class="home" aria-hidden="true"></div>
 </div>
 
-<script src="../proto/embed.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="../proto/embed.js?v=12211943"></script>
+<script src="../proto/kit.js?v=12211943"></script>  <!-- 아이콘: 앱 전체와 같은 것 -->
+<script src="../proto/squircle.js?v=12211943"></script>
+<script src="data.js?v=12211943"></script>
+<script src="app.js?v=12211943"></script>
 </body>
 </html>

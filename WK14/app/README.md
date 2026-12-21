@@ -29,4 +29,4 @@
 
 ## 아티팩트 사본
 
-claude.ai 아티팩트(비공개)로도 올렸다. 올릴 때는 `index.html`, `app.css`, `app.js`, `data.js`에 썸네일을 `tiles/t001.jpg ...`로 함께 넣고, `index.html`의 `data.js` 앞에 `<script>window.TILE_BASE="tiles/";</script>`를 더한다. 남의 게시물 사진이 들어 있으니 공유 범위를 넓히지 않는다.
+claude.ai 아티팩트(비공개)로도 올렸다. 올릴 때는 `index.html`, `app.css`, `app.js`, `data.js`에 썸네일을 `tiles/t001.jpg ...`로 함께 넣고, `index.html`의 `data.js` 앞에 `<script>window.TILE_BASE="tiles/";</script>`를 더한다. `../proto/kit.js`(아이콘)와 `../proto/squircle.js`(모서리)도 함께 넣고 경로를 고친다. 남의 게시물 사진이 들어 있으니 공유 범위를 넓히지 않는다.

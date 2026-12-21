@@ -229,6 +229,7 @@
     phone.classList.toggle("notab", NOTAB.has(scr));
     phone.classList.toggle("dark", DARK.has(scr));
     S.scr = scr;
+    if (window.SMOOTH && el.tagName !== "IFRAME") SMOOTH(el);
     paintTabs(el.dataset.tab);
     mini(false);
     const bd = el.querySelector && el.querySelector(".body");
