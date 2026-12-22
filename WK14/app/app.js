@@ -8,10 +8,10 @@
   const pic = it => it.v ? "../reels/reel1.jpg" : `${IMG}${it.f}.jpg`;
   const ALL = [REEL, ...(window.SAVED || [])];
   const BY = new Map(ALL.map(it => [it.k, it]));
-  const hearts = new Set(ALL.filter(it => it.h).map(it => it.k));
+  const favs = new Set(ALL.filter(it => it.h).map(it => it.k));
 
   const S = {
-    cols: 3, sort: "new", heartOnly: false,
+    cols: 3, sort: "new", favOnly: false,
     col: null, from: "",      // 새 화면: 들어가 있는 컬렉션과 온 곳(cview = 컬렉션 목록)
     f: [],                    // 필터로 고른 컬렉션(고른 순서). 비어 있으면 ALL
     pick: null,               // 나누기: 고른 저장물(Set). null 이면 고르는 중이 아님
@@ -29,7 +29,7 @@
     cal: c => `<svg width="14" height="14" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="2.5" width="9" height="8" rx="1.5" stroke="${c}"/><path d="M1.5 5h9M4 1.5v2M8 1.5v2" stroke="${c}"/></svg>`,
     caret: c => `<svg width="9" height="9" viewBox="0 0 8 8" fill="none"><path d="M1.5 3l2.5 2.5L6.5 3" stroke="${c}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     sort: c => `<svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M3.5 2v8M1.5 8l2 2 2-2M8.5 10V2M6.5 4l2-2 2 2" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    heart: (c, s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 2.9 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.1 1.4-1.8 3.1-3.1 5.3-3.1 3.8 0 5.8 4 4.3 7.3C19.5 16.4 12 21 12 21z" fill="${c}"/></svg>`,
+    star: (on = true, s = 14) => `<svg width="${s}" height="${s}" viewBox="1 1 22 22"><path d="M12 2.6 14.9 8.5 21.4 9.45 16.7 14.05 17.8 20.55 12 17.5 6.2 20.55 7.3 14.05 2.6 9.45 9.1 8.5Z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,   // 즐겨찾기
     bookmark: (fill = "#000", s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5.5L5 21z" fill="${fill}" stroke="${fill === "none" ? "#000" : fill}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
     minus: `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7" stroke="#000" stroke-width="1.4" stroke-linecap="round"/></svg>`,
     plus: `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5v7" stroke="#000" stroke-width="1.4" stroke-linecap="round"/></svg>`,
@@ -66,7 +66,7 @@
   }
   function list() {
     let a = base();
-    if (S.heartOnly) a = a.filter(it => hearts.has(it.k));
+    if (S.favOnly) a = a.filter(it => favs.has(it.k));
     if (S.sort === "old") a.reverse();
     return a;
   }
@@ -76,13 +76,13 @@
   const RI = `<svg class="ri" viewBox="0 0 15 17" fill="none"><rect width="15" height="17" rx="4.5" fill="#fff"/><path d="M5.4 5.6v5.8a.5.5 0 0 0 .76.43l4.7-2.9a.5.5 0 0 0 0-.86l-4.7-2.9a.5.5 0 0 0-.76.43Z" fill="#000"/></svg>`;   // 릴스 표시(다른 칸은 사진에 이미 있다)
   function tileHTML(it, badge) {
     const on = S.pick && S.pick.has(it.k);
-    return `<button class="tile${on ? " on" : ""}" data-k="${it.k}"><img src="${pic(it)}" alt="" loading="lazy" decoding="async" onerror="this.remove();this.parentNode&&this.parentNode.classList.add('noimg')">${it.v ? RI : ""}${badge && hearts.has(it.k) ? `<span class="hb">${I.heart("#ff3040", "100%")}</span>` : ""}${S.pick ? `<i class="ck">${CK}</i>` : ""}</button>`;
+    return `<button class="tile${on ? " on" : ""}" data-k="${it.k}"><img src="${pic(it)}" alt="" loading="lazy" decoding="async" onerror="this.remove();this.parentNode&&this.parentNode.classList.add('noimg')">${it.v ? RI : ""}${badge && favs.has(it.k) ? `<span class="fv">${I.star(true, "100%")}</span>` : ""}${S.pick ? `<i class="ck">${CK}</i>` : ""}</button>`;
   }
   function renderGrid() {
     const a = list();
     grid.style.setProperty("--cols", S.cols);
     grid.dataset.cols = S.cols;
-    if (!a.length) { grid.innerHTML = `<p class="empty">하트한 저장물이 없어요</p>`; return; }
+    if (!a.length) { grid.innerHTML = `<p class="empty">즐겨찾기한 저장물이 없어요</p>`; return; }
     const out = []; let cur = null, buf = [];
     const flush = () => { if (!cur) return; out.push(`<h3 class="mh" id="m-${cur}">${monthName(cur)}<small>${buf.length}개</small>${S.pick ? `<button class="link" data-mall="${cur}">${buf.every(it => S.pick.has(it.k)) ? "선택 해제" : "모두 선택"}</button>` : ""}</h3>`, ...buf.map(it => tileHTML(it, true)), `<i class="mgap"></i>`); };
     for (const it of a) { const mk = monthKey(it.d); if (mk !== cur) { flush(); cur = mk; buf = []; } buf.push(it); }
@@ -90,11 +90,10 @@
     grid.innerHTML = out.join("");
   }
   function renderTools() {
-    const nh = base().filter(it => hearts.has(it.k)).length;
     tools.innerHTML =
       `<button class="chip" data-act="date">${I.cal("#000")}날짜로 이동${I.caret("#000")}</button>` +
       `<button class="chip${S.sort === "old" ? " dark" : ""}" data-act="sort">${I.sort(S.sort === "old" ? "#fff" : "#000")}${S.sort === "old" ? "오래된 순" : "최근 저장순"}${I.caret(S.sort === "old" ? "#fff" : "#000")}</button>` +
-      `<button class="chip${S.heartOnly ? " dark" : ""}" data-act="heart">${I.heart("#ff3040")}${S.heartOnly ? `하트 ${nh}` : "하트"}</button>` +
+      `<button class="chip${S.favOnly ? " dark" : ""}" data-act="fav">${I.star(S.favOnly)}즐겨찾기</button>` +
       `<span class="sp"></span>` +
       `<span class="zoom"><button data-act="out" aria-label="작게" ${S.cols >= 7 ? "disabled" : ""}>${I.minus}</button><span>${S.cols}열</span><button data-act="in" aria-label="크게" ${S.cols <= 3 ? "disabled" : ""}>${I.plus}</button></span>`;
   }
@@ -115,66 +114,35 @@
   }
 
   // ---- 컬렉션 필터 ----
-  // 고른 알약은 맨 앞 큰 알약(ALL) 안으로 미끄러져 들어가 붙고, 나머지는 뒤로 밀린다. 다시 누르면 떨어져 나온다.
-  // 검은 모양(#goo, 물방울 효과)과 글자 단추(.gl)를 따로 두고 같은 자리로 옮긴다
-  const gf = $("#gf"), goo = $("#goo"), gfAll = $("#gfAll"), chips = new Map();   // 컬렉션 id → { b: 단추, i: 모양, w }
-  const X0 = 16, GAP = 8, PAD = 14, DW = 8;                                       // 왼쪽 여백, 알약 사이, 알약 안 여백, 숫자 한 칸
-  $("#gfN").innerHTML = [0, 1, 2].map(() => `<i><u>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].join("<br>")}</u></i>`).join("") + "개";
-  // 자리와 폭을 용수철처럼 옮긴다. 모양과 글자가 늘 같은 자리에 있게 직접 계산한다
-  const still = matchMedia("(prefers-reduced-motion:reduce)");
-  let raf = 0, last = 0;
-  const main = { x: X0, tx: X0, vx: 0, w: 0, tw: 0, vw: 0, i: goo.firstElementChild };
-  const draw = c => { const t = `translateX(${c.x.toFixed(2)}px)`; c.i.style.transform = t; c.i.style.width = c.w.toFixed(2) + "px"; if (c.b) c.b.style.transform = t; };
-  function tick(now) {
-    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now; let busy = false;
-    for (const c of [main, ...chips.values()]) {
-      for (const [p, t, v] of [["x", "tx", "vx"], ["w", "tw", "vw"]]) {
-        c[v] += ((c[t] - c[p]) * 240 - c[v] * 25) * dt; c[p] += c[v] * dt;
-        if (Math.abs(c[t] - c[p]) < .1 && Math.abs(c[v]) < 2) { c[p] = c[t]; c[v] = 0; } else busy = true;
-      }
-      draw(c);
-    }
-    raf = busy ? requestAnimationFrame(tick) : 0;
-  }
-  function moveChips(first) {
-    if (first || still.matches) { for (const c of [main, ...chips.values()]) { c.x = c.tx; c.w = c.tw; draw(c); } return; }
-    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
-  }
+  // 흰 알약. 고른 알약에는 체크가 붙고, 여러 개 고르면 그 컬렉션들이 함께 보인다. ALL 을 누르면 모두 풀린다
+  const gf = $("#gf"), gfAll = $("#gfAll"), chips = new Map();                    // 컬렉션 id → 단추
+  $("#gfN").innerHTML = [0, 1, 2].map(() => `<i><u>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].join("<br>")}</u></i>`).join("");
+  gfAll.firstElementChild.innerHTML = CK;
   function renderFilter() {
     if (S.col) return;
-    const first = !chips.size;
-    for (const [id, c] of chips) if (!colOf(id)) { c.b.remove(); c.i.remove(); chips.delete(id); }
-    for (const c of COLS) if (!chips.has(c.id)) {
-      const b = document.createElement("button"), i = document.createElement("i");
-      b.className = "gl"; b.dataset.f = c.id; b.textContent = c.n; gf.firstElementChild.appendChild(b); goo.appendChild(i);
-      const w = Math.ceil(b.getBoundingClientRect().width / zoomOf());
-      chips.set(c.id, { b, i, x: main.x + main.w, tx: 0, vx: 0, w, tw: w, vw: 0 });
+    for (const [id, b] of chips) if (!colOf(id)) { b.remove(); chips.delete(id); }
+    for (const c of COLS) {
+      let b = chips.get(c.id);
+      if (!b) { b = document.createElement("button"); b.className = "gl"; b.dataset.f = c.id; b.innerHTML = `<i class="gk">${CK}</i>${esc(c.n)}`; chips.set(c.id, b); }
+      if (gf.children[COLS.indexOf(c) + 1] !== b) gf.insertBefore(b, gf.children[COLS.indexOf(c) + 1] || null);
+      const on = S.f.includes(c.id); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
     }
-    const n = base().length, ds = String(n);
-    gfAll.classList.toggle("sel", S.f.length > 0); gfAll.setAttribute("aria-pressed", !S.f.length); gfAll.setAttribute("aria-label", `전체 보기, 지금 ${n}개`);
-    gfAll.querySelectorAll(".cnt i").forEach((el, k) => {
+    gfAll.classList.toggle("on", !S.f.length); gfAll.setAttribute("aria-pressed", !S.f.length); gfAll.setAttribute("aria-label", "전체 보기");
+    const n = list().length, ds = String(n);                                       // 지금 보이는 개수. 숫자가 굴러가며 바뀐다
+    $("#gfN").parentElement.setAttribute("aria-label", `릴스 및 게시물 ${n}개`);
+    $("#gfN").querySelectorAll("i").forEach((el, k) => {
       const d = ds[k - (3 - ds.length)]; el.classList.toggle("no", d === undefined); el.firstElementChild.style.transform = `translateY(${-10 * (d || 0)}%)`;
     });
-    const put = (c, x, on) => {
-      c.tx = x;
-      c.b.classList.toggle("on", on); c.b.setAttribute("aria-pressed", on);
-    };
-    let x = X0 + PAD + 28 + 6 + ds.length * DW + 12 + PAD - 2;                     // ALL 글자 28, 숫자, '개' 12
-    for (const id of S.f) { const c = chips.get(id); put(c, x - 4, true); x += c.tw - 8; }
-    main.tw = x - X0 + (S.f.length ? 4 : 0);
-    x += (S.f.length ? 4 : 0) + GAP + 4;
-    for (const c of COLS) if (!S.f.includes(c.id)) { const k = chips.get(c.id); put(k, x, false); x += k.tw + GAP; }
-    gf.firstElementChild.style.width = x - GAP + X0 + "px";
-    moveChips(first);
   }
-  const zoomOf = () => phone.getBoundingClientRect().width / phone.offsetWidth || 1;
+  // 고른 알약이 화면 안에 보이게
+  function showChip(id, how) {
+    const b = chips.get(id); if (!b) return;
+    const l = b.offsetLeft - gf.offsetLeft, r = l + b.offsetWidth + 24, w = gf.clientWidth;
+    if (l - 16 < gf.scrollLeft) gf.scrollTo({ left: l - 16, behavior: how }); else if (r + 16 > gf.scrollLeft + w) gf.scrollTo({ left: r + 16 - w, behavior: how });
+  }
   function pickFilter(id) {
-    const on = !S.f.includes(id);
-    S.f = on ? [...S.f, id] : S.f.filter(o => o !== id);
-    renderFilter(); renderTools(); renderGrid();
-    // 방금 붙은 알약이 화면 안에 보이게
-    const end = main.tw + X0;
-    gf.scrollTo({ left: Math.max(0, end - gf.clientWidth + 60), behavior: "smooth" });
+    S.f = S.f.includes(id) ? S.f.filter(o => o !== id) : [...S.f, id];
+    renderFilter(); renderTools(); renderGrid(); showChip(id, "smooth");
   }
 
   // ---- 컬렉션 목록 ----
@@ -189,11 +157,11 @@
   function openCols() { S.csel = null; cview.hidden = false; renderCols(); }
   function closeCols() { S.csel = null; cview.hidden = true; render(); }
   function openCol(id, from) {
-    S.col = id; S.from = from; S.pick = null; S.heartOnly = false; S.sort = "new";
+    S.col = id; S.from = from; S.pick = null; S.favOnly = false; S.sort = "new";
     cview.hidden = true; render(); scroll.scrollTop = 0;
   }
   function leaveCol() {
-    const f = S.from; S.col = null; S.pick = null; S.heartOnly = false; S.sort = "new";
+    const f = S.from; S.col = null; S.pick = null; S.favOnly = false; S.sort = "new";
     render(); scroll.scrollTop = 0; if (f === "cview") openCols();
   }
 
@@ -261,7 +229,7 @@
         src.ks = src.ks.filter(k => !S.pick.has(k));
         COLS.splice(COLS.indexOf(src) + 1, 0, { id: nextId++, n: name, ks });
       });
-      S.col = null; S.from = ""; S.pick = null; S.heartOnly = false; S.sort = "new"; render(); scroll.scrollTop = 0; openCols();   // 나뉜 두 컬렉션이 나란히 보이는 목록으로
+      S.col = null; S.from = ""; S.pick = null; S.favOnly = false; S.sort = "new"; render(); scroll.scrollTop = 0; openCols();   // 나뉜 두 컬렉션이 나란히 보이는 목록으로
     });
   }
 
@@ -337,7 +305,7 @@
     return row("같은 계정에서 저장한 것", `${same.length}개`, same) + row("비슷한 때 저장한 비슷한 것", "앞뒤 3주", near);
   }
   function postHTML(it) {
-    const h = hearts.has(it.k);
+    const h = favs.has(it.k);
     const liker = `계정 ${(it.k * 37) % 300 + 3}`;
     return `<article class="pitem" data-k="${it.k}">
       <div class="acc"><span class="av" style="--h:${accHue(it.a)}"><i></i></span><b>${it.a}</b><button class="follow" data-smooth="10">팔로잉</button><button class="more" aria-label="더 보기">${K("options")}</button></div>
@@ -346,7 +314,7 @@
       <p class="likes"><b>${liker}</b>님 외 여러 명이 좋아합니다</p>
       <p class="cap"><b>${it.a}</b> 캡션 내용<span class="m">... 더 보기</span></p>
       <p class="when">${ago(it.d)} · 번역 보기</p>
-      <div class="sinfo">${I.bookmark("#3c3c3c", 16)}${fullDate(it.d)}에 저장<button class="hbtn${h ? " on" : ""}" data-heart="${it.k}">${I.heart(h ? "#ff3040" : "#c7c7c7")}하트</button></div>${relHTML(it)}
+      <div class="sinfo">${I.bookmark("#3c3c3c", 16)}${fullDate(it.d)}에 저장<button class="hbtn${h ? " on" : ""}" data-fav="${it.k}" aria-pressed="${h}">${I.star(h)}즐겨찾기</button></div>${relHTML(it)}
       <div class="sep"></div>
     </article>`;
   }
@@ -378,7 +346,7 @@
   }
   function backPost() {
     stack.pop();
-    if (stack.length) showTop(); else { post.hidden = true; feed.innerHTML = ""; renderTools(); renderGrid(); }
+    if (stack.length) showTop(); else { post.hidden = true; feed.innerHTML = ""; renderFilter(); renderTools(); renderGrid(); }
   }
   feed.addEventListener("scroll", () => {
     const top = stack[stack.length - 1];
@@ -390,10 +358,10 @@
     const t = e.target.closest("button,[data-act]"); if (!t) return;
     if (t.dataset.month) return goMonth(t.dataset.month);
     if (t.dataset.sort) { S.sort = t.dataset.sort; closeLayer(); render(); scroll.scrollTop = 0; return; }
-    if (t.dataset.heart) {
-      const k = +t.dataset.heart; hearts.has(k) ? hearts.delete(k) : hearts.add(k);
-      const on = hearts.has(k);
-      document.querySelectorAll(`[data-heart="${k}"]`).forEach(b => { b.classList.toggle("on", on); b.innerHTML = `${I.heart(on ? "#ff3040" : "#c7c7c7")}하트`; });
+    if (t.dataset.fav) {
+      const k = +t.dataset.fav; favs.has(k) ? favs.delete(k) : favs.add(k);
+      const on = favs.has(k);
+      document.querySelectorAll(`[data-fav="${k}"]`).forEach(b => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.innerHTML = `${I.star(on)}즐겨찾기`; });
       return;
     }
     if (t.dataset.nm) { const i = $("#nmIn"); i.value = t.dataset.nm; i.dispatchEvent(new Event("input")); return; }
@@ -425,7 +393,7 @@
       case "close": if (e.target === t) closeLayer(); return;
       case "date": return openDateSheet();
       case "sort": return openSortMenu(t);
-      case "heart": S.heartOnly = !S.heartOnly; render(); scroll.scrollTop = Math.min(scroll.scrollTop, grid.offsetTop - 160); return;
+      case "fav": S.favOnly = !S.favOnly; render(); scroll.scrollTop = Math.min(scroll.scrollTop, grid.offsetTop - 160); return;
       case "in": return zoomIn();
       case "out": return zoomOut();
       case "cols": return openCols();
@@ -462,8 +430,8 @@
   // 컬렉션 이름들만 켠 저장됨을 맨 위부터 보여 준다. 이름이 없으면 ALL
   function openAt(names) {
     closeLayer(); if (!post.hidden) backPost();
-    Object.assign(S, { col: null, from: "", pick: null, csel: null, heartOnly: false, sort: "new", f: COLS.filter(c => names.includes(c.n)).map(c => c.id) });
-    cview.hidden = true; render(); scroll.scrollTop = 0; gf.scrollLeft = 0;
+    Object.assign(S, { col: null, from: "", pick: null, csel: null, favOnly: false, sort: "new", f: COLS.filter(c => names.includes(c.n)).map(c => c.id) });
+    cview.hidden = true; render(); scroll.scrollTop = 0; gf.scrollLeft = 0; if (S.f.length) showChip(S.f[0], "auto");
   }
   addEventListener("message", e => {
     const d = e.data; if (!d || d.ips !== "saved") return;

@@ -24,7 +24,7 @@ const REEL = "media/reel1.mp4";   // *.mp4 는 .gitignore 대상이고 이 파�
   const save = $("save"), layer = $("layer"), pop = $("pop");
   const COLS = ["UXUI", "타이포그래피", "모션그래픽", "브랜딩", "제품디자인", "튜토리얼", "디자인", "편집디자인"];
   pop.innerHTML = `<div class="list">` + `<button class="m new" type="button"><i class="cpl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 .75v12.5M.75 7h12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></i><span>새 컬렉션</span></button>` +
-    COLS.map((n, i) => `<button class="m c" type="button" role="checkbox" aria-checked="false" data-c="${i}"><i class="cth"></i><span>${n}</span><i class="ck"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1.2 4.6 4.5 7.8 10.8 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>`).join("") + `</div>`;
+    COLS.map((n, i) => `<button class="m c" type="button" role="checkbox" aria-checked="false" data-c="${i}"><i class="ck"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1.2 4.6 4.5 7.8 10.8 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>${n}</span></button>`).join("") + `</div>`;
   const list = pop.firstElementChild;
   list.addEventListener("scroll", () => pop.classList.toggle("end", list.scrollTop + list.clientHeight > list.scrollHeight - 8));
   const paint = () => {

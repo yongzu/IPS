@@ -104,9 +104,8 @@ html.solo .tabbar{display:none}
 .pop.end::after{opacity:0}
 .pop .m{display:flex;align-items:center;width:100%;height:44px;padding:0 14px 0 16px;color:inherit;font-size:13px;font-weight:400;line-height:17px;text-align:left;white-space:nowrap}
 .pop .m span{flex:1}
-.pop .cpl,.pop .cth{flex:none;width:18px;height:18px;margin-right:9px;display:grid;place-items:center}
-.pop .cth{border-radius:50%;background:#e9eaea}
-.pop .ck{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #7b8087;display:grid;place-items:center;color:transparent}
+.pop .cpl,.pop .ck{flex:none;width:20px;height:20px;margin-right:8px;display:grid;place-items:center}
+.pop .ck{border-radius:50%;box-shadow:inset 0 0 0 1.5px #7b8087;color:transparent}
 .pop .m[aria-checked=true] .ck{background:#fff;box-shadow:none;color:#191c1f}
 .shield{position:absolute;inset:0;z-index:0;pointer-events:auto}
 

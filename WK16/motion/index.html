@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved &amp; Found 모션그래픽</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>html,body{height:100%;margin:0;background:#000}body{display:grid;place-items:center;overflow:hidden}canvas{display:block;width:min(100vw,177.78vh);aspect-ratio:16/9}</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="저장 아이콘이 카드로 쌓이고, 돋보기로 한 장을 찾아 Saved &amp; Found 이름이 되는 모션그래픽"></canvas>
+<script src="motion.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+window.M = SFMotion.mount(document.getElementById("c"), { atlas: "atlas.webp", t: q.has("t") ? +q.get("t") : undefined, speed: +q.get("speed") || 1 });
+</script>
+</body>
+</html>
