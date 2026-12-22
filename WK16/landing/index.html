@@ -6,14 +6,14 @@
 <title>Saved &amp; Found</title>
 <meta name="description" content="저장부터 다시 찾기까지, 하나로 이어지는 인스타그램 저장됨">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="landing.css?v=4">
+<link rel="stylesheet" href="landing.css?v=6">
 </head>
 <body>
 <!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 페이지. 메타, 인스타그램과 관계없다(비공식).
-     이미지 넣는 법: figure.im 안의 figcaption 을 지우고 <img src="img/파일" alt="설명"> 또는 <video src="..." autoplay muted loop playsinline></video> 를 넣는다. 칸에 맞춰 잘려 채워진다. -->
+     이미지는 make/ 의 스크립트로 프로토타입 화면에서 만든다(make/build.py). 회색 칸이 남은 곳은 figcaption 을 지우고 <img src="img/파일" alt="설명"> 을 넣는다. 칸에 맞춰 잘려 채워진다. -->
 <main>
   <div id="intro" data-nav="Intro">
-    <div class="hero"><figure class="im"><figcaption>대표 이미지 또는 영상<small>1920 × 1800</small></figcaption></figure><b>Saved<br>&amp; Found</b><p>Instagram Saved<br>Experience Redesign</p></div>
+    <div class="hero"><figure class="im"><picture><source media="(max-width:900px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="새 저장됨 화면. 한 줄에 5개씩 보인다"></picture></figure><b>Saved<br>&amp; Found</b><p>Instagram Saved<br>Experience Redesign</p></div>
     <header class="tx top">
       <h1>Saved<br>&amp; Found</h1>
       <div>
@@ -27,7 +27,7 @@
   <section id="background" data-nav="Background">
     <div class="lab"><span>Background</span><span>01</span></div>
     <div class="tx"><h2>저장한 콘텐츠는<br>다시 쓰이고 있을까요?</h2><div><p>저장됨을 쓰는 인터뷰 참여자 6명 중 5명은 저장한 콘텐츠를 찾지 못한 경험이 있었습니다. 같은 6명 중 5명은 콘텐츠를 '전체'나 큰 컬렉션 하나에 몰아 두고 있었으며, 한 참여자의 컬렉션에는 많게는 580개가 쌓여 있었습니다.</p></div></div>
-    <figure class="im"><figcaption>저장한 콘텐츠가 가득 쌓인 저장됨 화면<small>1920 × 1080</small></figcaption></figure>
+    <figure class="im"><img src="img/pile.webp" alt="저장한 콘텐츠 썸네일이 화면 가득 쌓인 모습" loading="lazy"></figure>
     <div class="tx r"><div><p>인터뷰에 참여한 8명 모두 나에게 메시지 보내기, 화면 캡처 등 저장됨 밖의 방법을 함께 사용하고 있었습니다.</p></div></div>
     <div class="panel"><ul class="stat"><li><b>5<i>/6</i></b>저장한 콘텐츠를<br>찾지 못한 경험</li><li><b>5<i>/6</i></b>'전체'나 큰 컬렉션 하나에<br>몰아 두는 저장</li><li><b>8<i>/8</i></b>저장됨 밖의 방법을<br>함께 사용</li></ul></div>
   </section>
@@ -59,70 +59,58 @@
       <div class="sol">
         <p class="nm">Saved &amp; Found</p>
         <p class="lead"><b>저장, 탐색, 관리를 하나의 흐름으로</b> 연결해,<br>저장한 콘텐츠를 다시 찾아 쓸 수 있도록 돕습니다.</p>
-        <div class="flow"><section><p class="stage">Save</p><h4>보던 화면에서 바로 끝나는 저장</h4><ul><li>기본 저장됨에 바로 저장</li><li>버튼 옆 컬렉션 메뉴</li></ul></section>
-      <i class="next" aria-hidden="true"></i><section><p class="stage">Find</p><h4>기억나는 단서에서 시작하는 탐색</h4><ul><li>날짜로 이동</li><li>확대·축소</li><li>정렬</li><li>하트</li><li>관련 저장물</li></ul></section>
+        <div class="flow"><section><p class="stage">Save</p><h4>보던 화면에서 바로 끝나는 저장</h4><ul><li>기본 저장됨에 바로 저장</li><li>버튼 옆 컬렉션 메뉴</li><li>저장 알림과 바로가기</li></ul></section>
+      <i class="next" aria-hidden="true"></i><section><p class="stage">Find</p><h4>기억나는 단서에서 시작하는 탐색</h4><ul><li>컬렉션 필터</li><li>날짜로 이동</li><li>확대·축소</li><li>정렬</li><li>하트</li><li>관련 저장물</li></ul></section>
       <i class="next" aria-hidden="true"></i><section><p class="stage">Manage</p><h4>컬렉션 단위로 다듬는 관리</h4><ul><li>합치기</li><li>나누기</li></ul></section>
       </div>
         <div class="loop"><span>다듬은 컬렉션에 다시 저장</span></div>
       </div>
     </div></div>
     <div class="tx r"><div><h3>저장, 탐색, 관리를 하나의 흐름으로</h3><p>세 단계의 문제는 서로 이어져 있어, 솔루션 역시 하나의 흐름으로 제안합니다. 저장은 보던 화면 안에서 바로 끝나고, 탐색은 기억나는 단서에서 시작하며, 관리는 필요할 때 컬렉션 단위로 이루어집니다.</p></div></div>
-    <figure class="im"><figcaption>세 단계가 이어진 새 화면 모음<small>1920 × 1080</small></figcaption></figure>
+    <figure class="im"><img src="img/flow.webp" alt="저장, 탐색, 관리의 새 화면을 나란히 놓은 모습" loading="lazy"></figure>
   </section>
   <section id="concept" data-nav="Concept">
     <div class="lab"><span>Concept</span><span>04</span></div>
     <div class="tx"><h2>Saved &amp; Found,<br>저장한 것을 다시 찾는 경험</h2><div><p>분실물 보관소를 뜻하는 Lost &amp; Found에서 이름을 가져왔습니다. 잃어버린 것을 찾는 곳이 아니라, 저장한 것을 다시 찾는 곳이라는 의미입니다. 저장됨을 콘텐츠가 쌓이기만 하는 보관함에서, 필요할 때 다시 꺼내 쓰는 공간으로 바꿉니다.</p></div></div>
-    <figure class="im"><figcaption>콘셉트 이미지 또는 영상<small>1920 × 1080</small></figcaption></figure>
-    <figure class="im x2"><figcaption>콘셉트 이미지, 세로로 긴 것 한 장 또는 두 장<small>1920 × 2160</small></figcaption></figure>
+    <figure class="im"><img src="img/concept.webp" alt="새 저장됨 화면의 위쪽. 컬렉션 필터와 탐색 도구가 보인다" loading="lazy"></figure>
+    <figure class="im x2"><img src="img/concept-all.webp" alt="프로토타입 화면 모음" loading="lazy"></figure>
     <div class="tx"><h2>가볍게 저장하고,<br>단서로 찾고, 다듬습니다</h2><div><p>가볍게 저장하고, 단서로 찾고, 찾기 쉽게 다듬는 과정이 이어지면서 저장과 탐색의 경험이 함께 개선됩니다.</p></div></div>
   </section>
   <section id="save" data-nav="Save">
     <div class="lab"><span>Save</span><span>05</span></div>
-    <figure class="im"><figcaption>릴스를 보며 저장하는 장면<small>1920 × 1080</small></figcaption></figure>
+    <figure class="im"><img src="img/save-menu.webp" alt="릴스 화면의 저장 버튼 옆에 열린 컬렉션 메뉴" loading="lazy"></figure>
     <div class="tx one"><h2>보던 화면에서<br>바로 끝나는 저장</h2></div>
-    <figure class="im"><figcaption>저장 버튼을 누르기 전, 컬렉션 메뉴가 열림, 컬렉션 체크<small>1920 × 1080</small></figcaption></figure>
-    <div class="tx mid"><div><p>저장 버튼을 누르면 콘텐츠가 기본 저장됨에 바로 저장됩니다. 동시에 버튼 옆에 컬렉션 메뉴가 나타나며, 원하는 컬렉션을 체크해 함께 담을 수 있습니다. 컬렉션은 여러 개를 고를 수 있고, 고르지 않아도 저장은 유지됩니다. 메뉴가 버튼 옆에 작게 열려, 보던 릴스를 이어서 볼 수 있습니다.</p></div></div>
+    <figure class="im"><img src="img/save-steps.webp" alt="저장하기 전, 저장 직후 열린 컬렉션 메뉴와 알림, 컬렉션 두 개를 체크한 화면" loading="lazy"></figure>
+    <div class="tx mid"><div><p>저장 버튼을 누르면 콘텐츠가 기본 저장됨에 바로 저장됩니다. 동시에 버튼 옆에 컬렉션 메뉴가 나타나며, 원하는 컬렉션을 체크해 함께 담을 수 있습니다. 컬렉션은 여러 개를 고를 수 있고, 고르지 않아도 저장은 유지됩니다. 메뉴가 버튼 옆에 작게 열려, 보던 릴스를 이어서 볼 수 있습니다.</p><p>저장하면 화면 위에 알림이 나타납니다. 알림의 보기를 누르면 방금 담은 컬렉션으로 바로 이동합니다.</p></div></div>
   </section>
   <section id="find" data-nav="Find">
     <div class="lab"><span>Find</span><span>06</span></div>
-    <div class="tx"><h2>기억나는 단서에서<br>시작하는 탐색</h2><div><p>저장됨 화면에 다섯 가지 탐색 방법을 함께 적용했습니다. 사용자는 기억나는 단서에 따라 방법을 고르거나 겹쳐 쓸 수 있으며, 컬렉션 안에서도 같은 방법으로 찾을 수 있습니다.</p></div></div>
-    <figure class="im"><figcaption>새 저장됨 화면<small>1920 × 1080</small></figcaption></figure>
-    <div class="tx one"><h2><sup>1</sup> 날짜로 이동</h2></div>
-    <figure class="im"><figcaption>날짜로 이동 창<small>1920 × 1080</small></figcaption></figure>
-    <div class="tx r"><div><h3>저장한 때를 기억할 때</h3><p>저장한 콘텐츠를 달마다 나누어 보여 줍니다. 달을 선택하면 그 무렵 저장한 콘텐츠로 바로 이동합니다.</p></div></div>
-    <div class="tx one"><h2><sup>2</sup> 확대·축소</h2></div>
-    <figure class="im"><figcaption>3열, 5열, 7열로 본 화면<small>1920 × 1080</small></figcaption></figure>
-    <div class="tx r"><div><h3>눈으로 훑어 찾을 때</h3><p>두 손가락으로 오므리면 한 줄에 보이는 콘텐츠가 3개에서 5개, 7개로 늘어납니다. 많은 콘텐츠를 한 화면에서 훑어볼 수 있습니다.</p></div></div>
-    <div class="tx one"><h2><sup>3</sup> 정렬</h2></div>
-    <figure class="im"><figcaption>정렬 메뉴<small>1920 × 1080</small></figcaption></figure>
-    <div class="tx r"><div><h3>오래전에 저장했을 때</h3><p>최근 저장순과 오래된 순을 전환합니다. 오래전에 저장한 콘텐츠를 끝까지 내리지 않고 확인할 수 있습니다.</p></div></div>
-    <div class="tx one"><h2><sup>4</sup> 하트</h2></div>
-    <figure class="im"><figcaption>하트만 모아 본 화면<small>1920 × 1080</small></figcaption></figure>
-    <div class="tx r"><div><h3>다시 볼 것을 표시할 때</h3><p>다시 볼 콘텐츠에 하트를 표시하고, 표시한 콘텐츠만 모아 볼 수 있습니다.</p></div></div>
-    <div class="tx one"><h2><sup>5</sup> 관련 저장물</h2></div>
-    <figure class="im"><figcaption>게시물 아래 관련 저장물<small>1920 × 1080</small></figcaption></figure>
-    <div class="tx r"><div><h3>비슷한 것을 이어서 볼 때</h3><p>콘텐츠를 열면 같은 계정에서 저장한 것과 비슷한 시기에 저장한 비슷한 콘텐츠를 아래에 보여 줍니다. 새로운 추천이 아닌, 사용자가 직접 저장한 콘텐츠로만 구성됩니다.</p></div></div>
+    <div class="tx"><h2>기억나는 단서에서<br>시작하는 탐색</h2><div><p>저장됨 화면에 여섯 가지 탐색 방법을 함께 적용했습니다. 기억나는 단서에 따라 고르거나 겹쳐 쓸 수 있습니다.</p></div></div>
+    <figure class="im"><img src="img/find-1.webp" alt="새 저장됨 화면 세 개: 컬렉션 두 개를 고른 필터, 날짜로 이동 창, 7열로 본 화면" loading="lazy"></figure>
+    <ol class="tri" start="1"><li><h3><sup>1</sup> 컬렉션 필터</h3><p>컬렉션을 여러 개 골라 한 화면에서 함께 봅니다.</p></li><li><h3><sup>2</sup> 날짜로 이동</h3><p>달을 선택하면 그 무렵 저장한 콘텐츠로 이동합니다.</p></li><li><h3><sup>3</sup> 확대·축소</h3><p>한 줄에 3개, 5개, 7개로 바꾸며 한눈에 훑어봅니다.</p></li></ol>
+    <figure class="im"><img src="img/find-2.webp" alt="새 저장됨 화면 세 개: 게시물 아래 관련 저장물, 하트만 모아 본 화면, 정렬 메뉴" loading="lazy"></figure>
+    <ol class="tri" start="4"><li><h3><sup>4</sup> 관련 저장물</h3><p>같은 계정, 비슷한 시기에 저장한 콘텐츠를 이어서 봅니다.</p></li><li><h3><sup>5</sup> 하트</h3><p>다시 볼 콘텐츠를 표시하고, 표시한 것만 모아 봅니다.</p></li><li><h3><sup>6</sup> 정렬</h3><p>오래전에 저장한 콘텐츠부터 볼 수 있습니다.</p></li></ol>
   </section>
   <section id="manage" data-nav="Manage">
     <div class="lab"><span>Manage</span><span>07</span></div>
     <div class="tx"><h2>컬렉션 단위로<br>다듬는 관리</h2><div><p>한번 섞인 컬렉션도 필요할 때 다시 정리할 수 있습니다. 콘텐츠를 하나씩 옮기는 대신, 컬렉션을 통째로 합치거나 필요한 것만 골라 나눕니다. 잘못 바꾼 것은 바로 되돌릴 수 있습니다.</p></div></div>
-    <figure class="im"><figcaption>컬렉션 목록 화면<small>1920 × 1080</small></figcaption></figure>
+    <figure class="im"><img src="img/manage.webp" alt="컬렉션 목록 화면" loading="lazy"></figure>
     <div class="tx one"><h2><sup>1</sup> 합치기</h2></div>
-    <figure class="im"><figcaption>컬렉션 2개 선택, 이름 정하기, 합쳐진 목록<small>1920 × 1080</small></figcaption></figure>
+    <figure class="im"><img src="img/merge.webp" alt="컬렉션 두 개 선택, 이름 정하기, 합쳐진 목록" loading="lazy"></figure>
     <div class="tx r"><div><h3>비슷한 컬렉션이 여러 개일 때</h3><p>비슷한 컬렉션을 선택해 하나로 합칩니다. 이름은 원래 컬렉션에서 고르거나 새로 지을 수 있습니다.</p></div></div>
     <div class="tx one"><h2><sup>2</sup> 나누기</h2></div>
-    <figure class="im"><figcaption>컬렉션 선택, 옮길 콘텐츠 고르기, 나뉜 목록<small>1920 × 1080</small></figcaption></figure>
+    <figure class="im"><img src="img/split.webp" alt="옮길 콘텐츠 고르기, 새 컬렉션 이름 정하기, 나뉜 목록" loading="lazy"></figure>
     <div class="tx r"><div><h3>한 컬렉션에 너무 많이 섞였을 때</h3><p>한 컬렉션에서 필요한 콘텐츠를 골라 새 컬렉션으로 나눕니다. 같은 달에 저장한 콘텐츠는 한꺼번에 선택할 수 있습니다.</p></div></div>
   </section>
   <section id="compare" data-nav="Compare">
     <div class="lab"><span>Compare</span><span>08</span></div>
-    <div class="pair"><figure class="im"><figcaption>지금: 컬렉션에 추가 창<small>As-is, 960 × 1080</small></figcaption></figure><figure class="im"><figcaption>새 화면: 컬렉션 메뉴<small>To-be, 960 × 1080</small></figcaption></figure></div>
+    <div class="pair"><figure class="im"><figcaption>지금: 컬렉션에 추가 창<small>As-is, 960 × 1080</small></figcaption></figure><figure class="im"><img src="img/to-save.webp" alt="새 화면: 릴스에서 저장하고 컬렉션을 체크" loading="lazy"></figure></div>
     <div class="tx"><h2>저장</h2><div><p><b>As-is</b> 아래에서 올라온 창이 보던 화면을 줄입니다.</p><p><b>To-be</b> 저장 버튼 옆에 작은 컬렉션 메뉴가 열립니다.</p></div></div>
-    <div class="pair"><figure class="im"><figcaption>지금: 저장됨<small>As-is, 960 × 1080</small></figcaption></figure><figure class="im"><figcaption>새 화면: 저장됨<small>To-be, 960 × 1080</small></figcaption></figure></div>
-    <div class="tx"><h2>탐색</h2><div><p><b>As-is</b> 한 줄에 3개씩, 최근 저장순으로 보여 줍니다.</p><p><b>To-be</b> 달별 구분, 3·5·7열 보기, 정렬, 하트, 관련 저장물로 좁혀 갑니다.</p></div></div>
-    <div class="pair"><figure class="im"><figcaption>지금: 컬렉션으로 이동<small>As-is, 960 × 1080</small></figcaption></figure><figure class="im"><figcaption>새 화면: 합치기, 나누기<small>To-be, 960 × 1080</small></figcaption></figure></div>
+    <div class="pair"><figure class="im"><img src="img/as-find.webp" alt="지금 화면: 저장됨" loading="lazy"></figure><figure class="im"><img src="img/to-find.webp" alt="새 화면: 저장됨" loading="lazy"></figure></div>
+    <div class="tx"><h2>탐색</h2><div><p><b>As-is</b> 한 줄에 3개씩, 최근 저장순으로 보여 줍니다.</p><p><b>To-be</b> 컬렉션 필터, 달별 구분, 3·5·7열 보기, 정렬, 하트, 관련 저장물로 좁혀 갑니다.</p></div></div>
+    <div class="pair"><figure class="im"><figcaption>지금: 컬렉션으로 이동<small>As-is, 960 × 1080</small></figcaption></figure><figure class="im"><img src="img/to-manage.webp" alt="새 화면: 컬렉션 합치기" loading="lazy"></figure></div>
     <div class="tx"><h2>관리</h2><div><p><b>As-is</b> 콘텐츠를 골라 다른 컬렉션으로 옮기려면 약 10번 눌러야 합니다.</p><p><b>To-be</b> 컬렉션을 통째로 합치거나, 필요한 것만 골라 나눕니다.</p></div></div>
-    <figure class="im"><figcaption>마무리 이미지 또는 영상<small>1920 × 1080</small></figcaption></figure>
+    <figure class="im"><img src="img/end.webp" alt="저장부터 관리까지의 새 화면 네 개" loading="lazy"></figure>
     <div class="tx r"><div><p>새 화면을 직접 눌러 볼 수 있습니다.</p><a class="go" href="../../WK14/proto/">프로토타입 열기</a></div></div>
   </section>
   <footer>

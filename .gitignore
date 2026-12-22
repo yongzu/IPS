@@ -14,9 +14,11 @@ node_modules/
 Thumbs.db
 desktop.ini
 ~$*
-# WK14 UT: thumbnails captured from other people's posts, local only
+# WK14 UT: 남의 게시물을 캡처한 자료는 로컬에만. 저장됨 화면에 쓰는 썸네일(tiles)만 올린다(사용자 지시 2026-12-22)
 WK14/ut/img/
-WK14/ut/capture/
+WK14/ut/capture/*
+!WK14/ut/capture/tiles/
+WK14/ut/capture/tiles/tiles.json
 # WK15 애플 디자인 자료: 애플 원문·글꼴·앱 파일은 라이선스 때문에 로컬에만
 WK15/apple-ds/local/
 

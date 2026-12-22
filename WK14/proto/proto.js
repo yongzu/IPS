@@ -39,7 +39,7 @@
 
   const SUBS = ["오리지널 오디오", "추천", "서울", "오리지널 오디오", ""];
   function postHTML(it, i) {
-    const key = it ? it.k : "p" + i;
+    const key = it ? String(it.k) : "p" + i;
     const name = it ? it.a : `계정 ${i + 1}`;
     const likes = it ? it.likes : 100 + i * 37;
     const sv = S.saved.has(key), lk = S.liked.has(key);
@@ -78,7 +78,7 @@
   const pick = n => ALL.length ? ALL[n % ALL.length] : null;
   function reelCard(it, n, saved) {
     return `<div class="rmsg">
-      <div class="rside"><button class="rbtn" aria-label="보내기">${K("share")}</button><button class="rbtn" data-act="csave" aria-pressed="${saved}" aria-label="저장">${K(saved ? "saveOn" : "save")}</button></div>
+      <div class="rside"><button class="rbtn" aria-label="보내기">${K("share")}</button><button class="rbtn" data-act="csave" data-key="${it ? it.k : ""}" aria-pressed="${saved}" aria-label="저장">${K(saved ? "saveOn" : "save")}</button></div>
       <div class="rcard">${img(it)}<span class="rh"><i class="av"></i><b>${it ? it.a : NAMES[n % NAMES.length]}</b></span><span class="rplay">${K("playBig")}</span><span class="rbadge">${K("reelBadge")}</span></div>
     </div>`;
   }
@@ -218,7 +218,7 @@
   function go(scr, back) {
     if (back) S.from[scr] = back;
     const solo = scr === "reels" && S.from.reels === "saved";      // 저장됨에서 연 릴스: 탭 막대 대신 댓글 칸
-    closePop();
+    closePop(); SaveToast.hide();
     const el = $("#s-" + scr);
     if (el.tagName === "IFRAME") {
       const h = solo ? "#saved" : "#";
@@ -232,6 +232,7 @@
     root.classList.toggle("dark", scr === "reels");               // 릴스만 상태 막대 뒤도 검정
     $('meta[name="theme-color"]').content = scr === "reels" ? "#000000" : "#ffffff";
     S.scr = scr;
+    if (scr === "saved") tellSaved();
     if (window.SMOOTH && el.tagName !== "IFRAME") SMOOTH(el);
     paintTabs(el.dataset.tab);
     mini(false);
@@ -242,6 +243,7 @@
   }
   function back() {
     const to = S.from[S.scr] || "home";
+    if (S.scr === "saved" && to === "reels") delete S.from.reels;   // 릴스 → 저장됨 → 릴스로 맴돌지 않게
     go(to);
   }
   function tab(t) {
@@ -260,6 +262,24 @@
   const COLS = ["UXUI", "타이포그래피", "모션그래픽", "브랜딩", "제품디자인", "튜토리얼", "디자인", "편집디자인"];
   const PICKS = new Map();                                         // 게시물마다 체크한 컬렉션
   let popArt = null;
+  let REELSAVE = null;                                             // 릴스 화면(../reels)에서 저장했으면 담은 컬렉션 이름들
+  const picked = key => [...(PICKS.get(key) || [])].map(i => COLS[i]);
+  const thumb = key => { const it = ALL.find(o => String(o.k) === key); return it ? `${IMG}${it.f}.jpg` : ""; };
+  // 저장됨(../app)에 방금 저장한 것과 켤 필터를 알린다. 아직 안 열렸으면 열린 다음에 보낸다
+  const savedEl = $("#s-saved"); let savedReady = false, wait = null;
+  const send = m => savedEl.contentWindow.postMessage(m, "*");
+  savedEl.addEventListener("load", () => { if (!savedEl.src) return; savedReady = true; if (wait) { send(wait); wait = null; } });
+  function tellSaved(open) {
+    const list = [...S.saved].filter(k => /^\d+$/.test(k)).map(k => ({ k: +k, cols: picked(k) }));
+    if (REELSAVE) list.push({ k: 0, cols: REELSAVE });
+    const m = { ips: "saved", list, open };
+    savedReady ? send(m) : wait = m;
+  }
+  // 알림의 '보기': 담은 컬렉션만 켠 저장됨으로 간다. 뒤로 누르면 보던 화면으로 돌아온다
+  function openSaved(names) {
+    if (S.scr === "reels" && S.from.reels === "saved") go("saved"); else go("saved", S.scr);
+    tellSaved(names);
+  }
   function openPop(btn) {
     popArt = btn.closest(".fp");
     const pr = phone.getBoundingClientRect(), br = btn.getBoundingClientRect();
@@ -275,7 +295,7 @@
     const list = layer.querySelector(".list");
     list.addEventListener("scroll", () => list.parentNode.classList.toggle("end", list.scrollTop + list.clientHeight > list.scrollHeight - 8));
   }
-  function closePop() { layer.innerHTML = ""; popArt = null; }
+  function closePop() { if (popArt) SaveToast.release(); layer.innerHTML = ""; popArt = null; }
 
   // ---- 클릭 ----
   document.addEventListener("click", e => {
@@ -287,7 +307,12 @@
     if (t.dataset.pt) return renderPGrid(t.dataset.pt);
     if (t.dataset.open === "menu") return go("menu", "profile");
     if (t.dataset.open === "notif") return go("notif", "home");
-    if (t.dataset.act === "csave") { const on = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", on); t.innerHTML = K(on ? "saveOn" : "save"); return; }
+    if (t.dataset.act === "csave") {
+      const on = t.getAttribute("aria-pressed") !== "true", k = t.dataset.key;
+      t.setAttribute("aria-pressed", on); t.innerHTML = K(on ? "saveOn" : "save");
+      if (k) { on ? S.saved.add(k) : S.saved.delete(k); PICKS.delete(k); }
+      return on ? SaveToast.show({ img: thumb(k), view: () => openSaved([]) }) : SaveToast.hide();
+    }
     if (t.dataset.open === "saved") return go("saved", S.scr === "search" ? "search" : "menu");  // 탐색 검색칸 옆 저장 아이콘에서도 연다
     switch (t.dataset.act) {
       case "like": {
@@ -301,7 +326,10 @@
         const art = t.closest(".fp"), on = S.saved.has(art.dataset.key);
         // 릴스와 같다. 누르면 바로 저장되고 컬렉션 메뉴가 뜬다. 바깥을 누르면 닫히고, 저장된 것을 누르면 취소
         setSaved(art, !on);
-        if (!on) openPop(t);
+        if (on) { SaveToast.hide(); return; }
+        openPop(t);
+        const key = art.dataset.key;
+        SaveToast.show({ img: thumb(key), hold: true, view: () => openSaved(picked(key)) });
         return;
       }
       case "shield": return closePop();
@@ -310,13 +338,17 @@
       const key = popArt.dataset.key, set = PICKS.get(key) || new Set(), i = +t.dataset.c;
       set.has(i) ? set.delete(i) : set.add(i); PICKS.set(key, set);
       t.setAttribute("aria-checked", set.has(i));
+      SaveToast.names(picked(key));
     }
   });
 
   // 끼운 화면(릴스·저장됨)에서 오는 신호
   addEventListener("message", e => {
-    const d = e.data; if (!d || d.ips !== "go") return;
-    if (d.to === "back") return S.scr === "saved" ? go(S.from.saved || "menu") : go(S.from[S.scr] || "home");
+    const d = e.data; if (!d) return;
+    if (d.ips === "reelsave") { REELSAVE = d.on ? d.cols : null; return; }
+    if (d.ips !== "go") return;
+    if (d.to === "back") { if (S.scr === "saved" && !S.from.saved) S.from.saved = "menu"; return back(); }
+    if (d.to === "saved") return openSaved(d.cols);
     if (d.to === "reels") return;
     if (d.to === "reel") return go("reels", "saved");
     tab(d.to);

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"><title>화면 찍기</title>
+<!-- 랜딩페이지 이미지에 쓸 프로토타입 화면을 하나씩 만든다. build.py 가 ?s=이름 으로 열어 402x874 로 찍는다 -->
+<style>*{margin:0}body{width:402px;height:874px;overflow:hidden;background:#fff}iframe{position:absolute;left:0;top:0;width:640px;height:960px;border:0}</style>
+<iframe id="f"></iframe>
+<script>
+const w = t => new Promise(r => setTimeout(r, t)), F = document.getElementById("f"), s = new URLSearchParams(location.search).get("s");
+const FLAT = "body{display:block!important}.phone{position:absolute!important;left:0;top:0;max-height:none!important;height:874px!important;border-radius:0!important;box-shadow:none!important}*{scroll-behavior:auto!important}";
+const flat = d => { const c = d.createElement("style"); c.textContent = FLAT; d.head.appendChild(c); };
+const until = async f => { for (let i = 0; i < 200; i++) { try { const v = f(); if (v) return v; } catch (_) {} await w(50); } throw new Error("시간 초과: " + f); };
+const ready = (f, x) => until(() => { const d = f.contentDocument; return d && d.readyState !== "loading" && d.querySelector(x) && d; });
+const load = async (u, x) => { F.src = u; const d = await ready(F, x); flat(d); return d; };
+const eager = d => d.querySelectorAll("img").forEach((i, k) => { if (k < 90) i.loading = "eager"; });
+let P, A, R;
+const q = (d, x) => d.querySelector(x), click = (d, x) => q(d, x).click();
+const saved = async () => { click(P, "[data-open=saved]"); A = await ready(q(P, "#s-saved"), "#grid .tile"); await w(500); eager(A); await w(300); };
+const reels = async () => { click(P, "#tabbar [data-tab=reels]"); R = await ready(q(P, "#s-reels"), ".pop .c"); await w(400); const v = R.getElementById("vid"); v.pause(); v.removeAttribute("src"); v.load(); q(R, "#bar").style.width = "35%"; };
+const filter = async (...n) => { for (const x of n) { [...A.querySelectorAll("[data-f]")].find(b => b.textContent === x).click(); await w(900); } eager(A); };
+const hold = () => { for (let i = 0; i < 5000; i++) A.defaultView.clearTimeout(i); };   // 되돌리기 알림이 사라지지 않게
+const col = n => [...A.querySelectorAll("#cview [data-col]")].find(b => b.textContent.includes(n));
+const manage = async () => { await saved(); click(A, ".sec [data-act=cols]"); await w(300); eager(A); };
+const mergeTo = async step => { await manage(); click(A, "[data-act=csel]"); await w(150); col("브랜딩").click(); await w(80); col("타이포그래피").click(); await w(150); if (step > 1) { click(A, "[data-act=merge]"); await w(300); } if (step > 2) { click(A, "[data-act=nmok]"); await w(500); hold(); } };
+const splitTo = async step => { await manage(); click(A, "[data-act=csel]"); await w(150); col("디자인").click(); await w(120); click(A, "[data-act=split]"); await w(400); eager(A);
+  [...A.querySelectorAll("#grid .tile")].slice(0, 7).filter((_, i) => i !== 2 && i !== 4).forEach(t => t.click()); await w(200);
+  if (step > 1) { click(A, "[data-act=splitgo]"); await w(250); const i = q(A, "#nmIn"); i.value = "패키지"; i.dispatchEvent(new Event("input")); await w(150); } if (step > 2) { click(A, "[data-act=nmok]"); await w(500); hold(); } };
+const DO = {
+  home: async () => {}, homemenu: async () => { click(P, "#feed [data-act=save]"); await w(400); click(P, ".pop [data-c='2']"); await w(300); },
+  reel: reels,
+  reelmenu: async () => { await reels(); click(R, "#save"); await w(500); },
+  reelcheck: async () => { await reels(); click(R, "#save"); await w(400); click(R, ".pop [data-c='2']"); click(R, ".pop [data-c='3']"); await w(300); },
+  saved, filter: async () => { await saved(); await filter("모션그래픽", "브랜딩"); },
+  date: async () => { await saved(); click(A, "[data-act=date]"); await w(400); },
+  zoom5: async () => { await saved(); click(A, "[data-act=out]"); await w(300); eager(A); },
+  zoom7: async () => { await saved(); click(A, "[data-act=out]"); await w(200); click(A, "[data-act=out]"); await w(300); eager(A); },
+  sort: async () => { await saved(); click(A, "[data-act=sort]"); await w(300); },
+  heart: async () => { await saved(); click(A, "[data-act=heart]"); await w(300); q(A, "#scroll").scrollTop = 0; eager(A); },
+  related: async () => { await saved(); A.querySelectorAll("#grid .tile")[6].click(); await w(500); eager(A); const b = q(A, "#post .scroll"), t = [...A.querySelectorAll("#feed *")].find(e => e.children.length < 3 && /같은 계정|비슷한/.test(e.textContent)); if (t) b.scrollTop += t.getBoundingClientRect().top - 470; await w(300); },
+  cols: manage, merge1: () => mergeTo(1), merge2: () => mergeTo(2), merge3: () => mergeTo(3), split1: () => splitTo(1), split2: () => splitTo(2), split3: () => splitTo(3),
+};
+(async () => {
+  if (s === "asis") { // 지금 화면: 예전 프로토타입(커밋 41ab2ce)의 WK14/app 을 WK14/_old 에 잠시 꺼내 두고 찍은 것
+    const d = await load("../../../WK14/_old/index.html#asis", "#grid .tile"); eager(d); q(d, ".mode").style.display = "none";
+    [["디자인", 2], ["UXUI", 32], ["타이포그래피", 14], ["모션그래픽", 5]].forEach(([n, k], i) => { const c = d.querySelectorAll(".col")[i]; q(c, "b").textContent = n; q(c, "small").textContent = "비공개"; q(c, "i").style.cssText = `background:url(../ut/capture/tiles/${d.defaultView.SAVED.find(o => o.k === k).f}.jpg) center/cover`; });
+    await w(500); }
+  else { P = await load("../../../WK14/proto/index.html", "#feed .fp"); eager(P); await w(600); try { await DO[s](); } catch (e) { document.body.style.background = "red"; document.title = e; F.remove(); document.body.dataset.bad = 1; document.body.append(String(e.stack)); } }
+})();
+</script>
+</html>

@@ -43,6 +43,10 @@ h1,h2,h3{font-size:28px;line-height:39px;font-weight:700}
 .tx+.tx{padding-top:0}
 .tx.r+.tx.one{padding-top:var(--g)}
 .tx.mid{display:block} .tx.mid>div{max-width:800px;margin:0 auto}
+/* 이미지 속 폰 세 개 바로 아래에 맞춘 짧은 설명 세 칸 (폰 폭 420, 사이 120) */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6.25%;max-width:1500px;margin:0 auto;padding:48px 0 var(--g);width:78.125%}
+.tri h3{font-size:22px;line-height:32px}
+.tri p{margin-top:8px;color:#555}
 sup{font-size:16px;line-height:0;vertical-align:8px}
 .go{display:inline-block;margin-top:24px;padding:14px 28px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-weight:600}
 .go:hover{background:#333}
@@ -132,7 +136,8 @@ footer dt{font-weight:700} footer dd{color:#7b7b7b}
   .lab{padding:24px var(--x)}
   .tx{grid-template-columns:minmax(0,1fr);gap:20px} .tx.r>div{grid-column:1}
   .top h1{font-size:44px}
-  .hero .im{aspect-ratio:4/5} .im{aspect-ratio:4/3;font-size:14px} .pair .im{aspect-ratio:3/4} .im.card{aspect-ratio:252/337}
+  .hero .im{aspect-ratio:4/5} .im{aspect-ratio:3/2;font-size:14px} .pair .im{aspect-ratio:3/4} .im.card{aspect-ratio:252/337}
+  .tri{grid-template-columns:minmax(0,1fr);gap:20px;width:auto;padding:28px var(--x) var(--g)} .tri h3{font-size:18px;line-height:27px} .tri p{margin-top:2px}
   .panel{padding:56px 0}
   .stat{gap:12px} .stat b{font-size:36px} .stat li{font-size:14px} .stat br{display:none}
   .cyc ol{grid-template-columns:minmax(0,1fr);gap:32px} .cyc li+li::before{left:50%;top:-22px;margin:0 0 0 -9px;transform:rotate(90deg)}

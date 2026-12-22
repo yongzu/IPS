@@ -54,8 +54,6 @@ img{-webkit-user-drag:none;user-select:none}
 .circ.back svg{width:28px;height:28px}
 
 /* 칩, 컬렉션, 제목 */
-.chips{display:flex;gap:6px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:16px;border:1px solid #e8eaec;background:#fff;font-size:12px;font-weight:500;white-space:nowrap}
 .chip.on{border-color:#eff1f5;background:#eff1f5}
 .chip.dark{border-color:#000;background:#000;color:#fff}
@@ -63,11 +61,25 @@ img{-webkit-user-drag:none;user-select:none}
 .sec{display:flex;align-items:baseline;justify-content:space-between;padding:22px 16px 12px}
 .sec h2{font-size:15px;font-weight:700}
 .link{color:#4554d5;font-size:14px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:0 16px 4px}
-.col{display:flex;align-items:center;gap:12px}
-.col i{flex:none;width:56px;height:56px;border-radius:12px;background:#f2f2f2}
-.col b{display:block;font-size:14px;font-weight:600}
-.col small{display:block;margin-top:2px;color:#737373;font-size:13px}
+/* 컬렉션 필터 (움직임 참고: pixlpin.com/d/gooey-filter-chips-micro-interaction) */
+.gf{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.gf::-webkit-scrollbar{display:none}
+.gfin{position:relative;height:48px}
+.goo{position:absolute;inset:0;filter:url(#gooey)}
+.goo i{position:absolute;left:0;top:8px;height:32px;border-radius:16px;background:#000}
+.goo .main{top:4px;height:40px;border-radius:20px}
+.gl{position:absolute;left:0;top:0;height:48px;padding:0 14px;color:#fff;font-size:13px;font-weight:500;line-height:48px;white-space:nowrap}
+.gl.on{z-index:1}
+.gl.all{left:16px;z-index:2;display:flex;gap:6px;text-align:left}
+.gl.all b{width:28px;font-weight:700;transition:color .2s}
+.gl.all.sel b{color:#8e8e8e}
+.gl:focus-visible{outline:2px solid #4a5df9;outline-offset:-6px;border-radius:20px}
+.cnt{display:flex;width:auto;color:#a8a8a8;font-variant-numeric:tabular-nums}
+.gl.sel .cnt{color:#fff}
+.cnt i{width:8px;height:16px;margin-top:16px;overflow:hidden;font-style:normal;transition:width .35s,opacity .2s}
+.cnt i.no{width:0;opacity:0}
+.cnt u{display:block;line-height:16px;text-align:center;text-decoration:none;transition:transform .5s cubic-bezier(.3,1,.4,1)}
+@media (prefers-reduced-motion:reduce){.cnt i,.cnt u{transition:none}}
 
 /* 새 화면 도구 줄 (붙어 있음) */
 .tools{position:sticky;top:calc(var(--top) + 56px);z-index:4;display:flex;align-items:center;gap:5px;height:44px;padding:0 16px;background:#fff}
@@ -151,14 +163,12 @@ img{-webkit-user-drag:none;user-select:none}
 .toast{position:absolute;top:120px;left:50%;z-index:28;transform:translateX(-50%);padding:9px 14px;border-radius:12px;background:rgba(20,20,20,.88);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none}
 
 /* 새 화면: 컬렉션 목록, 합치기, 나누기 (피그마 관리_3 3466:9817 — 카드 181x150 r14, 간격 8, 아래 줄 단추 40) */
-button.col{text-align:left}
-.col i{overflow:hidden}
-.col i img,.cv img{display:block;width:100%;height:100%;object-fit:cover}
+.cv img{display:block;width:100%;height:100%;object-fit:cover}
 .view.cview{z-index:2}
 .view.post{z-index:3}
 .top h1 small{margin-left:4px;color:#8e8e8e;font-size:13px;font-weight:400}
 .txt{position:relative;z-index:1;height:44px;padding:0 4px;font-size:15px;font-weight:500}
-.incol .chips,.incol .sec,.incol .cols{display:none!important}
+.incol .gf,.incol .sec{display:none!important}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 8px;padding:0 16px}
 .cc{display:block;min-width:0;text-align:left}
 .cc .cv{position:relative;display:block;height:150px;border-radius:14px;overflow:hidden;background:#f2f2f2}

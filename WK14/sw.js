@@ -3,7 +3,7 @@
 // - 나머지(index.html, 아이콘 등)는 늘 인터넷에서 먼저 받고, 안 되거나 4초를 넘기면 담아 둔 것을 쓴다. 그래서 배포하면 다음에 열 때 바로 바뀐다
 const CACHE = "ips-wk14-proto-1";
 const PAGES = ["proto/", "app/index.html", "reels/index.html"];
-const MINE = /\/WK14\/(proto|app|reels)\/|\/WK15\/ig-icons\//;
+const MINE = /\/WK14\/(proto|app|reels|ut\/capture\/tiles)\/|\/WK15\/ig-icons\//;
 const SKIP = /\.(mp4|mov|webm|ttf)$|\/reels\/media\//;      // 영상은 나눠 받기 때문에, 글꼴은 저장소에 없어서 건드리지 않는다
 
 const get = req => fetch(req, { cache: "no-cache" });

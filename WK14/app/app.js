@@ -3,7 +3,8 @@
   const IMG = window.TILE_BASE || "../ut/capture/tiles/";   // 아티팩트 사본은 index.html에서 "tiles/"로 바꾼다
   const TODAY = new Date(2026, 11, 8);
   // 맨 앞 저장물은 릴스(../reels 의 영상). 누르면 게시물이 아니라 릴스 화면이 열린다. 사용자가 공개하기로 한 영상이다(2026-12-22)
-  const REEL = { k: 0, v: "../reels/media/reel1.mp4", d: "2026-12-08", h: 0, likes: 639, near: [], a: "username" };
+  const REEL_D = "2026-12-08";
+  const REEL = { k: 0, v: "../reels/media/reel1.mp4", d: REEL_D, h: 0, likes: 639, near: [], a: "username" };
   const pic = it => it.v ? "../reels/reel1.jpg" : `${IMG}${it.f}.jpg`;
   const ALL = [REEL, ...(window.SAVED || [])];
   const BY = new Map(ALL.map(it => [it.k, it]));
@@ -12,6 +13,7 @@
   const S = {
     cols: 3, sort: "new", heartOnly: false,
     col: null, from: "",      // 새 화면: 들어가 있는 컬렉션과 온 곳(cview = 컬렉션 목록)
+    f: [],                    // 필터로 고른 컬렉션(고른 순서). 비어 있으면 ALL
     pick: null,               // 나누기: 고른 저장물(Set). null 이면 고르는 중이 아님
     csel: null,               // 컬렉션 목록에서 고른 컬렉션(Set). null 이면 고르는 중이 아님
   };
@@ -59,8 +61,8 @@
 
   // ---- 지금 보이는 목록 ----
   function base() {
-    const c = S.col && colOf(S.col); if (!c) return ALL.slice();
-    const has = new Set(c.ks); return ALL.filter(it => has.has(it.k));
+    const c = S.col && colOf(S.col); if (!c && !S.f.length) return ALL.slice();
+    const has = new Set(c ? c.ks : S.f.flatMap(id => colOf(id).ks)); return ALL.filter(it => has.has(it.k));
   }
   function list() {
     let a = base();
@@ -97,7 +99,8 @@
       `<span class="zoom"><button data-act="out" aria-label="작게" ${S.cols >= 7 ? "disabled" : ""}>${I.minus}</button><span>${S.cols}열</span><button data-act="in" aria-label="크게" ${S.cols <= 3 ? "disabled" : ""}>${I.plus}</button></span>`;
   }
   function render() {
-    renderHead(); renderTools(); renderGrid(); renderBar();
+    S.f = S.f.filter(colOf);                                 // 합쳐지거나 나뉘어 없어진 컬렉션은 필터에서도 뺀다
+    renderHead(); renderFilter(); renderTools(); renderGrid(); renderBar();
   }
 
   // 머리줄과 컬렉션 자리: 저장됨 전체 / 컬렉션 안 / 나누기(고르는 중)
@@ -109,7 +112,69 @@
     c ? back.removeAttribute("data-go") : back.setAttribute("data-go", "back");   // 컬렉션 안에서는 앱 밖으로 나가지 않는다
     $("#listR").hidden = !!c;
     $("#listAct").innerHTML = S.pick ? `<button class="txt" data-act="pcancel">취소</button>` : c ? `<button class="circ" data-act="cmenu" aria-label="컬렉션 메뉴">${K("options")}</button>` : "";
-    $("#colsNew").innerHTML = COLS.slice(0, 4).map(o => `<button class="col" data-col="${o.id}"><i>${cover(o)}</i><p><b>${esc(o.n)}</b><small>${o.ks.length}개</small></p></button>`).join("");
+  }
+
+  // ---- 컬렉션 필터 ----
+  // 고른 알약은 맨 앞 큰 알약(ALL) 안으로 미끄러져 들어가 붙고, 나머지는 뒤로 밀린다. 다시 누르면 떨어져 나온다.
+  // 검은 모양(#goo, 물방울 효과)과 글자 단추(.gl)를 따로 두고 같은 자리로 옮긴다
+  const gf = $("#gf"), goo = $("#goo"), gfAll = $("#gfAll"), chips = new Map();   // 컬렉션 id → { b: 단추, i: 모양, w }
+  const X0 = 16, GAP = 8, PAD = 14, DW = 8;                                       // 왼쪽 여백, 알약 사이, 알약 안 여백, 숫자 한 칸
+  $("#gfN").innerHTML = [0, 1, 2].map(() => `<i><u>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].join("<br>")}</u></i>`).join("") + "개";
+  // 자리와 폭을 용수철처럼 옮긴다. 모양과 글자가 늘 같은 자리에 있게 직접 계산한다
+  const still = matchMedia("(prefers-reduced-motion:reduce)");
+  let raf = 0, last = 0;
+  const main = { x: X0, tx: X0, vx: 0, w: 0, tw: 0, vw: 0, i: goo.firstElementChild };
+  const draw = c => { const t = `translateX(${c.x.toFixed(2)}px)`; c.i.style.transform = t; c.i.style.width = c.w.toFixed(2) + "px"; if (c.b) c.b.style.transform = t; };
+  function tick(now) {
+    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now; let busy = false;
+    for (const c of [main, ...chips.values()]) {
+      for (const [p, t, v] of [["x", "tx", "vx"], ["w", "tw", "vw"]]) {
+        c[v] += ((c[t] - c[p]) * 240 - c[v] * 25) * dt; c[p] += c[v] * dt;
+        if (Math.abs(c[t] - c[p]) < .1 && Math.abs(c[v]) < 2) { c[p] = c[t]; c[v] = 0; } else busy = true;
+      }
+      draw(c);
+    }
+    raf = busy ? requestAnimationFrame(tick) : 0;
+  }
+  function moveChips(first) {
+    if (first || still.matches) { for (const c of [main, ...chips.values()]) { c.x = c.tx; c.w = c.tw; draw(c); } return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+  function renderFilter() {
+    if (S.col) return;
+    const first = !chips.size;
+    for (const [id, c] of chips) if (!colOf(id)) { c.b.remove(); c.i.remove(); chips.delete(id); }
+    for (const c of COLS) if (!chips.has(c.id)) {
+      const b = document.createElement("button"), i = document.createElement("i");
+      b.className = "gl"; b.dataset.f = c.id; b.textContent = c.n; gf.firstElementChild.appendChild(b); goo.appendChild(i);
+      const w = Math.ceil(b.getBoundingClientRect().width / zoomOf());
+      chips.set(c.id, { b, i, x: main.x + main.w, tx: 0, vx: 0, w, tw: w, vw: 0 });
+    }
+    const n = base().length, ds = String(n);
+    gfAll.classList.toggle("sel", S.f.length > 0); gfAll.setAttribute("aria-pressed", !S.f.length); gfAll.setAttribute("aria-label", `전체 보기, 지금 ${n}개`);
+    gfAll.querySelectorAll(".cnt i").forEach((el, k) => {
+      const d = ds[k - (3 - ds.length)]; el.classList.toggle("no", d === undefined); el.firstElementChild.style.transform = `translateY(${-10 * (d || 0)}%)`;
+    });
+    const put = (c, x, on) => {
+      c.tx = x;
+      c.b.classList.toggle("on", on); c.b.setAttribute("aria-pressed", on);
+    };
+    let x = X0 + PAD + 28 + 6 + ds.length * DW + 12 + PAD - 2;                     // ALL 글자 28, 숫자, '개' 12
+    for (const id of S.f) { const c = chips.get(id); put(c, x - 4, true); x += c.tw - 8; }
+    main.tw = x - X0 + (S.f.length ? 4 : 0);
+    x += (S.f.length ? 4 : 0) + GAP + 4;
+    for (const c of COLS) if (!S.f.includes(c.id)) { const k = chips.get(c.id); put(k, x, false); x += k.tw + GAP; }
+    gf.firstElementChild.style.width = x - GAP + X0 + "px";
+    moveChips(first);
+  }
+  const zoomOf = () => phone.getBoundingClientRect().width / phone.offsetWidth || 1;
+  function pickFilter(id) {
+    const on = !S.f.includes(id);
+    S.f = on ? [...S.f, id] : S.f.filter(o => o !== id);
+    renderFilter(); renderTools(); renderGrid();
+    // 방금 붙은 알약이 화면 안에 보이게
+    const end = main.tw + X0;
+    gf.scrollTo({ left: Math.max(0, end - gf.clientWidth + 60), behavior: "smooth" });
   }
 
   // ---- 컬렉션 목록 ----
@@ -332,6 +397,7 @@
       return;
     }
     if (t.dataset.nm) { const i = $("#nmIn"); i.value = t.dataset.nm; i.dispatchEvent(new Event("input")); return; }
+    if (t.dataset.f) return pickFilter(+t.dataset.f);
     if (t.dataset.col) {
       const id = +t.dataset.col;
       if (S.csel && !cview.hidden) { S.csel.has(id) ? S.csel.delete(id) : S.csel.add(id); return renderCols(); }
@@ -363,6 +429,7 @@
       case "in": return zoomIn();
       case "out": return zoomOut();
       case "cols": return openCols();
+      case "fall": S.f = []; renderFilter(); renderTools(); renderGrid(); gf.scrollTo({ left: 0, behavior: "smooth" }); return;
       case "cback": if (S.csel) { S.csel = null; return renderCols(); } return closeCols();
       case "csel": S.csel = S.csel ? null : new Set(); return renderCols();
       case "cmenu": return openColMenu(t);
@@ -378,5 +445,33 @@
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { if (layer.innerHTML) closeLayer(); else if (!post.hidden) backPost(); else if (!cview.hidden) $("[data-act=cback]").click(); else if (S.col) $("#listBack").click(); } });
 
+  // ---- 방금 저장한 것 (홈·릴스에서 저장하면 ../proto 가 알려 준다) ----
+  // 맨 앞(오늘)으로 옮기고, 체크한 컬렉션에 넣는다. 저장을 취소하면 처음 자리로 돌린다
+  const ORDER = ALL.slice(), fresh = new Map();   // k → { d: 원래 날짜, ids: 새로 넣은 컬렉션 }
+  function setFresh(l) {
+    for (const [k, o] of fresh) { BY.get(k).d = o.d; o.ids.forEach(id => { const c = colOf(id); if (c) c.ks = c.ks.filter(x => x !== k); }); }
+    fresh.clear();
+    const top = [];
+    for (const { k, cols } of l) {
+      const it = BY.get(k); if (!it) continue;
+      const add = COLS.filter(c => cols.includes(c.n) && !c.ks.includes(k)); add.forEach(c => c.ks.push(k));
+      fresh.set(k, { d: it.d, ids: add.map(c => c.id) }); it.d = REEL_D; top.unshift(it);
+    }
+    ALL.splice(0, ALL.length, ...top, ...ORDER.filter(it => !fresh.has(it.k)));
+  }
+  // 컬렉션 이름들만 켠 저장됨을 맨 위부터 보여 준다. 이름이 없으면 ALL
+  function openAt(names) {
+    closeLayer(); if (!post.hidden) backPost();
+    Object.assign(S, { col: null, from: "", pick: null, csel: null, heartOnly: false, sort: "new", f: COLS.filter(c => names.includes(c.n)).map(c => c.id) });
+    cview.hidden = true; render(); scroll.scrollTop = 0; gf.scrollLeft = 0;
+  }
+  addEventListener("message", e => {
+    const d = e.data; if (!d || d.ips !== "saved") return;
+    const key = JSON.stringify(d.list), same = key === setFresh.key;
+    if (!same) { setFresh.key = key; setFresh(d.list); }
+    if (d.open) openAt(d.open); else if (!same && !S.pick) { const y = scroll.scrollTop; render(); scroll.scrollTop = y; }
+  });
+
   render();
+  if (location.hash.startsWith("#c=")) openAt(decodeURIComponent(location.hash.slice(3)).split(","));
 })();

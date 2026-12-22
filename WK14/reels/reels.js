@@ -34,17 +34,27 @@ const REEL = "media/reel1.mp4";   // *.mp4 는 .gitignore 대상이고 이 파�
     $("saveN").textContent = S.saved ? 502 : 501;
   };
   const openPop = () => { layer.hidden = false; list.scrollTop = 0; pop.classList.remove("end"); pop.style.animation = "none"; pop.offsetWidth; pop.style.animation = ""; };
-  const closePop = () => { layer.hidden = true; };
+  const closePop = () => { if (!layer.hidden) SaveToast.release(); layer.hidden = true; };
+  // 알림의 '보기'와 저장 상태를 앱 전체(../proto)에 알린다. 따로 열었으면 저장됨 화면으로 바로 간다
+  const names = () => [...S.picks].map(i => COLS[i]);
+  const tell = m => { if (window.parent !== window) window.parent.postMessage(m, "*"); };
+  const view = () => {
+    closePop(); SaveToast.hide();
+    if (window.parent !== window) tell({ ips: "go", to: "saved", cols: names() });
+    else location.href = "../app/index.html#c=" + encodeURIComponent(names().join(","));
+  };
 
   save.addEventListener("click", () => {
     // 누르면 기본 저장됨에 바로 저장되고(아이콘이 채워짐) 컬렉션 메뉴가 뜬다.
     // 컬렉션은 여러 개 체크할 수 있고, 바깥을 누르면 닫힌다(저장은 그대로). 저장된 상태에서 다시 누르면 저장 취소
     S.picks.clear();
     S.saved = !S.saved; paint();
-    if (S.saved) openPop();
+    tell({ ips: "reelsave", on: S.saved, cols: [] });
+    if (S.saved) { openPop(); SaveToast.show({ img: "reel1.jpg", hold: true, view }); } else SaveToast.hide();
   });
   pop.querySelectorAll(".c").forEach((c, i) => c.addEventListener("click", () => {
     S.picks.has(i) ? S.picks.delete(i) : S.picks.add(i); paint();
+    SaveToast.names(names()); tell({ ips: "reelsave", on: true, cols: names() });
   }));
   $("shield").addEventListener("click", closePop);
 
@@ -53,7 +63,7 @@ const REEL = "media/reel1.mp4";   // *.mp4 는 .gitignore 대상이고 이 파�
     const from = location.hash === "#saved";
     document.documentElement.classList.toggle("solo", from);
     if (from) S.saved = true;
-    S.picks.clear(); closePop(); paint();
+    S.picks.clear(); closePop(); SaveToast.hide(); paint();
   };
   addEventListener("hashchange", sync); sync();
   if (window.parent === window) document.querySelector(".back").addEventListener("click", () => history.back());
