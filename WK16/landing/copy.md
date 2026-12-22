@@ -45,8 +45,8 @@ Instagram Saved Experience Redesign
 | **C. Case Study** (25곳) | 저장 | 기본 위치에 먼저 저장 |
 | | 탐색 | 날짜와 격자로 바꿔 보기 |
 | | 관리 | 큰 묶음 나누기 |
-| **D. In-depth Interview** (8명) | 저장 | 한곳에 몰아 두기 (6명 중 5명) |
-| | 탐색 | 저장한 것을 못 찾음 (6명 중 5명) |
+| **D. In-depth Interview** (8명) | 저장 | 한곳에 몰아 두기 |
+| | 탐색 | 저장한 것을 못 찾음 |
 | | 관리 | 섞이면 다시 나누지 않음 |
 | **E. Expert Feedback** | 탐색 | 가장 큰 문제는 탐색 |
 | | 전체 | 가장 작은 변화로 해결 |
