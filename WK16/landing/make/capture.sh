@@ -3,7 +3,7 @@
 # 이름 앞에 g- 를 붙이면 사진 대신 회색 칸으로 찍는다(Save, Find, Manage 이미지).
 # 쓰는 법: bash capture.sh <저장할 폴더> [화면 이름...]
 E="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"; PY="C:/Users/yongz/AppData/Local/Programs/Python/Python312/python.exe"; O="$1"; shift
-L="${*:-homemenu reelcheck saved date fav related cols merge2 split1 g-reel g-reelmenu g-reelcheck g-filter5 g-date g-zoom7 g-related g-fav g-sort g-split1 g-merge1 g-move}"
+L="${*:-reelcheck zoom7 related cols g-reel g-reelmenu g-reelcheck g-filter5 g-date g-zoom7 g-related g-fav g-sort g-split1 g-merge1 g-move}"
 ok() { "$PY" -c "
 import sys; from PIL import Image
 im=Image.open(sys.argv[1]).convert('RGB').resize((40,87)); c=im.getcolors(4000)

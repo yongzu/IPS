@@ -4,7 +4,8 @@ As-is 는 asis.html(지금 앱을 다시 그린 것), To-be 는 screen.html?g=1(
 import subprocess, sys, shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
+import mock
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 TMP, OUT = Path(sys.argv[1]), Path(__file__).resolve().parent.parent / "img"
 U = "http://localhost:5512/WK16/landing/make/"
@@ -19,16 +20,9 @@ def shoot(n):
         if png.exists() and len(set(Image.open(png).convert("L").resize((40, 87)).tobytes())) > 20: return n
     raise SystemExit(f"실패: {n}")
 
-def mask(w, h, r):
-    m = Image.new("L", (w * 3, h * 3), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 3 - 1, h * 3 - 1), r * 3, fill=255); return m.resize((w, h), Image.LANCZOS)
-
 def frame(n):
-    W, H = 1920, 2160; w = 860; h = round(w * 874 / 402); x, y, b, r = (W - w) // 2, (H - h) // 2, 14, 116
-    cv = Image.new("L", (W, H), 243)
-    s = Image.new("L", (W, H), 0); s.paste(38, (x - b, y - b + 24), mask(w + 2 * b, h + 2 * b, r + b)); s = s.filter(ImageFilter.GaussianBlur(56)); cv.paste(51, (0, 0), s)
-    cv.paste(51, (x - b, y - b), mask(w + 2 * b, h + 2 * b, r + b))
-    im = Image.open(TMP / f"cmp_{n}.png").convert("L").point([round(51 + v * 204 / 255) for v in range(256)]).resize((w, h), Image.LANCZOS)
-    cv.paste(im, (x, y), mask(w, h, r)); cv.convert("RGB").save(OUT / f"cmp-{n}.webp", quality=86, method=5); print(n, (OUT / f"cmp-{n}.webp").stat().st_size // 1024, "KB")
+    cv = Image.new("RGB", (1920, 2160), (243, 243, 243)); mock.put(cv, TMP / f"cmp_{n}.png", 960, 1080, 840, True, 56, 24)
+    cv.save(OUT / f"cmp-{n}.webp", quality=86, method=5); print(n, (OUT / f"cmp-{n}.webp").stat().st_size // 1024, "KB")
 
 names = sys.argv[2:] or list(ALL)
 with ThreadPoolExecutor(3) as ex:

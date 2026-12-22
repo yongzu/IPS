@@ -11,7 +11,7 @@
 <body>
 <!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 페이지. 메타, 인스타그램과 관계없다(비공식).
      이미지는 make/ 의 스크립트로 프로토타입 화면에서 만든다(make/build.py).
-     Save, Find, Manage 와 비교 이미지는 사진 대신 회색 칸, 모음 이미지(concept-all, end)는 실제 화면이다. -->
+     Save, Find, Manage 와 비교 이미지는 사진 대신 회색 칸, 마지막 이미지(end)는 실제 화면이다. -->
 <main>
   <div id="intro" data-nav="Intro">
     <header class="top">
@@ -52,37 +52,35 @@
   </section>
   <section id="concept" data-nav="Concept">
     <div class="tx"><h2>Saved &amp; Found,<br>저장한 것을 다시 찾는 경험</h2><div><p>분실물 보관소를 뜻하는 Lost &amp; Found에서 이름을 가져왔습니다. 잃어버린 것을 찾는 곳이 아니라, 저장한 것을 다시 찾는 곳이라는 의미입니다. 저장됨을 콘텐츠가 쌓이기만 하는 보관함에서, 필요할 때 다시 꺼내 쓰는 공간으로 바꿉니다.</p></div></div>
-    <figure class="im x2"><img src="img/concept-all.webp" alt="프로토타입 화면 모음" loading="lazy"></figure>
     <div class="tx"><h2>가볍게 저장하고,<br>단서로 찾고, 다듬습니다</h2><div><p>가볍게 저장하고, 단서로 찾고, 찾기 쉽게 다듬는 과정이 이어지면서 저장과 탐색의 경험이 함께 개선됩니다.</p></div></div>
   </section>
   <section id="save" data-nav="Save">
-    <figure class="im"><img src="img/save-menu.webp" alt="새 화면. 저장 버튼 옆에 컬렉션 메뉴가 열린 모습" loading="lazy"></figure>
     <div class="tx one"><h2>보던 화면에서<br>바로 끝나는 저장</h2></div>
-    <figure class="im"><img src="img/save-steps.webp" alt="저장하는 순서. 보던 영상, 저장 버튼을 누른 뒤, 컬렉션 두 개를 체크한 뒤" loading="lazy"></figure>
+    <figure class="im"><img src="img/save-steps.webp?v=2" alt="저장하는 순서. 보던 영상, 저장 버튼을 누른 뒤, 컬렉션 두 개를 체크한 뒤" loading="lazy"></figure>
     <div class="tx mid"><div><p>저장 버튼을 누르면 콘텐츠가 기본 저장됨에 바로 저장됩니다. 동시에 버튼 옆에 컬렉션 메뉴가 나타나며, 원하는 컬렉션을 체크해 함께 담을 수 있습니다. 컬렉션은 여러 개를 고를 수 있고, 고르지 않아도 저장은 유지됩니다.</p><p>메뉴는 보던 화면 위에 겹쳐 여는 오버레이로 만들었습니다. 다른 화면으로 나가지 않고, 보던 흐름이 끊기지 않도록 하기 위해서입니다.</p><p>저장하면 화면 위에 알림이 나타납니다. 알림의 보기를 누르면 방금 담은 컬렉션으로 바로 이동합니다.</p></div></div>
   </section>
   <section id="find" data-nav="Find">
     <div class="tx"><h2>기억나는 단서에서<br>시작하는 탐색</h2><div><p>저장됨 화면에 여섯 가지 탐색 방법을 함께 적용했습니다. 기억나는 단서에 따라 고르거나 겹쳐 쓸 수 있습니다.</p></div></div>
-    <figure class="im"><img src="img/find-1.webp" alt="컬렉션 필터, 날짜로 이동, 7열 보기 화면" loading="lazy"></figure>
+    <figure class="im"><img src="img/find-1.webp?v=2" alt="컬렉션 필터, 날짜로 이동, 7열 보기 화면" loading="lazy"></figure>
     <ol class="tri" start="1"><li><h3><sup>1</sup> 컬렉션 필터</h3><p>컬렉션을 여러 개 골라 한 화면에서 함께 봅니다.</p></li><li><h3><sup>2</sup> 날짜로 이동</h3><p>달을 선택하면 그 무렵 저장한 콘텐츠로 이동합니다.</p></li><li><h3><sup>3</sup> 확대·축소</h3><p>한 줄에 3개, 5개, 7개로 바꾸며 한눈에 훑어봅니다.</p></li></ol>
-    <figure class="im"><img src="img/find-2.webp" alt="관련 저장물, 즐겨찾기, 정렬 화면" loading="lazy"></figure>
+    <figure class="im"><img src="img/find-2.webp?v=2" alt="관련 저장물, 즐겨찾기, 정렬 화면" loading="lazy"></figure>
     <ol class="tri" start="4"><li><h3><sup>4</sup> 관련 저장물</h3><p>같은 계정, 비슷한 시기에 저장한 콘텐츠를 이어서 봅니다.</p></li><li><h3><sup>5</sup> 즐겨찾기</h3><p>다시 볼 콘텐츠를 표시하고, 표시한 것만 모아 봅니다.</p></li><li><h3><sup>6</sup> 정렬</h3><p>오래전에 저장한 콘텐츠부터 볼 수 있습니다.</p></li></ol>
   </section>
   <section id="manage" data-nav="Manage">
     <div class="tx"><h2>컬렉션 단위로<br>다듬는 관리</h2><div><p>한번 섞인 컬렉션도 필요할 때 다시 정리할 수 있습니다. 필요한 것만 골라 나누고, 비슷한 컬렉션은 통째로 합치고, 잘못 담은 것은 다른 컬렉션으로 옮깁니다. 바꾼 것은 바로 되돌릴 수 있습니다.</p></div></div>
-    <figure class="im"><img src="img/manage.webp" alt="나누기, 합치기, 옮기기 화면" loading="lazy"></figure>
+    <figure class="im"><img src="img/manage.webp?v=2" alt="나누기, 합치기, 옮기기 화면" loading="lazy"></figure>
     <ol class="tri" start="1"><li><h3><sup>1</sup> 나누기</h3><p>한 컬렉션에서 필요한 콘텐츠를 골라 새 컬렉션으로 나눕니다. 같은 달에 저장한 콘텐츠는 한꺼번에 선택할 수 있습니다.</p></li><li><h3><sup>2</sup> 합치기</h3><p>비슷한 컬렉션을 선택해 하나로 합칩니다. 이름은 원래 컬렉션에서 고르거나 새로 지을 수 있습니다.</p></li><li><h3><sup>3</sup> 옮기기</h3><p>고른 콘텐츠를 다른 컬렉션으로 한 번에 옮깁니다.</p></li></ol>
   </section>
   <section id="compare" data-nav="Compare">
     <div class="tx"><h2>저장</h2><div><p><b>As-is</b> 아래에서 올라온 창이 보던 화면을 줄입니다.</p><p><b>To-be</b> 저장 버튼 옆에 작은 컬렉션 메뉴가 열립니다.</p></div></div>
-    <div class="pair"><figure class="im"><img src="img/cmp-as-save.webp" alt="지금 화면. 컬렉션에 추가 창이 아래에서 올라와 보던 영상이 작아진 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-save.webp" alt="새 화면. 보던 영상 위, 저장 버튼 옆에 컬렉션 메뉴가 열린 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
+    <div class="pair"><figure class="im"><img src="img/cmp-as-save.webp?v=2" alt="지금 화면. 컬렉션에 추가 창이 아래에서 올라와 보던 영상이 작아진 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-save.webp?v=2" alt="새 화면. 보던 영상 위, 저장 버튼 옆에 컬렉션 메뉴가 열린 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
     <div class="tx"><h2>탐색</h2><div><p><b>As-is</b> 한 줄에 3개씩, 최근 저장순으로 보여 줍니다.</p><p><b>To-be</b> 컬렉션 필터, 달별 구분, 3·5·7열 보기, 정렬, 즐겨찾기, 관련 저장물로 좁혀 갑니다.</p></div></div>
-    <div class="pair"><figure class="im"><img src="img/cmp-as-find.webp" alt="지금 화면. 저장물이 한 줄에 3개씩 최근 저장순으로 놓인 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-find.webp" alt="새 화면. 컬렉션 두 개를 고르고 달마다 나눠 5열로 보는 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
+    <div class="pair"><figure class="im"><img src="img/cmp-as-find.webp?v=2" alt="지금 화면. 저장물이 한 줄에 3개씩 최근 저장순으로 놓인 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-find.webp?v=2" alt="새 화면. 컬렉션 두 개를 고르고 달마다 나눠 5열로 보는 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
     <div class="tx"><h2>관리</h2><div><p><b>As-is</b> 콘텐츠를 골라 다른 컬렉션으로 옮기려면 약 10번 눌러야 합니다.</p><p><b>To-be</b> 필요한 것만 골라 나누고, 통째로 합치고, 다른 컬렉션으로 옮깁니다.</p></div></div>
-    <div class="pair"><figure class="im"><img src="img/cmp-as-manage.webp" alt="지금 화면. 컬렉션 안에서 게시물을 골라 컬렉션으로 이동을 누르기 전 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-manage.webp" alt="새 화면. 컬렉션 두 개를 골라 합치기를 누르기 전 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
+    <div class="pair"><figure class="im"><img src="img/cmp-as-manage.webp?v=2" alt="지금 화면. 컬렉션 안에서 게시물을 골라 컬렉션으로 이동을 누르기 전 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-manage.webp?v=2" alt="새 화면. 컬렉션 두 개를 골라 합치기를 누르기 전 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
   </section>
   <section id="prototype" data-nav="Prototype">
-    <figure class="im"><img src="img/end.webp" alt="프로토타입 화면 네 개. 홈에서 저장, 저장됨, 관련 저장물, 컬렉션 목록" loading="lazy"></figure>
+    <figure class="im"><img src="img/end.webp?v=2" alt="프로토타입 화면 네 개. 릴스에서 저장, 7열로 본 저장됨, 관련된 콘텐츠, 컬렉션 목록" loading="lazy"></figure>
     <div class="tx r"><div><p>새 화면을 직접 눌러 볼 수 있습니다.</p><a class="go" href="../../WK14/proto/">프로토타입 열기</a></div></div>
   </section>
   <footer>

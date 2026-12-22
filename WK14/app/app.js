@@ -197,16 +197,14 @@
     let h = "";
     if (!cview.hidden && S.csel) {
       const cs = [...S.csel].map(colOf), n = cs.length;
-      const names = cs.map(c => esc(c.n));
-      const hint = n === 0 ? "옮기거나 나누려면 1개, 합치려면 2개 이상 선택하세요" : n === 1 ? `${names[0]}에서 옮기거나 나눈다` : `${names.slice(0, 3).join(" + ")}${n > 3 ? ` 외 ${n - 3}개` : ""} → 하나로 합친다`;
       const one = n === 1 && cs[0].ks.length > 0, b = (act, on, label) => `<button class="${on ? "pri" : ""}" data-act="${act}" ${on ? "" : "disabled"}>${label}</button>`;
-      h = `<p>${hint}</p><div>${b("move", one, "옮기기")}${b("split", one, "나누기")}${b("merge", n >= 2, "합치기")}</div>`;
+      h = `<div>${b("move", one, "옮기기")}${b("split", one, "나누기")}${b("merge", n >= 2, "합치기")}</div>`;
     } else if (cview.hidden && S.pick && S.job === "move") {
       const n = S.pick.size;
-      h = `<p>${n ? `${esc(colOf(S.col).n)}에서 ${n}개를 옮긴다` : "옮길 게시물을 선택하세요"}</p><div><button class="${n ? "pri" : ""}" data-act="movego" ${n ? "" : "disabled"}>다른 컬렉션으로 옮기기</button></div>`;
+      h = `<div><button class="${n ? "pri" : ""}" data-act="movego" ${n ? "" : "disabled"}>다른 컬렉션으로 옮기기</button></div>`;
     } else if (cview.hidden && S.pick) {
       const n = S.pick.size, all = colOf(S.col).ks.length, ok = n > 0 && n < all;
-      h = `<p>${n === 0 ? "새 컬렉션으로 옮길 게시물을 선택하세요" : n === all ? "모두 선택하면 나눌 수 없어요" : `${esc(colOf(S.col).n)} ${all - n}개 + 새 컬렉션 ${n}개`}</p><div><button class="${ok ? "pri" : ""}" data-act="splitgo" ${ok ? "" : "disabled"}>새 컬렉션으로 나누기</button></div>`;
+      h = `<div><button class="${ok ? "pri" : ""}" data-act="splitgo" ${ok ? "" : "disabled"}>새 컬렉션으로 나누기</button></div>`;
     }
     bar.innerHTML = h; bar.hidden = !h;
     phone.classList.toggle("hasbar", !!h);
@@ -348,7 +346,7 @@
     const near = it.near.map(k => BY.get(k)).filter(Boolean);
     const row = (title, sub, arr) => arr.length ? `<div class="rel"><h3>${title}<small>${sub}</small></h3><div class="rrow">${arr.map(o =>
       `<div class="rt">${tileHTML(o, true)}<small>${fullDate(o.d)}</small></div>`).join("")}</div></div>` : "";
-    return row("같은 계정에서 저장한 것", `${same.length}개`, same) + row("비슷한 때 저장한 비슷한 것", "앞뒤 3주", near);
+    return row("같은 계정에서 저장한 것", `${same.length}개`, same) + row("관련된 콘텐츠", "앞뒤 3주", near);
   }
   function postHTML(it) {
     const h = favs.has(it.k);

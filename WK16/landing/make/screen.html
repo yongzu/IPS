@@ -7,10 +7,17 @@
 const w = t => new Promise(r => setTimeout(r, t)), F = document.getElementById("f"), QS = new URLSearchParams(location.search), s = QS.get("s");
 // ?g=1 회색 화면: 사진과 영상 대신 회색 칸만 보인다(As-is, To-be 비교 이미지)
 const GRAY = `img:not([src$=".svg"]),.media video{visibility:hidden!important}.pimg{background:#d6d6d9!important}.tile:nth-child(5n+1),.cc:nth-child(5n+1) .cv{background:#dfdfe1!important}.tile:nth-child(5n+2),.tile:nth-child(5n+4),.cc:nth-child(5n+2) .cv,.cc:nth-child(5n+4) .cv{background:#d0d0d4!important}.tile:nth-child(5n+3),.tile:nth-child(5n),.cc:nth-child(5n+3) .cv,.cc:nth-child(5n) .cv{background:#e9e9ec!important}.media{background:#8f8f94!important}`;
+// 영상, 여러 장 표시는 사진에 박혀 있어 회색 화면에서는 함께 사라진다. 같은 자리에 다시 그린다. MANY = 여러 장인 게시물의 번호(사진을 보고 고름), 나머지는 영상
+const MANY = [5,6,8,12,14,18,19,20,21,22,24,26,31,34,38,39,40,41,42,43,51,55,56,58,63,64,73,75,85,88,89,95,98,102,105,107,109,110,111,114,115,117,120,123,124,125,126,135,136,139,142,143,144,145,149,154,155,158,162,163,168,171,172,183,186,188,189,192,200,206,209,211,212,215,219,220,221,224,230,231,242,244,252,253,255,256,257,258,262,263,265,269,270,273,274,280,283,284,288,290,297,300,309,310,311,313,314,315,318,322,323,328,333,334,337,340,341,342,344,346,347,348,350,351,352,353,354,359,364,365,366,368,370,372,374,378];
+const ico = x => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" ${x}</svg>`)}")`;
+const KIND = `.tile:not([data-k="0"])::before{content:"";position:absolute;z-index:1;right:6%;top:4%;width:11.2%;aspect-ratio:15/17;background:${ico('viewBox="0 0 15 17"><rect width="15" height="17" rx="4.5" fill="#fff"/><path d="M5.4 5.6v5.8a.5.5 0 0 0 .76.43l4.7-2.9a.5.5 0 0 0 0-.86l-4.7-2.9a.5.5 0 0 0-.76.43Z" fill="#000"/>')} center/100% 100% no-repeat;filter:drop-shadow(0 0 2px rgba(0,0,0,.35))}`
+  + `.tile:is(${MANY.map(k => `[data-k="${k}"]`)})::before{right:5%;width:13.6%;aspect-ratio:20/20;background-image:${ico('viewBox="0 0 20 20"><rect width="16.4" height="16.4" rx="4.6" fill="#fff"/><path d="M18.9 5.2v8.2a5.5 5.5 0 0 1-5.5 5.5H5.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>')}}`
+  // 릴스 프로필 둘레는 질감 없는 흰 띠
+  + `.ring svg circle{stroke:#fff!important}.pf{box-shadow:none!important}`;
 const FLAT = "body{display:block!important}.phone{position:absolute!important;left:0;top:0;max-height:none!important;height:874px!important;border-radius:0!important;box-shadow:none!important}*{scroll-behavior:auto!important}";
 const flat = d => { const c = d.createElement("style"); c.textContent = FLAT; d.head.appendChild(c); };
 const until = async f => { for (let i = 0; i < 200; i++) { try { const v = f(); if (v) return v; } catch (_) {} await w(50); } throw new Error("시간 초과: " + f); };
-const gray = d => { if (QS.has("g")) { const c = d.createElement("style"); c.textContent = GRAY; d.head.appendChild(c); } return d; };
+const gray = d => { if (QS.has("g")) { const c = d.createElement("style"); c.textContent = GRAY + KIND; d.head.appendChild(c); } return d; };
 const ready = (f, x) => until(() => { const d = f.contentDocument; return d && d.readyState !== "loading" && d.querySelector(x) && d; }).then(gray);
 const load = async (u, x) => { F.src = u; const d = await ready(F, x); flat(d); return d; };
 const eager = d => d.querySelectorAll("img").forEach((i, k) => { if (k < 90) i.loading = "eager"; });
@@ -39,7 +46,7 @@ const DO = {
   zoom7: async () => { await saved(); click(A, "[data-act=out]"); await w(200); click(A, "[data-act=out]"); await w(300); eager(A); },
   sort: async () => { await saved(); click(A, "[data-act=sort]"); await w(300); },
   fav: async () => { await saved(); click(A, "[data-act=fav]"); await w(300); q(A, "#scroll").scrollTop = 0; eager(A); },
-  related: async () => { await saved(); A.querySelectorAll("#grid .tile")[6].click(); await w(500); eager(A); const b = q(A, "#post .scroll"), t = [...A.querySelectorAll("#feed *")].find(e => e.children.length < 3 && /같은 계정|비슷한/.test(e.textContent)); if (t) b.scrollTop += t.getBoundingClientRect().top - 470; await w(300); },
+  related: async () => { await saved(); A.querySelectorAll("#grid .tile")[6].click(); await w(500); eager(A); const b = q(A, "#post .scroll"), t = [...A.querySelectorAll("#feed *")].find(e => e.children.length < 3 && /같은 계정|관련된/.test(e.textContent)); if (t) b.scrollTop += t.getBoundingClientRect().top - 470; await w(300); },
   cols: manage, merge1: () => mergeTo(1), merge2: () => mergeTo(2), merge3: () => mergeTo(3), split1: () => splitTo(1), split2: () => splitTo(2), split3: () => splitTo(3), move: moveTo,
 };
 (async () => {
