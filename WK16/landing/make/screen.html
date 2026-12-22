@@ -59,7 +59,7 @@ const DO = {
     const d = await load("../../../WK14/_old/index.html#asis", "#grid .tile"); eager(d); q(d, ".mode").style.display = "none";
     [["디자인", 2], ["UXUI", 32], ["타이포그래피", 14], ["모션그래픽", 5]].forEach(([n, k], i) => { const c = d.querySelectorAll(".col")[i]; q(c, "b").textContent = n; q(c, "small").textContent = "비공개"; q(c, "i").style.cssText = `background:url(../ut/capture/tiles/${d.defaultView.SAVED.find(o => o.k === k).f}.jpg) center/cover`; });
     await w(500); }
-  else { P = await load("../../../WK14/proto/index.html", "#feed .fp"); eager(P); await w(600); try { await DO[s](); } catch (e) { document.body.style.background = "red"; document.title = e; F.remove(); document.body.dataset.bad = 1; document.body.append(String(e.stack)); } }
+  else { P = await load("../../../WK14/proto/index.html", "#feed .fp"); click(P, "#tabbar [data-tab=home]"); eager(P); await w(600); try { await DO[s](); } catch (e) { document.body.style.background = "red"; document.title = e; F.remove(); document.body.dataset.bad = 1; document.body.append(String(e.stack)); } }
 })();
 </script>
 </html>

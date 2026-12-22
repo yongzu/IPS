@@ -352,7 +352,7 @@
 
   addEventListener("keydown", e => { if (e.key === "Escape") { if (layer.innerHTML) closePop(); else if (S.from[S.scr]) back(); } });
 
-  go("home");
+  go("reels");                                                     // 열면 릴스부터 시작한다(사용자 지시 2026-12-22). 뒤로 누르면 홈
 
   // ---- 홈 화면 앱(PWA): 인터넷 없이도 열리게 ../sw.js 를 등록한다 ----
   // 배포한 주소(https)에서만. 이 PC에서 시험할 때는 주소에 ?sw 를 붙인다(고치는 중인 파일이 담기지 않게)
