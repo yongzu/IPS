@@ -6,7 +6,7 @@
 <title>Saved &amp; Found</title>
 <meta name="description" content="저장부터 다시 찾기까지, 하나로 이어지는 인스타그램 저장됨">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="landing.css?v=18">
+<link rel="stylesheet" href="landing.css?v=20">
 </head>
 <body>
 <!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 페이지. 메타, 인스타그램과 관계없다(비공식).
@@ -33,31 +33,14 @@
   </section>
   <section id="research" data-nav="Research">
     <div class="tx"><h2>조사에서 솔루션까지</h2><div><p>문헌 조사, 휴리스틱 평가, 저장 서비스 25곳의 사례 조사, 8명의 심층 인터뷰를 진행하고 전문가의 피드백을 받았습니다. 현재 앱에서 찾은 문제로 단계마다 가설을 세우고, 인터뷰로 확인해 고친 뒤 핵심 인사이트와 솔루션을 도출했습니다.</p></div></div>
-    <!-- 과정 도식. 1920x1080 그림(img/process.png)은 make/process.html 이 이 부분을 그대로 가져가 찍는다. 가설과 판정의 근거: previous/1123/README.md 5절, previous/1123/interview-synthesis.md 02 -->
-    <div class="procbox"><div class="proc" id="proc">
-      <h3>문제 해결 디자인 프로세스</h3>
-      <p class="back"><span>결과로 가설을 고침</span></p>
-      <ul class="lab" aria-hidden="true"><li>저장</li><li>탐색</li><li>관리</li></ul>
-      <section class="st "><h4><small>01</small>문제 발견<span>휴리스틱 평가</span></h4><ul><li><i>저장</i><p>넣을 곳을 알려 주지 않음</p></li><li><i>탐색</i><p>시간순으로만 쌓이는 목록</p></li><li><i>관리</i><p>옮기는 데 약 10번</p></li></ul></section>
-      <section class="st hy"><h4><small>02</small>가설 설정<span>단계마다 하나씩</span></h4><ul><li><i>저장</i><p>보던 흐름을 끊고 싶지 않아 전체나 애매한 컬렉션에 넣을 것이다.</p></li><li><i>탐색</i><p>큰 표지 위주의 목록에서 원하는 컬렉션을 고르지 못하고 헤맬 것이다.</p></li><li><i>관리</i><p>자주 볼 것을 표시할 수 없어 매번 훑거나 저장됨 밖에 따로 둘 것이다.</p></li></ul></section>
-      <section class="st ve"><h4><small>03</small>가설 검증<span>심층 인터뷰 8명</span></h4><ul><li><i>저장</i><b>행동은 맞고, 원인은 고침</b><p>6명 중 5명이 한곳에 몰아 둠. 매번 컬렉션을 고르는 일이 부담</p></li><li><i>탐색</i><b>현상은 맞고, 위치는 고침</b><p>6명 중 5명이 찾지 못함. 헤맨 곳은 목록이 아니라 컬렉션 안</p></li><li><i>관리</i><b>절반만 확인</b><p>8명 모두 저장됨 밖의 방법을 함께 씀. 표시하면 다시 찾는지는 미확인</p></li></ul></section>
-      <section class="st in"><h4><small>04</small>인사이트<span>문헌 조사, 사례 25곳을 더함</span></h4><ul><li><i>저장</i><b>흐름을 끊지 않으려 한곳에만 저장</b><p>사례: 기본 위치에 먼저 저장</p></li><li><i>탐색</i><b>시간순 3열 그리드에서 찾기 어려운 콘텐츠</b><p>문헌: 작은 단서로 좁혀 찾기</p></li><li><i>관리</i><b>한번 섞이면 되돌리기 어려운 컬렉션</b><p>사례: 큰 묶음 나누기</p></li></ul></section>
-      <section class="st so"><h4><small>05</small>솔루션<span>전문가 피드백: 가장 큰 문제는 탐색</span></h4><ul><li><i>저장</i><b>보던 화면에서 저장</b><p>바로 저장, 컬렉션 메뉴, 저장 알림</p></li><li><i>탐색</i><b>단서로 탐색</b><p>컬렉션 필터, 날짜로 이동, 확대⁠·⁠축소, 정렬, 즐겨찾기, 관련 저장물</p></li><li><i>관리</i><b>컬렉션 단위로 관리</b><p>나누기, 합치기, 옮기기</p></li></ul></section>
-      <ol class="end"><li><b>Saved &amp; Found</b>저장, 탐색, 관리를 하나의 흐름으로</li><li><b>프로토타입</b>직접 눌러 보는 화면으로 제작</li><li class="nx"><b>다음 검증</b>같은 저장물에서 As-is와 To-be를 비교 (예정)</li></ol>
-    </div></div>
   </section>
   <section id="solution" data-nav="Solution">
     <div class="tx"><h2>저장, 탐색, 관리를<br>하나의 흐름으로</h2><div><p>세 단계의 문제는 서로 이어져 있어, 솔루션 역시 하나의 흐름으로 제안합니다. 저장은 보던 화면 안에서 바로 끝나고, 탐색은 기억나는 단서에서 시작하며, 관리는 필요할 때 컬렉션 단위로 이루어집니다.</p></div></div>
     <figure class="im wide"><img src="img/board.png" srcset="img/board.png 1920w, img/board@2x.png 3840w" sizes="100vw" alt="새 저장됨의 부분들을 한 장에 모은 그림. 저장 메뉴와 알림, 컬렉션 필터와 도구 줄, 7열 보기, 컬렉션 관리 메뉴" loading="lazy"></figure>
   </section>
-  <section id="concept" data-nav="Concept">
-    <div class="tx"><h2>Saved &amp; Found,<br>저장한 것을 다시 찾는 경험</h2><div><p>분실물 보관소를 뜻하는 Lost &amp; Found에서 이름을 가져왔습니다. 잃어버린 것을 찾는 곳이 아니라, 저장한 것을 다시 찾는 곳이라는 의미입니다. 저장됨을 콘텐츠가 쌓이기만 하는 보관함에서, 필요할 때 다시 꺼내 쓰는 공간으로 바꿉니다.</p></div></div>
-    <div class="tx"><h2>가볍게 저장하고,<br>단서로 찾고, 다듬습니다</h2><div><p>가볍게 저장하고, 단서로 찾고, 찾기 쉽게 다듬는 과정이 이어지면서 저장과 탐색의 경험이 함께 개선됩니다.</p></div></div>
-  </section>
   <section id="save" data-nav="Save">
-    <div class="tx one"><h2>보던 화면에서<br>바로 끝나는 저장</h2></div>
+    <div class="tx"><h2>보던 화면에서<br>바로 끝나는 저장</h2><div><p>저장 버튼을 누르면 콘텐츠가 기본 저장됨에 바로 저장됩니다. 동시에 버튼 옆에 컬렉션 메뉴가 나타나며, 원하는 컬렉션을 체크해 함께 담을 수 있습니다. 컬렉션은 여러 개를 고를 수 있고, 고르지 않아도 저장은 유지됩니다.</p><p>메뉴는 보던 화면 위에 겹쳐 여는 오버레이로 만들었습니다. 다른 화면으로 나가지 않고, 보던 흐름이 끊기지 않도록 하기 위해서입니다.</p><p>저장하면 화면 위에 알림이 나타납니다. 알림의 보기를 누르면 방금 담은 컬렉션으로 바로 이동합니다.</p></div></div>
     <figure class="im"><img src="img/save-steps.webp?v=2" alt="저장하는 순서. 보던 영상, 저장 버튼을 누른 뒤, 컬렉션 두 개를 체크한 뒤" loading="lazy"></figure>
-    <div class="tx mid"><div><p>저장 버튼을 누르면 콘텐츠가 기본 저장됨에 바로 저장됩니다. 동시에 버튼 옆에 컬렉션 메뉴가 나타나며, 원하는 컬렉션을 체크해 함께 담을 수 있습니다. 컬렉션은 여러 개를 고를 수 있고, 고르지 않아도 저장은 유지됩니다.</p><p>메뉴는 보던 화면 위에 겹쳐 여는 오버레이로 만들었습니다. 다른 화면으로 나가지 않고, 보던 흐름이 끊기지 않도록 하기 위해서입니다.</p><p>저장하면 화면 위에 알림이 나타납니다. 알림의 보기를 누르면 방금 담은 컬렉션으로 바로 이동합니다.</p></div></div>
   </section>
   <section id="find" data-nav="Find">
     <div class="tx"><h2>기억나는 단서에서<br>시작하는 탐색</h2><div><p>저장됨 화면에 여섯 가지 탐색 방법을 함께 적용했습니다. 기억나는 단서에 따라 고르거나 겹쳐 쓸 수 있습니다.</p></div></div>
@@ -72,12 +55,12 @@
     <ol class="tri" start="1"><li><h3><sup>1</sup> 나누기</h3><p>한 컬렉션에서 필요한 콘텐츠를 골라 새 컬렉션으로 나눕니다. 같은 달에 저장한 콘텐츠는 한꺼번에 선택할 수 있습니다.</p></li><li><h3><sup>2</sup> 합치기</h3><p>비슷한 컬렉션을 선택해 하나로 합칩니다. 이름은 원래 컬렉션에서 고르거나 새로 지을 수 있습니다.</p></li><li><h3><sup>3</sup> 옮기기</h3><p>고른 콘텐츠를 다른 컬렉션으로 한 번에 옮깁니다.</p></li></ol>
   </section>
   <section id="compare" data-nav="Compare">
-    <div class="tx"><h2>저장</h2><div><p><b>As-is</b> 아래에서 올라온 창이 보던 화면을 줄입니다.</p><p><b>To-be</b> 저장 버튼 옆에 작은 컬렉션 메뉴가 열립니다.</p></div></div>
     <div class="pair"><figure class="im"><img src="img/cmp-as-save.webp?v=2" alt="지금 화면. 컬렉션에 추가 창이 아래에서 올라와 보던 영상이 작아진 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-save.webp?v=2" alt="새 화면. 보던 영상 위, 저장 버튼 옆에 컬렉션 메뉴가 열린 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
-    <div class="tx"><h2>탐색</h2><div><p><b>As-is</b> 한 줄에 3개씩, 최근 저장순으로 보여 줍니다.</p><p><b>To-be</b> 컬렉션 필터, 달별 구분, 3·5·7열 보기, 정렬, 즐겨찾기, 관련 저장물로 좁혀 갑니다.</p></div></div>
+    <div class="tx under"><h2>저장</h2><div><p><b>As-is</b> 아래에서 올라온 창이 보던 화면을 줄입니다.</p><p><b>To-be</b> 저장 버튼 옆에 작은 컬렉션 메뉴가 열립니다.</p></div></div>
     <div class="pair"><figure class="im"><img src="img/cmp-as-find.webp?v=2" alt="지금 화면. 저장물이 한 줄에 3개씩 최근 저장순으로 놓인 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-find.webp?v=2" alt="새 화면. 컬렉션 두 개를 고르고 달마다 나눠 5열로 보는 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
-    <div class="tx"><h2>관리</h2><div><p><b>As-is</b> 콘텐츠를 골라 다른 컬렉션으로 옮기려면 약 10번 눌러야 합니다.</p><p><b>To-be</b> 필요한 것만 골라 나누고, 통째로 합치고, 다른 컬렉션으로 옮깁니다.</p></div></div>
+    <div class="tx under"><h2>탐색</h2><div><p><b>As-is</b> 한 줄에 3개씩, 최근 저장순으로 보여 줍니다.</p><p><b>To-be</b> 컬렉션 필터, 달별 구분, 3·5·7열 보기, 정렬, 즐겨찾기, 관련 저장물로 좁혀 갑니다.</p></div></div>
     <div class="pair"><figure class="im"><img src="img/cmp-as-manage.webp?v=2" alt="지금 화면. 컬렉션 안에서 게시물을 골라 컬렉션으로 이동을 누르기 전 모습" loading="lazy"><figcaption>As-is</figcaption></figure><figure class="im"><img src="img/cmp-to-manage.webp?v=2" alt="새 화면. 컬렉션 두 개를 골라 합치기를 누르기 전 모습" loading="lazy"><figcaption>To-be</figcaption></figure></div>
+    <div class="tx under"><h2>관리</h2><div><p><b>As-is</b> 콘텐츠를 골라 다른 컬렉션으로 옮기려면 약 10번 눌러야 합니다.</p><p><b>To-be</b> 필요한 것만 골라 나누고, 통째로 합치고, 다른 컬렉션으로 옮깁니다.</p></div></div>
   </section>
   <section id="prototype" data-nav="Prototype">
     <figure class="im"><img src="img/end.webp?v=2" alt="프로토타입 화면 네 개. 릴스에서 저장, 7열로 본 저장됨, 관련된 콘텐츠, 컬렉션 목록" loading="lazy"></figure>
@@ -91,7 +74,7 @@
     <p class="note">수업에서 만든 비공식 콘셉트이며 Meta, 인스타그램과 관계없습니다.</p>
   </footer>
 </main>
-<nav class="pill" id="pill" aria-label="구간"><a href="#intro" class=on>Intro</a><a href="#background">Background</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#solution">Solution</a><a href="#concept">Concept</a><a href="#save">Save</a><a href="#find">Find</a><a href="#manage">Manage</a><a href="#compare">Compare</a><a href="#prototype">Prototype</a></nav>
+<nav class="pill" id="pill" aria-label="구간"><a href="#intro" class=on>Intro</a><a href="#background">Background</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#solution">Solution</a><a href="#save">Save</a><a href="#find">Find</a><a href="#manage">Manage</a><a href="#compare">Compare</a><a href="#prototype">Prototype</a></nav>
 <script src="../motion/kit.js"></script>
 <script src="../motion/logo.js?v=4"></script>
 <script>SFLogo(document.getElementById("logo"))(SFLogo.END);  // 첫 화면은 움직이지 않는 로고</script>

@@ -2,7 +2,7 @@
    - 좌우 240, 제목 칸 x240, 본문 칸 x848(폭 832), 이미지는 화면 폭 가득 1920x1080
    - 글과 이미지 사이는 늘 84. 구간 이름 줄(BACKGROUND / 01)은 사용자 지시로 뺐다
    - 제목 28/39 굵게, 소개 22/33, 본문 18/27, 모두 왼쪽 정렬
-   색은 회색 단계만 쓴다. 이미지가 들어갈 자리는 .im, 과정 도식은 .proc */
+   색은 회색 단계만 쓴다. 이미지가 들어갈 자리는 .im */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--x:clamp(20px,12.5vw,240px);--g:84px}
 html{scroll-behavior:smooth}
@@ -40,10 +40,9 @@ h1,h2,h3{font-size:28px;line-height:39px;font-weight:700}
 .tx.r h3+p{margin-top:12px}
 .tx p+p{margin-top:6px}
 .tx p b{display:inline-block;min-width:64px;font-weight:600;color:#767676}
-.tx.one{display:block}
 .tx+.tx{padding-top:0}
-.tx.r+.tx.one{padding-top:var(--g)}
-.tx.mid{display:block} .tx.mid>div{max-width:800px;margin:0 auto}
+/* 이미지 바로 아래에 붙는 설명. 위는 좁게, 아래는 넓게 두어 위 이미지의 설명으로 읽히게 한다 */
+.tx.under{padding-top:48px;padding-bottom:calc(var(--g)*2)}
 /* 이미지 속 폰 세 개 바로 아래에 맞춘 짧은 설명 세 칸 (폰 폭 420, 사이 120) */
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6.25%;max-width:1500px;margin:0 auto;padding:48px 0 var(--g);width:78.125%}
 .tri h3{font-size:22px;line-height:32px}
@@ -65,34 +64,6 @@ a:focus-visible{outline:3px solid #999;outline-offset:3px}
 .cyc span{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:#fff;padding:0 16px;white-space:nowrap;color:#777;font-size:16px;line-height:27px}
 
 /* 과정 도식: 1920x1080 한 장. 폭이 줄면 --u 로 통째로 줄고, 1100 아래에서는 단계별로 쌓인다. 검은 칸은 사용자에게 직접 들은 것 */
-.procbox{container-type:inline-size;background:#f3f3f4}
-.proc{--u:calc(100cqw/1920);position:relative;display:grid;grid-template-columns:calc(84*var(--u)) .95fr 1.3fr 1.4fr 1.2fr 1.3fr;grid-template-rows:calc(118*var(--u)) auto repeat(3,minmax(0,1fr)) calc(128*var(--u));gap:calc(16*var(--u)) calc(36*var(--u));aspect-ratio:16/9;padding:calc(56*var(--u)) calc(72*var(--u));color:#333;font-size:calc(21*var(--u));line-height:1.48;font-weight:500}
-.proc h3{grid-area:1/1/2/4;font-size:calc(44*var(--u));line-height:1.3}
-.proc .st,.proc .lab{display:grid;grid-row:2/6;grid-template-rows:subgrid;row-gap:calc(16*var(--u))}
-.proc .st>ul{display:contents}
-.proc .lab{grid-column:1}.proc .lab li{display:flex;align-items:center;font-size:calc(28*var(--u));font-weight:700}.proc .lab li:nth-child(1){grid-row:2}.proc .lab li:nth-child(2){grid-row:3}.proc .lab li:nth-child(3){grid-row:4}
-.proc h4{position:relative;font-size:calc(28*var(--u));line-height:1.3;font-weight:700;padding-bottom:calc(8*var(--u))}
-.proc h4 small{margin-right:calc(10*var(--u));font-size:1em;color:#8e8e8e}
-.proc h4 span{display:block;margin-top:calc(6*var(--u));font-size:calc(18*var(--u));font-weight:500;color:#6b6b6b;white-space:nowrap}
-.proc .st li{position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(16*var(--u)) calc(24*var(--u));border-radius:calc(26*var(--u));background:#fff}
-.proc .st li i{display:none}
-.proc .st li b{margin-bottom:calc(8*var(--u));font-size:calc(23*var(--u));line-height:1.4;font-weight:700}
-.proc .st li p,.proc .st li b{text-wrap:pretty}
-.proc .st li p{color:#555}
-.proc .st:not(.so) li::after{content:"";position:absolute;right:calc(-25*var(--u));top:50%;margin-top:calc(-9*var(--u));border:calc(9*var(--u)) solid transparent;border-left:calc(12*var(--u)) solid #aaa;border-right:0}
-.proc .st:first-of-type li p{font-size:calc(22*var(--u));font-weight:600;color:#333}
-.proc .hy li{background:none;box-shadow:inset 0 0 0 calc(2*var(--u)) #333}.proc .hy li p{color:#333}
-.proc .ve li{background:#333;color:#fff}.proc .ve li p{color:#d6d6d6}
-.proc .back{grid-area:1/3/2/5;align-self:end;position:relative;height:calc(30*var(--u));margin:0 25% calc(4*var(--u));border:calc(2*var(--u)) solid #8e8e8e;border-bottom:0;border-radius:calc(16*var(--u)) calc(16*var(--u)) 0 0}
-.proc .back::before{content:"";position:absolute;left:calc(-9*var(--u));bottom:calc(-6*var(--u));border:calc(8*var(--u)) solid transparent;border-top:calc(11*var(--u)) solid #8e8e8e;border-bottom:0}
-.proc .back span{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);padding:0 calc(14*var(--u));background:#f3f3f4;font-size:calc(18*var(--u));color:#555;white-space:nowrap}
-.proc .end{grid-area:6/1/7/7;margin-top:calc(20*var(--u));display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:calc(36*var(--u))}
-.proc .end li{position:relative;display:flex;align-items:center;gap:calc(20*var(--u));padding:0 calc(32*var(--u));border-radius:calc(26*var(--u));background:#fff;color:#555}
-.proc .end b{flex:none;font-size:calc(26*var(--u));font-weight:700;color:#333}
-.proc .end li:first-child{background:#333;color:#d6d6d6}.proc .end li:first-child b{color:#fff}
-.proc .end .nx{background:none;border:calc(2*var(--u)) dashed #8e8e8e}
-.proc .end li+li::before{content:"";position:absolute;left:calc(-25*var(--u));top:50%;margin-top:calc(-9*var(--u));border:calc(9*var(--u)) solid transparent;border-left:calc(12*var(--u)) solid #aaa;border-right:0}
-.proc .end .nx::before{margin-left:calc(-2*var(--u))}
 
 /* 만든 사람: 이 부분만 왼쪽 320 */
 footer{padding:96px clamp(20px,16.667vw,320px)}
@@ -115,7 +86,7 @@ footer dt{font-weight:700} footer dd{color:#7b7b7b}
 @media (max-width:900px){
   :root{--x:20px;--g:56px}
   body{font-size:16px} h1,h2,h3{font-size:22px;line-height:31px} .top p{font-size:18px;line-height:27px} .top small{margin-top:12px;font-size:16px}
-  .tx{grid-template-columns:minmax(0,1fr);gap:20px} .tx.r>div{grid-column:1}
+  .tx{grid-template-columns:minmax(0,1fr);gap:20px} .tx.r>div{grid-column:1} .tx.under{padding-top:24px;gap:8px}
   .top h1{padding:48px var(--x) 32px} .top .tx{padding-bottom:92px}
   .im{aspect-ratio:3/2;font-size:14px} .pair .im{aspect-ratio:3/4.5} .pair .im img{top:36px;height:calc(100% - 36px)} .im.wide{aspect-ratio:16/9}
   .tri{grid-template-columns:minmax(0,1fr);gap:20px;width:auto;padding:28px var(--x) var(--g)} .tri h3{font-size:18px;line-height:27px} .tri p{margin-top:2px}
@@ -127,12 +98,6 @@ footer dt{font-weight:700} footer dd{color:#7b7b7b}
 }
 /* 과정 도식을 단계별로 쌓기 */
 @media (max-width:1100px){
-  .proc{--u:1px;display:block;aspect-ratio:auto;padding:48px var(--x);font-size:16px}
-  .proc h3{font-size:22px;line-height:31px} .proc .lab,.proc .back,.proc .st li::after{display:none!important}
-  .proc .st{display:block;margin-top:36px} .proc h4{font-size:20px;padding-bottom:12px} .proc h4 span{font-size:15px;margin-top:2px;white-space:normal}
-  .proc .st>ul{display:grid;gap:8px} .proc .st li{display:block;padding:16px 20px;border-radius:18px} .proc .st li i{display:block;margin-bottom:4px;font-size:14px;color:#767676} .proc .ve li i{color:#b0b0b0}
-  .proc .st li b{display:block;margin-bottom:4px;font-size:17px} .proc .st:first-of-type li p{font-size:17px}
-  .proc .end{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:36px} .proc .end li{display:block;padding:18px 20px;border-radius:18px} .proc .end b{display:block;margin-bottom:4px;font-size:18px} .proc .end li::before{display:none}
 }
 @media (min-width:901px) and (max-width:1100px){.pill a{padding:0 11px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

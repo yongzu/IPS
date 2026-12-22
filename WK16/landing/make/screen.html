@@ -47,6 +47,11 @@ const DO = {
   sort: async () => { await saved(); click(A, "[data-act=sort]"); await w(300); },
   fav: async () => { await saved(); click(A, "[data-act=fav]"); await w(300); q(A, "#scroll").scrollTop = 0; eager(A); },
   related: async () => { await saved(); A.querySelectorAll("#grid .tile")[6].click(); await w(500); eager(A); const b = q(A, "#post .scroll"), t = [...A.querySelectorAll("#feed *")].find(e => e.children.length < 3 && /같은 계정|관련된/.test(e.textContent)); if (t) b.scrollTop += t.getBoundingClientRect().top - 470; await w(300); },
+  // 피그마에 넣는 화면(2026-12-22): 알림의 보기를 누른 뒤, 컬렉션 메뉴, 옮길 것 고르기, 옮긴 결과
+  see: async () => { await DO.reelcheck(); click(R, ".stoast button"); await w(900); A = await ready(q(P, "#s-saved"), "#grid .tile"); await w(500); eager(A); await w(300); },
+  colmenu: async () => { await manage(); col("디자인").click(); await w(400); eager(A); click(A, "[data-act=cmenu]"); await w(300); },
+  move1: async () => { await manage(); click(A, "[data-act=csel]"); await w(150); col("디자인").click(); await w(120); click(A, "[data-act=move]"); await w(400); eager(A); [...A.querySelectorAll("#grid .tile")].slice(0, 6).filter((_, i) => i !== 2).forEach(t => t.click()); await w(200); },
+  move3: async () => { await moveTo(); [...A.querySelectorAll("[data-to]")].find(b => b.textContent.includes("브랜딩")).click(); await w(500); hold(); },
   cols: manage, merge1: () => mergeTo(1), merge2: () => mergeTo(2), merge3: () => mergeTo(3), split1: () => splitTo(1), split2: () => splitTo(2), split3: () => splitTo(3), move: moveTo,
 };
 (async () => {
