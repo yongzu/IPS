@@ -29,7 +29,7 @@ h1,h2,h3{font-size:28px;line-height:39px;font-weight:700}
 /* 첫 화면: 멈춘 로고(../motion/logo.js)와 소개가 한 화면에 함께 보인다. 아래 여백은 떠 있는 구간 이름을 피한 자리 */
 .top{display:flex;flex-direction:column;min-height:min(100vh,1200px);min-height:min(100svh,1200px)}
 .top h1{flex:1;display:grid;place-items:center;padding:64px var(--x) 48px}
-.top svg{display:block;width:min(100%,880px);aspect-ratio:554/156;overflow:visible}
+.top svg{display:block;width:min(25%,220px);aspect-ratio:554/156;overflow:visible}
 .top .tx{padding-top:0;padding-bottom:152px}
 .top p{font-size:22px;line-height:33px}
 .top small{display:block;margin-top:16px;font-size:18px;color:#767676}
