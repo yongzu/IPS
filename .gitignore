@@ -3,6 +3,8 @@
 *.ai
 *.indd
 *.mp4
+# 프로토타입의 릴스 영상 하나만 공개(사용자 결정 2026-12-22)
+!WK14/reels/media/reel1.mp4
 *.mov
 **/Source/*.pdf
 node_modules/

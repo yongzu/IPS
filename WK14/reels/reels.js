@@ -1,66 +1,60 @@
-// 릴스에서 저장 — 지금(저장 아이콘만 채워짐)과 새 화면(저장하면 컬렉션 팝오버).
-// 영상은 media/ 에 넣고 아래 REELS 에 파일 이름을 적는다. 없으면 검은 화면에 '영상 자리'가 보인다.
-const REELS = [
-  { src: "media/reel1.mp4" },
-];
+// 릴스. 저장을 누르면 바로 저장되고 컬렉션 메뉴가 뜬다.
+// 주소에 #saved 가 붙으면 저장됨에서 연 화면이다: 이미 저장된 상태이고, 탭 막대 자리에 댓글 칸이 있다.
+const REEL = "media/reel1.mp4";   // *.mp4 는 .gitignore 대상이고 이 파일만 예외로 올린다
 
 (() => {
   const $ = id => document.getElementById(id);
   const S = {
-    // #asis / #tobe. 아티팩트 주소는 # 만 넘긴다
-    mode: location.hash.slice(1) === "asis" ? "asis" : "tobe",
     saved: false,
-    pick: -1,       // 새 화면에서 고른 컬렉션
+    picks: new Set(),  // 체크한 컬렉션(여러 개 가능)
   };
 
-  // 아이콘: 피그마에서 내보낸 SVG 그대로 (icons.js)
-  document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = ICONS[el.dataset.i]; });
+  // 아이콘: 피그마에서 내보낸 SVG 그대로 (icons.js), 인증 배지만 앱 전체와 같은 것(kit.js)
+  document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = ICONS[el.dataset.i] || (window.KIT && KIT[el.dataset.i]) || ""; });
 
   // 영상
-  const vid = $("vid"), hint = $("hint"), bar = $("bar"), phone = $("phone");
-  const setSrc = src => { vid.src = src; vid.play().catch(() => {}); };
-  vid.addEventListener("loadeddata", () => { hint.hidden = true; });
-  vid.addEventListener("error", () => { hint.hidden = false; });
+  const vid = $("vid"), bar = $("bar");
+  vid.addEventListener("error", () => $("media").classList.add("none"));
   vid.addEventListener("timeupdate", () => { if (vid.duration) bar.style.width = (vid.currentTime / vid.duration * 100) + "%"; });
-  if (REELS[0]) setSrc(REELS[0].src);
-  const useFile = f => { if (f && f.type.startsWith("video/")) setSrc(URL.createObjectURL(f)); };
-  $("pick").addEventListener("change", e => useFile(e.target.files[0]));
-  phone.addEventListener("dragover", e => { e.preventDefault(); phone.classList.add("drag"); });
-  phone.addEventListener("dragleave", () => phone.classList.remove("drag"));
-  phone.addEventListener("drop", e => { e.preventDefault(); phone.classList.remove("drag"); useFile(e.dataTransfer.files[0]); });
+  vid.src = REEL; vid.play().catch(() => {});
   // 화면 빈 곳을 누르면 멈춤/재생
-  $("ui").addEventListener("click", e => { if (e.target === e.currentTarget && vid.src) vid.paused ? vid.play() : vid.pause(); });
+  $("ui").addEventListener("click", e => { if (e.target === e.currentTarget) vid.paused ? vid.play().catch(() => {}) : vid.pause(); });
 
   // 저장
   const save = $("save"), layer = $("layer"), pop = $("pop");
+  const COLS = ["UXUI", "타이포그래피", "모션그래픽", "브랜딩", "제품디자인", "튜토리얼", "디자인", "편집디자인"];
+  pop.innerHTML = `<div class="list">` + `<button class="m new" type="button"><i class="cpl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 .75v12.5M.75 7h12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></i><span>새 컬렉션</span></button>` +
+    COLS.map((n, i) => `<button class="m c" type="button" role="checkbox" aria-checked="false" data-c="${i}"><i class="cth"></i><span>${n}</span><i class="ck"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1.2 4.6 4.5 7.8 10.8 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>`).join("") + `</div>`;
+  const list = pop.firstElementChild;
+  list.addEventListener("scroll", () => pop.classList.toggle("end", list.scrollTop + list.clientHeight > list.scrollHeight - 8));
   const paint = () => {
     save.innerHTML = ICONS[S.saved ? "saveOn" : "save"];
     save.setAttribute("aria-pressed", S.saved);
-    pop.querySelectorAll(".c").forEach((c, i) => c.classList.toggle("on", i === S.pick));
-    document.querySelectorAll(".mode button").forEach(b => b.classList.toggle("on", b.dataset.mode === S.mode));
+    pop.querySelectorAll(".c").forEach((c, i) => c.setAttribute("aria-checked", S.picks.has(i)));
+    $("saveN").textContent = S.saved ? 502 : 501;
   };
-  const openPop = () => { pop.classList.remove("open"); layer.hidden = false; pop.style.animation = "none"; pop.offsetWidth; pop.style.animation = ""; };
-  const closePop = () => { layer.hidden = true; pop.classList.remove("open"); };
+  const openPop = () => { layer.hidden = false; list.scrollTop = 0; pop.classList.remove("end"); pop.style.animation = "none"; pop.offsetWidth; pop.style.animation = ""; };
+  const closePop = () => { layer.hidden = true; };
 
   save.addEventListener("click", () => {
-    if (S.mode === "asis") { S.saved = !S.saved; paint(); return; }
-    // 새 화면: 누르면 컬렉션 팝오버가 뜬다(피그마처럼 아이콘은 아직 비어 있음).
-    // 컬렉션을 고르면 저장되고 아이콘이 채워진다. 바깥을 누르면 저장 없이 닫힌다. 저장된 상태에서 다시 누르면 저장 취소
-    if (S.saved) { S.saved = false; S.pick = -1; paint(); return; }
-    openPop();
+    // 누르면 기본 저장됨에 바로 저장되고(아이콘이 채워짐) 컬렉션 메뉴가 뜬다.
+    // 컬렉션은 여러 개 체크할 수 있고, 바깥을 누르면 닫힌다(저장은 그대로). 저장된 상태에서 다시 누르면 저장 취소
+    S.picks.clear();
+    S.saved = !S.saved; paint();
+    if (S.saved) openPop();
   });
-  $("chev").addEventListener("click", () => pop.classList.add("open"));
   pop.querySelectorAll(".c").forEach((c, i) => c.addEventListener("click", () => {
-    S.pick = i; S.saved = true; paint();
-    setTimeout(closePop, 220);
+    S.picks.has(i) ? S.picks.delete(i) : S.picks.add(i); paint();
   }));
   $("shield").addEventListener("click", closePop);
 
-  // 화면 고르기
-  document.querySelectorAll(".mode button").forEach(b => b.addEventListener("click", () => {
-    S.mode = b.dataset.mode;
-    try { history.replaceState(null, "", "#" + S.mode); } catch (_) {}
-    S.saved = false; S.pick = -1; closePop(); paint();
-  }));
-  paint();
+  // 저장됨에서 열었는지
+  const sync = () => {
+    const from = location.hash === "#saved";
+    document.documentElement.classList.toggle("solo", from);
+    if (from) S.saved = true;
+    S.picks.clear(); closePop(); paint();
+  };
+  addEventListener("hashchange", sync); sync();
+  if (window.parent === window) document.querySelector(".back").addEventListener("click", () => history.back());
 })();

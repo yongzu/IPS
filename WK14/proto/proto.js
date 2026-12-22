@@ -11,7 +11,6 @@
   const fmt = n => n.toLocaleString("ko-KR");
 
   const S = {
-    mode: /asis/.test(location.hash) ? "asis" : "tobe",
     scr: "home",
     from: {},             // 뒤로 갈 곳
     saved: new Set(),     // 홈·탐색 게시물 저장 상태(이 화면 안에서만)
@@ -55,7 +54,7 @@
         <button class="ic sv" data-act="save" aria-label="저장" aria-pressed="${sv}">${K(sv ? "saveOn" : "save")}</button>
       </div>
       <p class="fpl"><i><b></b><b></b><b></b></i><span><strong>friend</strong>님 외 <strong>${fmt(likes * 11)}명</strong>이 좋아합니다</span></p>
-      <p class="fpd"><b>${name}</b> 캡션 첫째 줄 캡션 첫째 줄 캡션 첫째 줄 <span class="m">... 더 보기</span></p>
+      <p class="fpd"><b>${name}</b> 캡션 내용<span class="m">... 더 보기</span></p>
       <p class="fpt">${(i % 20) + 1}시간 전</p>
     </article>`;
   }
@@ -218,15 +217,17 @@
   const DARK = new Set(["reels", "saved"]);
   function go(scr, back) {
     if (back) S.from[scr] = back;
+    const solo = scr === "reels" && S.from.reels === "saved";      // 저장됨에서 연 릴스: 탭 막대 대신 댓글 칸
     closePop();
     const el = $("#s-" + scr);
     if (el.tagName === "IFRAME") {
-      if (!el.src) el.src = el.dataset.src + "#" + S.mode;
-      else if (el.contentWindow && !el.contentWindow.location.hash.endsWith(S.mode)) el.contentWindow.location.hash = S.mode;
+      const h = solo ? "#saved" : "#";
+      if (!el.src) el.src = el.dataset.src + h;
+      else if (scr === "reels") { const L = el.contentWindow.location; L.replace(L.pathname + L.search + h); }
     }
     document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s === el));
-    el.classList.toggle("full", NOTAB.has(scr));
-    phone.classList.toggle("notab", NOTAB.has(scr));
+    el.classList.toggle("full", solo || NOTAB.has(scr));
+    phone.classList.toggle("notab", solo || NOTAB.has(scr));
     phone.classList.toggle("dark", DARK.has(scr));
     root.classList.toggle("dark", scr === "reels");               // 릴스만 상태 막대 뒤도 검정
     $('meta[name="theme-color"]').content = scr === "reels" ? "#000000" : "#ffffff";
@@ -244,6 +245,7 @@
     go(to);
   }
   function tab(t) {
+    delete S.from[t];
     if (t === S.scr && t !== "reels") { const b = $("#s-" + t + " .body"); if (b) b.scrollTo({ top: 0, behavior: "smooth" }); return; }
     go(t);
   }
@@ -252,31 +254,32 @@
   function setSaved(art, on) {
     const key = art.dataset.key;
     on ? S.saved.add(key) : S.saved.delete(key);
+    PICKS.delete(key);
     document.querySelectorAll(`.fp[data-key="${key}"] [data-act="save"]`).forEach(b => { b.innerHTML = K(on ? "saveOn" : "save"); b.setAttribute("aria-pressed", on); });
   }
+  const COLS = ["UXUI", "타이포그래피", "모션그래픽", "브랜딩", "제품디자인", "튜토리얼", "디자인", "편집디자인"];
+  const PICKS = new Map();                                         // 게시물마다 체크한 컬렉션
   let popArt = null;
   function openPop(btn) {
     popArt = btn.closest(".fp");
     const pr = phone.getBoundingClientRect(), br = btn.getBoundingClientRect();
     const sc = pr.width / phone.offsetWidth || 1;                  // 폰이 줄어 보일 때(높이 제한) 배율
     const cy = (br.top + br.height / 2 - pr.top) / sc, left = (br.left - pr.left) / sc;
-    // 릴스 프레임처럼: 아이콘 왼쪽 15px에 오른쪽을 맞추고, 아이콘 가운데보다 14px 위가 팝오버 가운데
-    const bottom = Math.max(phone.offsetHeight - (cy + 25), 12);
+    // 릴스처럼 아이콘 왼쪽에 붙이고 아래 끝은 아이콘 가운데보다 20px 아래. 위로 넘치면 내린다
+    const bottom = Math.max(Math.min(phone.offsetHeight - (cy + 20), phone.offsetHeight - 323 - 60), 12);
     layer.innerHTML = `<div class="shield" data-act="shield"></div>
-      <div class="pop" role="dialog" aria-label="컬렉션에 저장" style="left:${Math.max(8, left - 15 - 193)}px;bottom:${bottom}px">
-        <button class="chev" data-act="chev" aria-label="펼치기">${window.REELS_CHEV || '<svg width="10" height="5" viewBox="0 0 10 5" fill="none"><path d="M9.36328 4.33335L4.99965 0.666687L0.636009 4.33335" stroke-width="1.225" stroke-linecap="round" stroke-linejoin="round" stroke="#C3C3C3"/></svg>'}</button>
-        <div class="row2">
-          ${[0, 1, 2, 3].map(i => `<button class="c" data-c="${i}" aria-label="컬렉션 ${i + 1}"></button>`).join("")}
-          <span class="l l1">컬렉션</span><span class="l l2">컬렉션</span><span class="l l3">컬렉션</span><span class="l l4">컬렉션</span>
-        </div>
-      </div>`;
+      <div class="pop" role="group" aria-label="컬렉션에 추가" style="left:${Math.max(8, left - 10 - 152)}px;bottom:${bottom}px"><div class="list">
+        ${`<button class="m new" type="button"><i class="cpl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 .75v12.5M.75 7h12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></i><span>새 컬렉션</span></button>`}
+        ${COLS.map((n, i) => `<button class="m c" type="button" role="checkbox" aria-checked="false" data-c="${i}"><i class="cth"></i><span>${n}</span><i class="ck"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1.2 4.6 4.5 7.8 10.8 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>`).join("")}
+      </div></div>`;
+    const list = layer.querySelector(".list");
+    list.addEventListener("scroll", () => list.parentNode.classList.toggle("end", list.scrollTop + list.clientHeight > list.scrollHeight - 8));
   }
   function closePop() { layer.innerHTML = ""; popArt = null; }
 
   // ---- 클릭 ----
   document.addEventListener("click", e => {
     const t = e.target.closest("button,[data-act]"); if (!t) return;
-    if (t.dataset.mode) return setMode(t.dataset.mode);
     if (t.closest("#tabbar")) return tab(t.dataset.tab);
     if (t.hasAttribute("data-back")) return back();
     if (t.dataset.chat) return openChat(+t.dataset.chat);
@@ -296,18 +299,17 @@
       }
       case "save": {
         const art = t.closest(".fp"), on = S.saved.has(art.dataset.key);
-        if (S.mode === "asis") return setSaved(art, !on);
-        // 새 화면: 릴스와 같다. 누르면 컬렉션 팝오버, 고르면 저장, 바깥을 누르면 저장 없이 닫힘, 저장된 것을 누르면 취소
-        if (on) return setSaved(art, false);
-        return openPop(t);
+        // 릴스와 같다. 누르면 바로 저장되고 컬렉션 메뉴가 뜬다. 바깥을 누르면 닫히고, 저장된 것을 누르면 취소
+        setSaved(art, !on);
+        if (!on) openPop(t);
+        return;
       }
-      case "chev": return t.closest(".pop").classList.add("open");
       case "shield": return closePop();
     }
     if (t.dataset.c && popArt) {
-      t.classList.add("on");
-      const art = popArt; setSaved(art, true);
-      setTimeout(closePop, 220);
+      const key = popArt.dataset.key, set = PICKS.get(key) || new Set(), i = +t.dataset.c;
+      set.has(i) ? set.delete(i) : set.add(i); PICKS.set(key, set);
+      t.setAttribute("aria-checked", set.has(i));
     }
   });
 
@@ -316,20 +318,10 @@
     const d = e.data; if (!d || d.ips !== "go") return;
     if (d.to === "back") return S.scr === "saved" ? go(S.from.saved || "menu") : go(S.from[S.scr] || "home");
     if (d.to === "reels") return;
+    if (d.to === "reel") return go("reels", "saved");
     tab(d.to);
   });
 
-  // ---- 지금 / 새 화면 ----
-  function setMode(m) {
-    S.mode = m;
-    try { history.replaceState(null, "", "#" + m); } catch (_) {}
-    document.querySelectorAll(".mode button").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
-    document.querySelectorAll("iframe.scr").forEach(f => { if (f.src) try { f.contentWindow.location.hash = m; } catch (_) {} });
-    closePop();
-    S.saved.clear();
-    document.querySelectorAll('.fp [data-act="save"]').forEach(b => { b.innerHTML = K("save"); b.setAttribute("aria-pressed", "false"); });
-  }
-  document.querySelectorAll(".mode button").forEach(b => b.classList.toggle("on", b.dataset.mode === S.mode));
   addEventListener("keydown", e => { if (e.key === "Escape") { if (layer.innerHTML) closePop(); else if (S.from[S.scr]) back(); } });
 
   go("home");

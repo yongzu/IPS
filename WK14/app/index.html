@@ -3,16 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>저장됨 — 지금과 새 화면 (IPS WK14)</title>
-<link rel="stylesheet" href="app.css?v=12212108">
+<title>저장됨 (IPS WK14)</title>
+<link rel="stylesheet" href="app.css?v=12221042">
 </head>
 <body>
 <!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 시안. 메타, 인스타그램과 관계없다(비공식). -->
-<nav class="mode" aria-label="화면 고르기">
-  <button data-mode="asis">지금</button>
-  <button data-mode="tobe">새 화면</button>
-</nav>
-
 <div class="phone" id="phone">
   <!-- 상태 막대: 피그마 IPS_WK12 '저장됨 / 새 화면 ⑤'의 Group 7(3577:11069)을 SVG로 내보낸 그대로. 고쳐 그리지 않는다 -->
   <div class="status" aria-hidden="true"><img src="statusbar.svg" width="325" height="19" alt=""></div>
@@ -20,28 +15,34 @@
   <!-- 저장됨 목록 -->
   <section class="view" id="list">
     <header class="top">
-      <button class="circ back" aria-label="뒤로" data-go="back" data-i="chevL"></button>
-      <h1>저장됨</h1>
-      <span class="r">
+      <button class="circ back" id="listBack" aria-label="뒤로" data-go="back" data-i="chevL"></button>
+      <h1 id="listTtl">저장됨</h1>
+      <span class="r" id="listAct"></span>
+      <span class="r" id="listR">
         <button class="circ" aria-label="검색" data-i="search"></button>
         <button class="circ" aria-label="추가" data-i="plus"></button>
       </span>
     </header>
     <div class="scroll" id="scroll">
       <div class="chips">
-        <span class="chip on">모두</span><span class="chip">컬렉션</span><span class="chip">장편 영상</span><span class="chip">시리즈</span><span class="chip">릴스</span><span class="chip">게시물</span><span class="chip">오디오</span>
+        <span class="chip on">모두</span><button class="chip" data-act="cols">컬렉션</button><span class="chip">장편 영상</span><span class="chip">시리즈</span><span class="chip">릴스</span><span class="chip">게시물</span><span class="chip">오디오</span>
       </div>
-      <div class="sec"><h2>컬렉션</h2><span class="link">모두 보기</span></div>
-      <div class="cols">
-        <div class="col"><i></i><p><b>컬렉션 1</b><small>비공개</small></p></div>
-        <div class="col"><i></i><p><b>컬렉션 2</b><small>공동 작업자: 이름</small></p></div>
-        <div class="col"><i></i><p><b>컬렉션 3</b><small>공동 작업자: 이름</small></p></div>
-        <div class="col"><i></i><p><b>컬렉션 4</b><small>공동 작업자: 이름</small></p></div>
-      </div>
+      <div class="sec"><h2>컬렉션</h2><button class="link" data-act="cols">모두 보기</button></div>
+      <div class="cols" id="colsNew"></div>  <!-- app.js 가 채운다 -->
       <div class="sec"><h2>릴스 및 게시물</h2><span class="link">관리</span></div>
       <div class="tools" id="tools" hidden></div>
       <div class="grid" id="grid"></div>
     </div>
+  </section>
+
+  <!-- 새 화면: 컬렉션 목록. 고르면 합치기·나누기 (피그마 관리_3, 3466:9817) -->
+  <section class="view cview" id="cview" hidden>
+    <header class="top">
+      <button class="circ back" data-act="cback" aria-label="뒤로" data-i="chevL"></button>
+      <h1 id="cTtl">컬렉션</h1>
+      <span class="r"><button class="txt" id="cSel" data-act="csel">선택</button></span>
+    </header>
+    <div class="scroll"><div class="cgrid" id="cgrid"></div></div>
   </section>
 
   <!-- 게시물 열기 -->
@@ -54,14 +55,17 @@
     <div class="scroll" id="feed"></div>
   </section>
 
+  <div class="bar" id="bar" hidden></div>
   <div class="layer" id="layer"></div>
+  <div class="undo" id="undo" role="status" hidden></div>
   <div class="home" aria-hidden="true"></div>
 </div>
 
-<script src="../proto/embed.js?v=12212108"></script>
-<script src="../proto/kit.js?v=12212108"></script>  <!-- 아이콘: 앱 전체와 같은 것 -->
-<script src="../proto/squircle.js?v=12212108"></script>
-<script src="data.js?v=12212108"></script>
-<script src="app.js?v=12212108"></script>
+<script src="../proto/embed.js?v=12221042"></script>
+<script src="../proto/kit.js?v=12221042"></script>  <!-- 아이콘: 앱 전체와 같은 것 -->
+<script src="../proto/squircle.js?v=12221042"></script>
+<script src="cols.js?v=12221042"></script>
+<script src="data.js?v=12221042"></script>
+<script src="app.js?v=12221042"></script>
 </body>
 </html>
