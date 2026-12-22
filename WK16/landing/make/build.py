@@ -6,7 +6,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 SRC, HERE = Path(sys.argv[1]), Path(__file__).resolve().parent
 OUT = HERE.parent / "img"
-K, BG = 1.5, (229, 229, 231)
+K, BG, GRAY = 1.5, (229, 229, 231), (243, 243, 243)   # GRAY: 회색 화면(g-)의 바탕. 비교 이미지(compare.py)와 같은 바탕, 테두리, 회색 단계
+LV = [round(51 + v * 204 / 255) for v in range(256)] * 3
 px = lambda v: round(v * K)
 
 def mask(w, h, r, n=4):
@@ -15,13 +16,14 @@ def mask(w, h, r, n=4):
 
 def phone(cv, name, x, y, w, shadow=True):
     """왼쪽 위 (x, y), 화면 폭 w. 얇은 검은 테두리"""
-    W, b, r = px(w), px(w * .022), px(w * .135); H = round(W * 874 / 402); X, Y = px(x), px(y)
+    gray = name.startswith("g-"); W, b, r = px(w), px(w * .022), px(w * .135); H = round(W * 874 / 402); X, Y = px(x), px(y)
     if shadow:
         p = px(70); s = Image.new("L", (W + 2 * b + 2 * p, H + 2 * b + 2 * p), 0)
-        s.paste(60, (p, p), mask(W + 2 * b, H + 2 * b, r + b, 1)); s = s.filter(ImageFilter.GaussianBlur(px(26)))
-        cv.paste((40, 40, 46), (X - b - p, Y - b - p + px(18)), s)
-    cv.paste((17, 17, 18), (X - b, Y - b), mask(W + 2 * b, H + 2 * b, r + b))
+        s.paste(38, (p, p), mask(W + 2 * b, H + 2 * b, r + b, 1)); s = s.filter(ImageFilter.GaussianBlur(px(26)))
+        cv.paste((51, 51, 51), (X - b - p, Y - b - p + px(18)), s)
+    cv.paste((51, 51, 51) if gray else (17, 17, 18), (X - b, Y - b), mask(W + 2 * b, H + 2 * b, r + b))
     im = Image.open(SRC / f"{name}.png").convert("RGB").resize((W, H), Image.LANCZOS)
+    if gray: im = im.convert("L").convert("RGB").point(LV)
     cv.paste(im, (X, Y), mask(W, H, r))
 
 def canvas(w=1920, h=1080, bg=BG): return Image.new("RGB", (px(w), px(h)), bg)
@@ -32,23 +34,15 @@ def row(name, shots, w=420, gap=120, y=None, h=1080, bg=BG, W=1920):
     save(cv, name)
 
 OUT.mkdir(exist_ok=True)
-# 로고 아래 첫 이미지. 위에 글자를 얹지 않는다
-row("hero", ["zoom5"], w=620, h=1800)
-row("hero-m", ["zoom5"], w=540, h=1350, W=1080)                  # 폰 화면용
-row("flow", ["reelcheck", "filter", "merge1"])
 # 세로로 긴 모음: 세 줄을 어긋나게
 cv = canvas(1920, 2160); w = 540; ph = w * 874 / 402; x0 = (1920 - 3 * w - 2 * 80) / 2
 for c, (dy, l) in enumerate([(-520, ["homemenu", "saved", "merge2"]), (-140, ["date", "reelcheck", "split1"]), (-760, ["fav", "related", "cols"])]):
     for i, s in enumerate(l):
         phone(cv, s, x0 + c * (w + 80), dy + i * (ph + 80), w)
 save(cv, "concept-all")
-cv = canvas(); phone(cv, "reelmenu", 610, -560, 700); save(cv, "save-menu")
-row("save-steps", ["reel", "reelmenu", "reelcheck"])
-row("find-1", ["filter", "date", "zoom7"])
-row("find-2", ["related", "fav", "sort"])
-cv = canvas(); phone(cv, "cols", 580, 110, 760); save(cv, "manage")
-row("merge", ["merge1", "merge2", "merge3"])
-row("split", ["split1", "split2", "split3"])
-for name, s in [("to-save", "reelcheck"), ("as-find", "asis"), ("to-find", "filter"), ("to-manage", "merge1")]:
-    if (SRC / f"{s}.png").exists(): row(name, [s], W=960)
+cv = canvas(bg=GRAY); phone(cv, "g-reelmenu", 610, -560, 700); save(cv, "save-menu")
+row("save-steps", ["g-reel", "g-reelmenu", "g-reelcheck"], bg=GRAY)
+row("find-1", ["g-filter5", "g-date", "g-zoom7"], bg=GRAY)
+row("find-2", ["g-related", "g-fav", "g-sort"], bg=GRAY)
+row("manage", ["g-split1", "g-merge1", "g-move"], bg=GRAY)
 row("end", ["homemenu", "saved", "related", "cols"], w=400, gap=60)

@@ -58,11 +58,12 @@ img{-webkit-user-drag:none;user-select:none}
 .chip.on{border-color:#eff1f5;background:#eff1f5}
 .chip.dark{border-color:#000;background:#000;color:#fff}
 .chip svg{flex:none}
-.sec{display:flex;align-items:baseline;justify-content:space-between;padding:22px 16px 12px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:8px 16px 20px}   /* 컬렉션 줄이 맨 위, 그 아래 필터, 도구 줄 (사용자 시안 2026-12-22) */
+.sec .link{color:inherit;font-weight:500}
 .sec h2{font-size:15px;font-weight:700}
 .link{color:#4554d5;font-size:14px}
 /* 컬렉션 필터: 흰 알약. 고르면 맨 앞 알약에 붙고 체크가 생긴다 (움직임 참고: pixlpin.com/d/gooey-filter-chips-micro-interaction) */
-.gf{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.gf{margin-bottom:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
 .gf::-webkit-scrollbar{display:none}
 .gfin{position:relative;height:48px}
 .goo{position:absolute;inset:0;filter:url(#gooey)}
@@ -198,6 +199,13 @@ img{-webkit-user-drag:none;user-select:none}
 .nm input:focus{border-color:#4554d5}
 .nmc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .sheet .pri{display:block;width:100%;margin-top:16px}
+/* 옮길 컬렉션 고르기 */
+.mv p{padding:0 16px 8px;color:#737373;font-size:13px;line-height:18px}
+.mv button{display:flex;align-items:center;gap:12px;width:100%;height:60px;padding:0 16px;font-size:15px;text-align:left}
+.mv button:active{background:#f3f4f6}
+.mv .cv{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:#f2f2f2}
+.mv b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv small{color:#8e8e8e;font-size:13px}
 .undo{position:absolute;left:16px;right:16px;bottom:40px;z-index:28;display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;height:48px;border-radius:14px;background:#1f2226;color:#fff;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.2)}
 .undo span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .undo button{flex:none;height:44px;padding:0 8px;color:#a9b4ff;font-size:14px;font-weight:600}

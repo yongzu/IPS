@@ -4,11 +4,14 @@
 <style>*{margin:0}body{width:402px;height:874px;overflow:hidden;background:#fff}iframe{position:absolute;left:0;top:0;width:640px;height:960px;border:0}</style>
 <iframe id="f"></iframe>
 <script>
-const w = t => new Promise(r => setTimeout(r, t)), F = document.getElementById("f"), s = new URLSearchParams(location.search).get("s");
+const w = t => new Promise(r => setTimeout(r, t)), F = document.getElementById("f"), QS = new URLSearchParams(location.search), s = QS.get("s");
+// ?g=1 회색 화면: 사진과 영상 대신 회색 칸만 보인다(As-is, To-be 비교 이미지)
+const GRAY = `img:not([src$=".svg"]),.media video{visibility:hidden!important}.pimg{background:#d6d6d9!important}.tile:nth-child(5n+1),.cc:nth-child(5n+1) .cv{background:#dfdfe1!important}.tile:nth-child(5n+2),.tile:nth-child(5n+4),.cc:nth-child(5n+2) .cv,.cc:nth-child(5n+4) .cv{background:#d0d0d4!important}.tile:nth-child(5n+3),.tile:nth-child(5n),.cc:nth-child(5n+3) .cv,.cc:nth-child(5n) .cv{background:#e9e9ec!important}.media{background:#8f8f94!important}`;
 const FLAT = "body{display:block!important}.phone{position:absolute!important;left:0;top:0;max-height:none!important;height:874px!important;border-radius:0!important;box-shadow:none!important}*{scroll-behavior:auto!important}";
 const flat = d => { const c = d.createElement("style"); c.textContent = FLAT; d.head.appendChild(c); };
 const until = async f => { for (let i = 0; i < 200; i++) { try { const v = f(); if (v) return v; } catch (_) {} await w(50); } throw new Error("시간 초과: " + f); };
-const ready = (f, x) => until(() => { const d = f.contentDocument; return d && d.readyState !== "loading" && d.querySelector(x) && d; });
+const gray = d => { if (QS.has("g")) { const c = d.createElement("style"); c.textContent = GRAY; d.head.appendChild(c); } return d; };
+const ready = (f, x) => until(() => { const d = f.contentDocument; return d && d.readyState !== "loading" && d.querySelector(x) && d; }).then(gray);
 const load = async (u, x) => { F.src = u; const d = await ready(F, x); flat(d); return d; };
 const eager = d => d.querySelectorAll("img").forEach((i, k) => { if (k < 90) i.loading = "eager"; });
 let P, A, R;
@@ -23,19 +26,21 @@ const mergeTo = async step => { await manage(); click(A, "[data-act=csel]"); awa
 const splitTo = async step => { await manage(); click(A, "[data-act=csel]"); await w(150); col("디자인").click(); await w(120); click(A, "[data-act=split]"); await w(400); eager(A);
   [...A.querySelectorAll("#grid .tile")].slice(0, 7).filter((_, i) => i !== 2 && i !== 4).forEach(t => t.click()); await w(200);
   if (step > 1) { click(A, "[data-act=splitgo]"); await w(250); const i = q(A, "#nmIn"); i.value = "패키지"; i.dispatchEvent(new Event("input")); await w(150); } if (step > 2) { click(A, "[data-act=nmok]"); await w(500); hold(); } };
+const moveTo = async () => { await manage(); click(A, "[data-act=csel]"); await w(150); col("디자인").click(); await w(120); click(A, "[data-act=move]"); await w(400); eager(A);
+  [...A.querySelectorAll("#grid .tile")].slice(0, 6).filter((_, i) => i !== 2).forEach(t => t.click()); await w(200); click(A, "[data-act=movego]"); await w(400); };
 const DO = {
   home: async () => {}, homemenu: async () => { click(P, "#feed [data-act=save]"); await w(400); click(P, ".pop [data-c='2']"); await w(1600); },
   reel: reels,
   reelmenu: async () => { await reels(); click(R, "#save"); await w(1900); },
   reelcheck: async () => { await reels(); click(R, "#save"); await w(400); click(R, ".pop [data-c='2']"); click(R, ".pop [data-c='3']"); await w(1600); },
-  saved, filter: async () => { await saved(); await filter("디자인", "타이포그래피"); },
+  saved,
+  filter5: async () => { await saved(); await filter("디자인", "모션그래픽"); click(A, "[data-act=out]"); await w(300); eager(A); },
   date: async () => { await saved(); click(A, "[data-act=date]"); await w(400); },
-  zoom5: async () => { await saved(); click(A, "[data-act=out]"); await w(300); eager(A); },
   zoom7: async () => { await saved(); click(A, "[data-act=out]"); await w(200); click(A, "[data-act=out]"); await w(300); eager(A); },
   sort: async () => { await saved(); click(A, "[data-act=sort]"); await w(300); },
   fav: async () => { await saved(); click(A, "[data-act=fav]"); await w(300); q(A, "#scroll").scrollTop = 0; eager(A); },
   related: async () => { await saved(); A.querySelectorAll("#grid .tile")[6].click(); await w(500); eager(A); const b = q(A, "#post .scroll"), t = [...A.querySelectorAll("#feed *")].find(e => e.children.length < 3 && /같은 계정|비슷한/.test(e.textContent)); if (t) b.scrollTop += t.getBoundingClientRect().top - 470; await w(300); },
-  cols: manage, merge1: () => mergeTo(1), merge2: () => mergeTo(2), merge3: () => mergeTo(3), split1: () => splitTo(1), split2: () => splitTo(2), split3: () => splitTo(3),
+  cols: manage, merge1: () => mergeTo(1), merge2: () => mergeTo(2), merge3: () => mergeTo(3), split1: () => splitTo(1), split2: () => splitTo(2), split3: () => splitTo(3), move: moveTo,
 };
 (async () => {
   if (s === "asis") { // 지금 화면: 예전 프로토타입(커밋 41ab2ce)의 WK14/app 을 WK14/_old 에 잠시 꺼내 두고 찍은 것

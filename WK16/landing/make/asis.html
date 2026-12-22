@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>지금 인스타그램 화면 (회색)</title>
+<!-- 비교 이미지의 As-is. 지금 앱을 녹화한 화면(previous/1117/img 의 04, 10 과 사용자 캡처)의 구성과 자리를 따라 402x874 로 다시 그렸다. 사진은 회색 칸이다.
+     ?s=save 컬렉션에 추가 창 / find 저장됨 첫 화면 / manage 선택해서 옮기기. compare.sh 가 찍는다 -->
+<link rel="stylesheet" href="../../../WK14/app/app.css">
+<style>
+body{display:block;background:#fff}.phone{width:402px;height:874px;max-height:none;border-radius:0;box-shadow:none;--top:54px}.status,.home{display:block!important}
+.a0{background:#dfdfe1}.a1{background:#d0d0d4}.a2{background:#e9e9ec}
+.ph{display:block}.blue{color:#4554d5}
+/* 저장 */
+.save{background:#5f5f64}.save .status{background:none}.save .status img{filter:invert(1)}
+.vid{position:absolute;left:96px;top:62px;width:210px;height:280px;border-radius:12px;background:#8f8f94}
+.sh{position:absolute;inset:350px 0 0;border-radius:32px 32px 0 0;background:#fff}
+.sh .gr{position:absolute;left:184px;top:15px;width:34px;height:2px;background:#8e8e8e;border-radius:2px}
+.sh h4{display:flex;justify-content:space-between;padding:38px 16px 12px;font-size:15px;font-weight:700}.sh h4 span{font-size:14px;font-weight:500}
+.row{display:flex;align-items:center;gap:12px;height:72px;padding:0 16px}.row .ph{width:56px;height:56px;border-radius:10px}
+.row p{flex:1;font-size:14px;line-height:19px}.row small{display:block;color:#737373;font-size:13px}
+.row u{display:grid;place-items:center;width:23px;height:23px;border:1.5px solid #000;border-radius:50%;text-decoration:none;color:#fff}.row u.on{background:#000}
+/* 탐색 */
+.chips{display:flex;gap:8px;padding:0 16px;overflow:hidden}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:0 16px 4px}.col{display:flex;align-items:center;gap:12px;font-size:14px}.col .ph{width:56px;height:56px;border-radius:12px}.col b{display:block;font-weight:600}.col small{color:#737373;font-size:13px}
+/* 관리 */
+.big{padding:0 16px 14px}.big b{display:block;font-size:20px;font-weight:700}.big small{color:#737373;font-size:13px}
+.top .tb{z-index:1;font-size:14px}.top .tb+.tb,.top h1+.tb{margin-left:auto}
+.tile .o{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:22px;height:22px;border:1.5px solid #fff;border-radius:50%;color:#fff}.tile .o.on{background:#4a90e2}
+.two{position:absolute;inset:auto 0 0;z-index:5;display:flex;gap:14px;padding:12px 14px 48px;background:#fff}.two span{flex:1;height:44px;border-radius:12px;background:#f0f1f5;font-size:13px;font-weight:600;line-height:44px;text-align:center}
+</style></head><body><div class="phone" id="p"></div>
+<script src="../../../WK14/proto/kit.js"></script>
+<script>
+const s = new URLSearchParams(location.search).get("s"), K = KIT.icons || KIT, ph = i => `<i class="ph a${i % 3}"></i>`;
+const TK = '<svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1.2 4.6 4.5 7.8 10.8 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RI = '<svg class="ri" viewBox="0 0 15 17" fill="none"><rect width="15" height="17" rx="4.5" fill="#fff"/><path d="M5.4 5.6v5.8a.5.5 0 0 0 .76.43l4.7-2.9a.5.5 0 0 0 0-.86l-4.7-2.9a.5.5 0 0 0-.76.43Z" fill="#000"/></svg>';
+const ST = '<div class="status"><img src="../../../WK14/app/statusbar.svg" width="325" height="19"></div>', HOME = '<div class="home"></div>';
+const tile = (i, x = "") => `<span class="tile a${(i + (i / 3 | 0)) % 3}">${x}</span>`;
+const N = ["UXUI", "타이포그래피", "모션그래픽", "브랜딩", "제품디자인"];
+const V = {
+  save: () => `${ST}<div class="vid"></div><div class="sh"><i class="gr"></i><h4>컬렉션에 추가<span class="blue">새 컬렉션</span></h4>
+    <div class="row">${ph(1)}<p><b>저장됨</b><small>비공개 · <span class="blue">모두 보기</span></small></p><u class="on">${TK}</u></div>${N.map((n, i) => `<div class="row">${ph(i + 2)}<p>${n}<small>비공개</small></p><u></u></div>`).join("")}</div>${HOME}`,
+  find: () => `${ST}<header class="top"><span class="circ back">${K.chevL}</span><h1>저장됨</h1><span class="r"><span class="circ">${K.search}</span><span class="circ">${K.plus}</span></span></header><div class="scroll">
+    <div class="chips">${["모두", "컬렉션", "장편 영상", "시리즈", "릴스", "게시물", "오디오"].map((n, i) => `<span class="chip${i ? "" : " on"}">${n}</span>`).join("")}</div>
+    <div class="sec"><h2>컬렉션</h2><span class="link">모두 보기</span></div><div class="cols">${["디자인", ...N].slice(0, 4).map((n, i) => `<div class="col">${ph(i)}<span><b>${n}</b><small>비공개</small></span></div>`).join("")}</div>
+    <div class="sec"><h2>릴스 및 게시물</h2></div><div class="grid">${Array.from({ length: 12 }, (_, i) => tile(i, i % 4 === 1 ? "" : RI)).join("")}</div></div>${HOME}`,
+  manage: () => `${ST}<header class="top"><span class="tb blue">취소</span><h1>디자인</h1><span class="tb blue">모두 선택</span></header><div class="scroll"><div class="big"><b>디자인</b><small>저장된 게시물 103개</small></div>
+    <div class="grid">${Array.from({ length: 15 }, (_, i) => tile(i, `<i class="o${[1, 2, 3, 4].includes(i) ? " on" : ""}">${[1, 2, 3, 4].includes(i) ? TK : ""}</i>`)).join("")}</div></div><div class="two"><span>삭제</span><span>컬렉션으로 이동</span></div>${HOME}`,
+};
+document.getElementById("p").className = "phone " + s; document.getElementById("p").innerHTML = V[s]();
+</script></body></html>

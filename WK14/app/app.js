@@ -14,7 +14,8 @@
     cols: 3, sort: "new", favOnly: false,
     col: null, from: "",      // 새 화면: 들어가 있는 컬렉션과 온 곳(cview = 컬렉션 목록)
     f: [],                    // 필터로 고른 컬렉션(고른 순서). 비어 있으면 ALL
-    pick: null,               // 나누기: 고른 저장물(Set). null 이면 고르는 중이 아님
+    pick: null,               // 옮기기·나누기: 고른 저장물(Set). null 이면 고르는 중이 아님
+    job: "split",             // 고른 다음 할 일: move(옮기기) 또는 split(나누기)
     csel: null,               // 컬렉션 목록에서 고른 컬렉션(Set). null 이면 고르는 중이 아님
   };
   const $ = s => document.querySelector(s);
@@ -82,7 +83,7 @@
     const a = list();
     grid.style.setProperty("--cols", S.cols);
     grid.dataset.cols = S.cols;
-    if (!a.length) { grid.innerHTML = `<p class="empty">즐겨찾기한 저장물이 없어요</p>`; return; }
+    if (!a.length) { grid.innerHTML = `<p class="empty">${S.favOnly ? "즐겨찾기한 저장물이 없어요" : "저장물이 없어요"}</p>`; return; }
     const out = []; let cur = null, buf = [];
     const flush = () => { if (!cur) return; out.push(`<h3 class="mh" id="m-${cur}">${monthName(cur)}<small>${buf.length}개</small>${S.pick ? `<button class="link" data-mall="${cur}">${buf.every(it => S.pick.has(it.k)) ? "선택 해제" : "모두 선택"}</button>` : ""}</h3>`, ...buf.map(it => tileHTML(it, true)), `<i class="mgap"></i>`); };
     for (const it of a) { const mk = monthKey(it.d); if (mk !== cur) { flush(); cur = mk; buf = []; } buf.push(it); }
@@ -95,7 +96,7 @@
       `<button class="chip${S.sort === "old" ? " dark" : ""}" data-act="sort">${I.sort(S.sort === "old" ? "#fff" : "#000")}${S.sort === "old" ? "오래된 순" : "최근 저장순"}${I.caret(S.sort === "old" ? "#fff" : "#000")}</button>` +
       `<button class="chip${S.favOnly ? " dark" : ""}" data-act="fav">${I.star(S.favOnly)}즐겨찾기</button>` +
       `<span class="sp"></span>` +
-      `<span class="zoom"><button data-act="out" aria-label="작게" ${S.cols >= 7 ? "disabled" : ""}>${I.minus}</button><span>${S.cols}열</span><button data-act="in" aria-label="크게" ${S.cols <= 3 ? "disabled" : ""}>${I.plus}</button></span>`;
+      `<span class="zoom"><button data-act="in" aria-label="열 줄이기" ${S.cols <= 3 ? "disabled" : ""}>${I.minus}</button><span>${S.cols}열</span><button data-act="out" aria-label="열 늘리기" ${S.cols >= 7 ? "disabled" : ""}>${I.plus}</button></span>`;
   }
   function render() {
     S.f = S.f.filter(colOf);                                 // 합쳐지거나 나뉘어 없어진 컬렉션은 필터에서도 뺀다
@@ -157,7 +158,7 @@
     if (snap) for (const c of [main, ...chips.values()]) { c.x = c.tx; c.w = c.tw; c.vx = c.vw = 0; draw(c); }
     else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     const n = list().length, ds = String(n);                                       // 지금 보이는 개수. 숫자가 굴러가며 바뀐다
-    $("#gfN").parentElement.setAttribute("aria-label", `릴스 및 게시물 ${n}개`);
+    $("#gfN").parentElement.setAttribute("aria-label", `컬렉션, 게시물 ${n}개`);
     $("#gfN").querySelectorAll("i").forEach((el, k) => {
       const d = ds[k - (3 - ds.length)]; el.classList.toggle("no", d === undefined); el.firstElementChild.style.transform = `translateY(${-10 * (d || 0)}%)`;
     });
@@ -175,7 +176,7 @@
   const cview = $("#cview"), bar = $("#bar");
   function renderCols() {
     const sel = S.csel;
-    $("#cTtl").textContent = sel ? `${sel.size}개 선택됨` : "컬렉션";
+    $("#cTtl").textContent = sel ? `${sel.size}개 선택됨` : "컬렉션 관리";
     $("#cSel").textContent = sel ? "취소" : "선택";
     $("#cgrid").innerHTML = COLS.map(c => `<button class="cc${sel && sel.has(c.id) ? " on" : ""}" data-col="${c.id}" ${sel ? `aria-pressed="${sel.has(c.id)}"` : ""}><i class="cv">${cover(c)}${sel ? `<i class="ck">${CK}</i>` : ""}</i><b>${esc(c.n)}</b><small>${c.ks.length}개</small></button>`).join("");
     renderBar();
@@ -191,14 +192,18 @@
     render(); scroll.scrollTop = 0; if (f === "cview") openCols();
   }
 
-  // ---- 아래 단추 줄: 합치기·나누기 ----
+  // ---- 아래 단추 줄: 옮기기·나누기·합치기 ----
   function renderBar() {
     let h = "";
     if (!cview.hidden && S.csel) {
       const cs = [...S.csel].map(colOf), n = cs.length;
       const names = cs.map(c => esc(c.n));
-      const hint = n === 0 ? "합치려면 2개 이상, 나누려면 1개를 선택하세요" : n === 1 ? `${names[0]} → 둘로 나눈다` : `${names.slice(0, 3).join(" + ")}${n > 3 ? ` 외 ${n - 3}개` : ""} → 하나로 합친다`;
-      h = `<p>${hint}</p><div><button class="${n >= 2 ? "pri" : ""}" data-act="merge" ${n >= 2 ? "" : "disabled"}>합치기</button><button class="${n === 1 ? "pri" : ""}" data-act="split" ${n === 1 ? "" : "disabled"}>나누기</button></div>`;
+      const hint = n === 0 ? "옮기거나 나누려면 1개, 합치려면 2개 이상 선택하세요" : n === 1 ? `${names[0]}에서 옮기거나 나눈다` : `${names.slice(0, 3).join(" + ")}${n > 3 ? ` 외 ${n - 3}개` : ""} → 하나로 합친다`;
+      const one = n === 1 && cs[0].ks.length > 0, b = (act, on, label) => `<button class="${on ? "pri" : ""}" data-act="${act}" ${on ? "" : "disabled"}>${label}</button>`;
+      h = `<p>${hint}</p><div>${b("move", one, "옮기기")}${b("split", one, "나누기")}${b("merge", n >= 2, "합치기")}</div>`;
+    } else if (cview.hidden && S.pick && S.job === "move") {
+      const n = S.pick.size;
+      h = `<p>${n ? `${esc(colOf(S.col).n)}에서 ${n}개를 옮긴다` : "옮길 게시물을 선택하세요"}</p><div><button class="${n ? "pri" : ""}" data-act="movego" ${n ? "" : "disabled"}>다른 컬렉션으로 옮기기</button></div>`;
     } else if (cview.hidden && S.pick) {
       const n = S.pick.size, all = colOf(S.col).ks.length, ok = n > 0 && n < all;
       h = `<p>${n === 0 ? "새 컬렉션으로 옮길 게시물을 선택하세요" : n === all ? "모두 선택하면 나눌 수 없어요" : `${esc(colOf(S.col).n)} ${all - n}개 + 새 컬렉션 ${n}개`}</p><div><button class="${ok ? "pri" : ""}" data-act="splitgo" ${ok ? "" : "disabled"}>새 컬렉션으로 나누기</button></div>`;
@@ -247,7 +252,7 @@
       S.csel = null; renderCols(); render();
     });
   }
-  function startSplit(id, from) { if (S.col !== id) openCol(id, from); S.pick = new Set(); S.csel = null; const y = scroll.scrollTop; render(); scroll.scrollTop = y; }
+  function startPick(job, id, from) { if (S.col !== id) openCol(id, from); S.job = job; S.pick = new Set(); S.csel = null; const y = scroll.scrollTop; render(); scroll.scrollTop = y; }
   function split() {
     const src = colOf(S.col), ks = src.ks.filter(k => S.pick.has(k));
     nameSheet("새 컬렉션으로 나누기", `${esc(src.n)}에서 고른 게시물 ${ks.length}개를 옮겨요`, [], "", "나누기", name => {
@@ -257,6 +262,21 @@
       });
       S.col = null; S.from = ""; S.pick = null; S.favOnly = false; S.sort = "new"; render(); scroll.scrollTop = 0; openCols();   // 나뉜 두 컬렉션이 나란히 보이는 목록으로
     });
+  }
+
+  // 옮기기: 고른 게시물을 이미 있는 다른 컬렉션으로 보낸다. 받는 쪽에 이미 있던 것은 겹치지 않는다
+  function moveSheet() {
+    layer.innerHTML = `<div class="dim" data-act="close"><div class="sheet mv"><div class="grab"></div><h4>어디로 옮길까요?</h4><p>${esc(colOf(S.col).n)}에서 고른 게시물 ${S.pick.size}개</p>${COLS.filter(c => c.id !== S.col).map(c =>
+      `<button data-to="${c.id}"><i class="cv">${cover(c)}</i><b>${esc(c.n)}</b><small>${c.ks.length}개</small></button>`).join("")}</div></div>`;
+  }
+  function moveTo(id) {
+    const src = colOf(S.col), to = colOf(id), ks = src.ks.filter(k => S.pick.has(k));
+    closeLayer();
+    change(`${ks.length}개를 ${esc(ro(to.n))} 옮겼어요`, () => {
+      src.ks = src.ks.filter(k => !S.pick.has(k));
+      to.ks = [...new Set([...to.ks, ...ks])].sort((a, b) => a - b);
+    });
+    S.pick = null; const y = scroll.scrollTop; render(); scroll.scrollTop = y;   // 보던 컬렉션에 그대로 남는다
   }
 
   // 확대·축소: 맨 위에 보이던 칸이 그대로 위에 오게
@@ -317,7 +337,7 @@
   }
   function openColMenu(btn) {
     const p = phone.getBoundingClientRect(), c = btn.getBoundingClientRect();
-    layer.innerHTML = `<div class="clear" data-act="close"></div><div class="menu" style="right:16px;top:${c.bottom - p.top + 6}px"><button data-act="csplit">나누기</button><button data-act="cmerge">다른 컬렉션과 합치기</button></div>`;
+    layer.innerHTML = `<div class="clear" data-act="close"></div><div class="menu" style="right:16px;top:${c.bottom - p.top + 6}px"><button data-act="csplit">나누기</button><button data-act="cmerge">다른 컬렉션과 합치기</button><button data-act="cmove">옮기기</button></div>`;
   }
 
   // ---- 게시물 열기 ----
@@ -391,6 +411,7 @@
       return;
     }
     if (t.dataset.nm) { const i = $("#nmIn"); i.value = t.dataset.nm; i.dispatchEvent(new Event("input")); return; }
+    if (t.dataset.to) return moveTo(+t.dataset.to);
     if (t.dataset.f) return pickFilter(+t.dataset.f);
     if (t.dataset.col) {
       const id = +t.dataset.col;
@@ -427,11 +448,12 @@
       case "cback": if (S.csel) { S.csel = null; return renderCols(); } return closeCols();
       case "csel": S.csel = S.csel ? null : new Set(); return renderCols();
       case "cmenu": return openColMenu(t);
-      case "csplit": closeLayer(); return startSplit(S.col, S.from);
+      case "cmove": case "csplit": closeLayer(); if (!colOf(S.col).ks.length) return; return startPick(t.dataset.act.slice(1), S.col, S.from);
       case "cmerge": { const id = S.col; closeLayer(); S.col = null; S.from = ""; render(); openCols(); S.csel = new Set([id]); return renderCols(); }
       case "pcancel": { S.pick = null; const y = scroll.scrollTop; render(); scroll.scrollTop = y; return; }
       case "merge": return merge();
-      case "split": return startSplit([...S.csel][0], "cview");
+      case "move": case "split": return startPick(t.dataset.act, [...S.csel][0], "cview");
+      case "movego": return moveSheet();
       case "splitgo": return split();
       case "nmok": { const v = $("#nmIn").value.trim(), f = sheetDone; closeLayer(); sheetDone = null; if (v && f) f(v); return; }
       case "undo": return undo();
