@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>저장됨 (IPS WK14)</title>
-<link rel="stylesheet" href="app.css?v=12221141">
+<link rel="stylesheet" href="app.css?v=12221203">
 </head>
 <body>
 <!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 시안. 메타, 인스타그램과 관계없다(비공식). -->
@@ -26,7 +26,10 @@
     <div class="scroll" id="scroll">
       <!-- 컬렉션 필터: ALL + 컬렉션 이름. 여러 개 고르면 합쳐서 보인다. 알약은 app.js 가 만든다 -->
       <div class="gf" id="gf" role="group" aria-label="컬렉션 필터">
-        <button class="gl" id="gfAll" data-act="fall"><i class="gk"></i>ALL</button>
+        <div class="gfin" id="gfin">
+          <div class="goo" id="goo" aria-hidden="true"><i class="main"></i></div>
+          <button class="gl all" id="gfAll" data-act="fall"><i class="gk"></i><span>ALL</span></button>
+        </div>
       </div>
       <div class="sec"><h2>릴스 및 게시물<span class="cnt" id="gfN" aria-hidden="true"></span></h2><button class="link" data-act="cols">관리</button></div>
       <div class="tools" id="tools"></div>
@@ -61,11 +64,13 @@
   <div class="home" aria-hidden="true"></div>
 </div>
 
-<script src="../proto/embed.js?v=12221141"></script>
-<script src="../proto/kit.js?v=12221141"></script>  <!-- 아이콘: 앱 전체와 같은 것 -->
-<script src="../proto/squircle.js?v=12221141"></script>
-<script src="cols.js?v=12221141"></script>
-<script src="data.js?v=12221141"></script>
-<script src="app.js?v=12221141"></script>
+<!-- 물방울처럼 붙는 흰 알약: 흐리게 한 뒤 바깥 경계로 테두리 색을, 1px 안쪽 경계로 흰색을 자른다 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gooey" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9.5" result="line"/><feColorMatrix in="b" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 20 -11.5" result="in"/><feMerge><feMergeNode in="line"/><feMergeNode in="in"/></feMerge></filter></svg>
+<script src="../proto/embed.js?v=12221203"></script>
+<script src="../proto/kit.js?v=12221203"></script>  <!-- 아이콘: 앱 전체와 같은 것 -->
+<script src="../proto/squircle.js?v=12221203"></script>
+<script src="cols.js?v=12221203"></script>
+<script src="data.js?v=12221203"></script>
+<script src="app.js?v=12221203"></script>
 </body>
 </html>

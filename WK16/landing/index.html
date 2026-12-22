@@ -6,37 +6,34 @@
 <title>Saved &amp; Found</title>
 <meta name="description" content="저장부터 다시 찾기까지, 하나로 이어지는 인스타그램 저장됨">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="landing.css?v=10">
+<link rel="stylesheet" href="landing.css?v=11">
 </head>
 <body>
 <!-- 인스타그램 저장 기능 개선 콘셉트를 위한 수업용 페이지. 메타, 인스타그램과 관계없다(비공식).
-     이미지는 make/ 의 스크립트로 프로토타입 화면에서 만든다(make/build.py). 회색 칸이 남은 곳은 figcaption 을 지우고 <img src="img/파일" alt="설명"> 을 넣는다. 칸에 맞춰 잘려 채워진다. -->
+     이미지는 make/ 의 스크립트로 프로토타입 화면에서 만든다(make/build.py).
+     Concept 아래의 이미지는 사용자 지시로 비워 두었다. 다시 넣을 때는 칸 안에 <img src="img/파일" alt="설명"> 을 넣는다. data-img 는 전에 있던 파일 이름이다. -->
 <main>
   <div id="intro" data-nav="Intro">
-    <div class="hero"><figure class="im"><picture><source media="(max-width:900px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="새 저장됨 화면. 한 줄에 5개씩 보인다"></picture></figure><b>Saved<br>&amp; Found</b><p>Instagram Saved<br>Experience Redesign</p></div>
-    <header class="tx top">
-      <h1>Saved<br>&amp; Found</h1>
-      <div>
-        <h2>저장부터 다시 찾기까지,<br>하나로 이어지는 인스타그램 저장됨</h2>
-        <p>인스타그램 사용자는 나중에 다시 보기 위해 콘텐츠를 저장합니다. 그러나 저장한 콘텐츠는 한곳에 섞여 쌓이고, 필요한 순간에 다시 찾기 어렵습니다. Saved &amp; Found는 저장, 탐색, 관리를 하나의 흐름으로 연결해, 저장한 콘텐츠를 다시 찾아 쓸 수 있도록 돕는 저장됨 개선안입니다.</p>
-        <small>이름</small>
+    <header class="top">
+      <h1><svg id="logo" viewBox="-277 -78 554 156" role="img" aria-label="Saved &amp; Found"></svg></h1>
+      <div class="tx">
+        <div><h2>저장부터 다시 찾기까지,<br>하나로 이어지는 인스타그램 저장됨</h2><small>Instagram Saved Experience Redesign</small></div>
+        <div><p>인스타그램 사용자는 나중에 다시 보기 위해 콘텐츠를 저장합니다. 그러나 저장한 콘텐츠는 한곳에 섞여 쌓이고, 필요한 순간에 다시 찾기 어렵습니다. Saved &amp; Found는 저장, 탐색, 관리를 하나의 흐름으로 연결해, 저장한 콘텐츠를 다시 찾아 쓸 수 있도록 돕는 저장됨 개선안입니다.</p><small>조용주</small></div>
       </div>
     </header>
+    <figure class="im hero"><picture><source media="(max-width:900px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="새 저장됨 화면. 한 줄에 5개씩 보인다"></picture></figure>
   </div>
 
   <section id="background" data-nav="Background">
-    <div class="lab"><span>Background</span><span>01</span></div>
     <div class="tx"><h2>저장한 콘텐츠는<br>다시 쓰이고 있을까요?</h2><div><p>저장됨을 쓰는 인터뷰 참여자 6명 중 5명은 저장한 콘텐츠를 찾지 못한 경험이 있었습니다. 같은 6명 중 5명은 콘텐츠를 '전체'나 큰 컬렉션 하나에 몰아 두고 있었으며, 한 참여자의 컬렉션에는 많게는 580개가 쌓여 있었습니다.</p></div></div>
     <div class="im wall" role="img" aria-label="저장한 콘텐츠가 화면 가득 쌓인 모습" data-atlas="../motion/atlas.webp"></div>
     <div class="tx r"><div><p>인터뷰에 참여한 8명 모두 나에게 메시지 보내기, 화면 캡처 등 저장됨 밖의 방법을 함께 사용하고 있었습니다.</p></div></div>
     <div class="cyc"><ol><li><b>저장</b>현재 화면의 흐름을 끊고 싶지 않아, 기본 저장됨 폴더에만 저장합니다.</li><li><b>탐색</b>시간순으로만 저장된 3열 그리드에서 원하는 콘텐츠를 탐색하기 어렵습니다.</li><li><b>관리</b>선호하거나 자주 찾는 콘텐츠를 설정할 수 없고, 컬렉션에서 제외, 변경하거나 합치기 어렵습니다.</li></ol><p><span>섞인 컬렉션에 다시 저장</span></p></div>
   </section>
   <section id="problem" data-nav="Problem">
-    <div class="lab"><span>Problem</span><span>02</span></div>
     <div class="tx"><h2>저장은 한순간이 아니라,<br>세 단계로 이어지는 흐름</h2><div><p>저장됨은 저장 버튼을 누르는 순간에 끝나는 기능이 아닙니다. 콘텐츠를 저장하고, 다시 탐색하고, 쌓인 컬렉션을 관리하는 과정까지 모두 저장됨의 흐름 안에 있습니다.</p><p>한곳에 섞인 콘텐츠는 탐색을 어렵게 하고, 관리하지 못한 컬렉션에는 새로운 저장이 다시 쌓입니다. 한 단계만 고쳐서는 이 반복이 끊어지지 않습니다.</p></div></div>
   </section>
   <section id="research" data-nav="Research">
-    <div class="lab"><span>Research</span><span>03</span></div>
     <div class="tx"><h2>조사에서 솔루션까지</h2><div><p>문헌 조사, 휴리스틱 평가, 저장 서비스 25곳의 사례 조사, 8명의 심층 인터뷰를 진행하고 전문가의 피드백을 받았습니다. 각 조사에서 발견한 사실을 저장, 탐색, 관리의 세 단계로 묶어 핵심 인사이트를 도출했습니다.</p></div></div>
     <div class="panel tall"><div class="map" aria-label="조사 다섯 가지에서 나온 발견을 저장, 탐색, 관리의 인사이트 세 가지로 묶고, 하나의 솔루션으로 잇는 도식">
       <div class="row"><section class="card"><h4><i>A</i>Desk Research<small>문헌 조사</small></h4><ul><li class="tag"><b>탐색</b><span>검색보다 둘러보며 찾기</span></li><li class="tag"><b>탐색</b><span>작은 단서로 좁혀 찾기</span></li></ul></section>
@@ -68,58 +65,56 @@
     <figure class="im"><img src="img/flow.webp" alt="저장, 탐색, 관리의 새 화면을 나란히 놓은 모습" loading="lazy"></figure>
   </section>
   <section id="concept" data-nav="Concept">
-    <div class="lab"><span>Concept</span><span>04</span></div>
     <div class="tx"><h2>Saved &amp; Found,<br>저장한 것을 다시 찾는 경험</h2><div><p>분실물 보관소를 뜻하는 Lost &amp; Found에서 이름을 가져왔습니다. 잃어버린 것을 찾는 곳이 아니라, 저장한 것을 다시 찾는 곳이라는 의미입니다. 저장됨을 콘텐츠가 쌓이기만 하는 보관함에서, 필요할 때 다시 꺼내 쓰는 공간으로 바꿉니다.</p></div></div>
     <div class="im film"><canvas data-sfmotion="../motion/atlas.webp" role="img" aria-label="저장 아이콘이 카드로 쌓이고, 돋보기로 한 장을 찾아 Saved &amp; Found 이름이 되는 모션그래픽"></canvas></div>
     <figure class="im x2"><img src="img/concept-all.webp" alt="프로토타입 화면 모음" loading="lazy"></figure>
     <div class="tx"><h2>가볍게 저장하고,<br>단서로 찾고, 다듬습니다</h2><div><p>가볍게 저장하고, 단서로 찾고, 찾기 쉽게 다듬는 과정이 이어지면서 저장과 탐색의 경험이 함께 개선됩니다.</p></div></div>
   </section>
   <section id="save" data-nav="Save">
-    <div class="lab"><span>Save</span><span>05</span></div>
-    <figure class="im"><img src="img/save-menu.webp" alt="릴스 화면의 저장 버튼 옆에 열린 컬렉션 메뉴" loading="lazy"></figure>
+    <figure class="im" data-img="save-menu.webp"></figure>
     <div class="tx one"><h2>보던 화면에서<br>바로 끝나는 저장</h2></div>
-    <figure class="im"><img src="img/save-steps.webp" alt="저장하기 전, 저장 직후 열린 컬렉션 메뉴와 알림, 컬렉션 두 개를 체크한 화면" loading="lazy"></figure>
+    <figure class="im" data-img="save-steps.webp"></figure>
     <div class="tx mid"><div><p>저장 버튼을 누르면 콘텐츠가 기본 저장됨에 바로 저장됩니다. 동시에 버튼 옆에 컬렉션 메뉴가 나타나며, 원하는 컬렉션을 체크해 함께 담을 수 있습니다. 컬렉션은 여러 개를 고를 수 있고, 고르지 않아도 저장은 유지됩니다.</p><p>메뉴는 보던 화면 위에 겹쳐 여는 오버레이로 만들었습니다. 다른 화면으로 나가지 않고, 보던 흐름이 끊기지 않도록 하기 위해서입니다.</p><p>저장하면 화면 위에 알림이 나타납니다. 알림의 보기를 누르면 방금 담은 컬렉션으로 바로 이동합니다.</p></div></div>
   </section>
   <section id="find" data-nav="Find">
-    <div class="lab"><span>Find</span><span>06</span></div>
     <div class="tx"><h2>기억나는 단서에서<br>시작하는 탐색</h2><div><p>저장됨 화면에 여섯 가지 탐색 방법을 함께 적용했습니다. 기억나는 단서에 따라 고르거나 겹쳐 쓸 수 있습니다.</p></div></div>
-    <figure class="im"><img src="img/find-1.webp" alt="새 저장됨 화면 세 개: 컬렉션 두 개를 고른 필터, 날짜로 이동 창, 7열로 본 화면" loading="lazy"></figure>
+    <figure class="im" data-img="find-1.webp"></figure>
     <ol class="tri" start="1"><li><h3><sup>1</sup> 컬렉션 필터</h3><p>컬렉션을 여러 개 골라 한 화면에서 함께 봅니다.</p></li><li><h3><sup>2</sup> 날짜로 이동</h3><p>달을 선택하면 그 무렵 저장한 콘텐츠로 이동합니다.</p></li><li><h3><sup>3</sup> 확대·축소</h3><p>한 줄에 3개, 5개, 7개로 바꾸며 한눈에 훑어봅니다.</p></li></ol>
-    <figure class="im"><img src="img/find-2.webp" alt="새 저장됨 화면 세 개: 게시물 아래 관련 저장물, 즐겨찾기만 모아 본 화면, 정렬 메뉴" loading="lazy"></figure>
+    <figure class="im" data-img="find-2.webp"></figure>
     <ol class="tri" start="4"><li><h3><sup>4</sup> 관련 저장물</h3><p>같은 계정, 비슷한 시기에 저장한 콘텐츠를 이어서 봅니다.</p></li><li><h3><sup>5</sup> 즐겨찾기</h3><p>다시 볼 콘텐츠를 표시하고, 표시한 것만 모아 봅니다.</p></li><li><h3><sup>6</sup> 정렬</h3><p>오래전에 저장한 콘텐츠부터 볼 수 있습니다.</p></li></ol>
   </section>
   <section id="manage" data-nav="Manage">
-    <div class="lab"><span>Manage</span><span>07</span></div>
     <div class="tx"><h2>컬렉션 단위로<br>다듬는 관리</h2><div><p>한번 섞인 컬렉션도 필요할 때 다시 정리할 수 있습니다. 콘텐츠를 하나씩 옮기는 대신, 컬렉션을 통째로 합치거나 필요한 것만 골라 나눕니다. 잘못 바꾼 것은 바로 되돌릴 수 있습니다.</p></div></div>
-    <figure class="im"><img src="img/manage.webp" alt="컬렉션 목록 화면" loading="lazy"></figure>
+    <figure class="im" data-img="manage.webp"></figure>
     <div class="tx one"><h2><sup>1</sup> 합치기</h2></div>
-    <figure class="im"><img src="img/merge.webp" alt="컬렉션 두 개 선택, 이름 정하기, 합쳐진 목록" loading="lazy"></figure>
+    <figure class="im" data-img="merge.webp"></figure>
     <div class="tx r"><div><h3>비슷한 컬렉션이 여러 개일 때</h3><p>비슷한 컬렉션을 선택해 하나로 합칩니다. 이름은 원래 컬렉션에서 고르거나 새로 지을 수 있습니다.</p></div></div>
     <div class="tx one"><h2><sup>2</sup> 나누기</h2></div>
-    <figure class="im"><img src="img/split.webp" alt="옮길 콘텐츠 고르기, 새 컬렉션 이름 정하기, 나뉜 목록" loading="lazy"></figure>
+    <figure class="im" data-img="split.webp"></figure>
     <div class="tx r"><div><h3>한 컬렉션에 너무 많이 섞였을 때</h3><p>한 컬렉션에서 필요한 콘텐츠를 골라 새 컬렉션으로 나눕니다. 같은 달에 저장한 콘텐츠는 한꺼번에 선택할 수 있습니다.</p></div></div>
   </section>
   <section id="compare" data-nav="Compare">
-    <div class="lab"><span>Compare</span><span>08</span></div>
-    <div class="pair"><figure class="im"><figcaption>지금: 컬렉션에 추가 창<small>As-is, 960 × 1080</small></figcaption></figure><figure class="im"><img src="img/to-save.webp" alt="새 화면: 릴스에서 저장하고 컬렉션을 체크" loading="lazy"></figure></div>
+    <div class="pair"><figure class="im"></figure><figure class="im" data-img="to-save.webp"></figure></div>
     <div class="tx"><h2>저장</h2><div><p><b>As-is</b> 아래에서 올라온 창이 보던 화면을 줄입니다.</p><p><b>To-be</b> 저장 버튼 옆에 작은 컬렉션 메뉴가 열립니다.</p></div></div>
-    <div class="pair"><figure class="im"><img src="img/as-find.webp" alt="지금 화면: 저장됨" loading="lazy"></figure><figure class="im"><img src="img/to-find.webp" alt="새 화면: 저장됨" loading="lazy"></figure></div>
+    <div class="pair"><figure class="im" data-img="as-find.webp"></figure><figure class="im" data-img="to-find.webp"></figure></div>
     <div class="tx"><h2>탐색</h2><div><p><b>As-is</b> 한 줄에 3개씩, 최근 저장순으로 보여 줍니다.</p><p><b>To-be</b> 컬렉션 필터, 달별 구분, 3·5·7열 보기, 정렬, 즐겨찾기, 관련 저장물로 좁혀 갑니다.</p></div></div>
-    <div class="pair"><figure class="im"><figcaption>지금: 컬렉션으로 이동<small>As-is, 960 × 1080</small></figcaption></figure><figure class="im"><img src="img/to-manage.webp" alt="새 화면: 컬렉션 합치기" loading="lazy"></figure></div>
+    <div class="pair"><figure class="im"></figure><figure class="im" data-img="to-manage.webp"></figure></div>
     <div class="tx"><h2>관리</h2><div><p><b>As-is</b> 콘텐츠를 골라 다른 컬렉션으로 옮기려면 약 10번 눌러야 합니다.</p><p><b>To-be</b> 컬렉션을 통째로 합치거나, 필요한 것만 골라 나눕니다.</p></div></div>
-    <figure class="im"><img src="img/end.webp" alt="저장부터 관리까지의 새 화면 네 개" loading="lazy"></figure>
+    <figure class="im" data-img="end.webp"></figure>
     <div class="tx r"><div><p>새 화면을 직접 눌러 볼 수 있습니다.</p><a class="go" href="../../WK14/proto/">프로토타입 열기</a></div></div>
   </section>
   <footer>
     <b>Designed By</b>
-    <div class="who"><div><figure class="im card"><figcaption>프로필<small>252 × 337</small></figcaption></figure><p><b>이름</b>역할</p></div></div>
+    <div class="who"><div><figure class="im card"></figure><p><b>조용주</b>역할</p></div></div>
     <dl><dt>Tutor</dt><dd>이름</dd></dl>
     <dl><dt>Thanks to</dt><dd>인터뷰에 참여해 주신 분들</dd></dl>
     <p class="note">수업에서 만든 비공식 콘셉트이며 Meta, 인스타그램과 관계없습니다.</p>
   </footer>
 </main>
 <nav class="pill" id="pill" aria-label="구간"><a href="#intro" class=on>Intro</a><a href="#background">Background</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#concept">Concept</a><a href="#save">Save</a><a href="#find">Find</a><a href="#manage">Manage</a><a href="#compare">Compare</a></nav>
+<script src="../motion/kit.js"></script>
+<script src="../motion/logo.js"></script>
+<script>SFLogo.once(document.getElementById("logo"));</script>
 <script src="../motion/wall.js"></script>
 <script src="../motion/motion.js"></script>
 <script>

@@ -32,10 +32,9 @@ def row(name, shots, w=420, gap=120, y=None, h=1080, bg=BG, W=1920):
     save(cv, name)
 
 OUT.mkdir(exist_ok=True)
-# 첫 화면. 아래 양쪽에 글이 올라가므로 폰은 가운데
-row("hero", ["zoom5"], w=620, h=1800, y=190)
-cv = canvas(1080, 1350); phone(cv, "zoom5", 270, 90, 540)       # 폰 화면용: 제목이 폰 위에 얹혀서 아래를 바탕색으로 덮는다
-f = Image.linear_gradient("L").resize((cv.width, px(260))); cv.paste(BG, (0, px(800)), f); cv.paste(BG, (0, px(1060), cv.width, cv.height)); save(cv, "hero-m")
+# 로고 아래 첫 이미지. 위에 글자를 얹지 않는다
+row("hero", ["zoom5"], w=620, h=1800)
+row("hero-m", ["zoom5"], w=540, h=1350, W=1080)                  # 폰 화면용
 row("flow", ["reelcheck", "filter", "merge1"])
 # 세로로 긴 모음: 세 줄을 어긋나게
 cv = canvas(1920, 2160); w = 540; ph = w * 874 / 402; x0 = (1920 - 3 * w - 2 * 80) / 2

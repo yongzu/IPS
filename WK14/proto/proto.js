@@ -282,18 +282,14 @@
   }
   function openPop(btn) {
     popArt = btn.closest(".fp");
-    const pr = phone.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    const pr = phone.getBoundingClientRect(), br = (btn.querySelector("svg") || btn).getBoundingClientRect();
     const sc = pr.width / phone.offsetWidth || 1;                  // 폰이 줄어 보일 때(높이 제한) 배율
     const cy = (br.top + br.height / 2 - pr.top) / sc, left = (br.left - pr.left) / sc;
-    // 릴스처럼 아이콘 왼쪽에 붙이고 아래 끝은 아이콘 가운데보다 20px 아래. 위로 넘치면 내린다
-    const bottom = Math.max(Math.min(phone.offsetHeight - (cy + 20), phone.offsetHeight - 323 - 60), 12);
+    // 릴스처럼 아이콘 왼쪽에 붙이고 (사이 21) 아래 끝은 아이콘 아래 끝에서 36px 아래(피그마). 위로 넘치면 내린다
+    const bottom = Math.max(Math.min(phone.offsetHeight - (cy + 48), phone.offsetHeight - SaveMenu.H - 60), 12);
     layer.innerHTML = `<div class="shield" data-act="shield"></div>
-      <div class="pop" role="group" aria-label="컬렉션에 추가" style="left:${Math.max(8, left - 10 - 152)}px;bottom:${bottom}px"><div class="list">
-        ${`<button class="m new" type="button"><i class="cpl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 .75v12.5M.75 7h12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></i><span>새 컬렉션</span></button>`}
-        ${COLS.map((n, i) => `<button class="m c" type="button" role="checkbox" aria-checked="false" data-c="${i}"><i class="ck"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1.2 4.6 4.5 7.8 10.8 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>${n}</span></button>`).join("")}
-      </div></div>`;
-    const list = layer.querySelector(".list");
-    list.addEventListener("scroll", () => list.parentNode.classList.toggle("end", list.scrollTop + list.clientHeight > list.scrollHeight - 8));
+      <div class="pop light" role="group" aria-label="컬렉션에 추가" style="left:${Math.max(8, left - 21 - SaveMenu.W)}px;bottom:${bottom}px">${SaveMenu.html(COLS)}</div>`;
+    SaveMenu.open(layer.querySelector(".pop"));
   }
   function closePop() { if (popArt) SaveToast.release(); layer.innerHTML = ""; popArt = null; }
 

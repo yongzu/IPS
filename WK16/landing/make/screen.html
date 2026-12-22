@@ -24,10 +24,10 @@ const splitTo = async step => { await manage(); click(A, "[data-act=csel]"); awa
   [...A.querySelectorAll("#grid .tile")].slice(0, 7).filter((_, i) => i !== 2 && i !== 4).forEach(t => t.click()); await w(200);
   if (step > 1) { click(A, "[data-act=splitgo]"); await w(250); const i = q(A, "#nmIn"); i.value = "패키지"; i.dispatchEvent(new Event("input")); await w(150); } if (step > 2) { click(A, "[data-act=nmok]"); await w(500); hold(); } };
 const DO = {
-  home: async () => {}, homemenu: async () => { click(P, "#feed [data-act=save]"); await w(400); click(P, ".pop [data-c='2']"); await w(300); },
+  home: async () => {}, homemenu: async () => { click(P, "#feed [data-act=save]"); await w(400); click(P, ".pop [data-c='2']"); await w(1600); },
   reel: reels,
-  reelmenu: async () => { await reels(); click(R, "#save"); await w(500); },
-  reelcheck: async () => { await reels(); click(R, "#save"); await w(400); click(R, ".pop [data-c='2']"); click(R, ".pop [data-c='3']"); await w(300); },
+  reelmenu: async () => { await reels(); click(R, "#save"); await w(1900); },
+  reelcheck: async () => { await reels(); click(R, "#save"); await w(400); click(R, ".pop [data-c='2']"); click(R, ".pop [data-c='3']"); await w(1600); },
   saved, filter: async () => { await saved(); await filter("디자인", "타이포그래피"); },
   date: async () => { await saved(); click(A, "[data-act=date]"); await w(400); },
   zoom5: async () => { await saved(); click(A, "[data-act=out]"); await w(300); eager(A); },

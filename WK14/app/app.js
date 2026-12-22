@@ -114,35 +114,61 @@
   }
 
   // ---- 컬렉션 필터 ----
-  // 흰 알약. 고른 알약에는 체크가 붙고, 여러 개 고르면 그 컬렉션들이 함께 보인다. ALL 을 누르면 모두 풀린다
-  const gf = $("#gf"), gfAll = $("#gfAll"), chips = new Map();                    // 컬렉션 id → 단추
+  // 고른 알약은 맨 앞 알약(ALL) 안으로 미끄러져 들어가 붙고 체크가 생긴다. 다시 누르면 떨어져 나온다. ALL 을 누르면 모두 풀린다
+  // 흰 모양(#goo, 물방울 효과)과 글자 단추(.gl)를 따로 두고 같은 자리로 옮긴다
+  const gf = $("#gf"), goo = $("#goo"), gfin = $("#gfin"), gfAll = $("#gfAll"), chips = new Map();   // 컬렉션 id → { b: 단추, i: 모양 }
+  const X0 = 16, GAP = 8, LAP = 8;                                                // 왼쪽 여백, 알약 사이, 붙었을 때 겹치는 폭
   $("#gfN").innerHTML = [0, 1, 2].map(() => `<i><u>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].join("<br>")}</u></i>`).join("");
   gfAll.firstElementChild.innerHTML = CK;
+  const still = matchMedia("(prefers-reduced-motion:reduce)");
+  let raf = 0, last = 0;
+  const main = { x: X0, tx: X0, vx: 0, w: 0, tw: 0, vw: 0, i: goo.firstElementChild };
+  const draw = c => { const t = `translateX(${c.x.toFixed(2)}px)`; c.i.style.transform = t; c.i.style.width = Math.max(0, c.w).toFixed(2) + "px"; if (c.b) c.b.style.transform = t; };
+  // 자리와 폭을 용수철처럼 옮긴다. 모양과 글자가 늘 같은 자리에 있게 직접 계산한다
+  function tick(now) {
+    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now; let busy = false;
+    for (const c of [main, ...chips.values()]) {
+      for (const [p, t, v] of [["x", "tx", "vx"], ["w", "tw", "vw"]]) {
+        c[v] += ((c[t] - c[p]) * 240 - c[v] * 25) * dt; c[p] += c[v] * dt;
+        if (Math.abs(c[t] - c[p]) < .1 && Math.abs(c[v]) < 2) { c[p] = c[t]; c[v] = 0; } else busy = true;
+      }
+      draw(c);
+    }
+    raf = busy ? requestAnimationFrame(tick) : 0;
+  }
+  const chipW = (b, on) => b.lastElementChild.offsetWidth + (on ? 46 : 28);        // 글자 + 양쪽 14, 고르면 체크 18 만큼 넓어진다
   function renderFilter() {
     if (S.col) return;
-    for (const [id, b] of chips) if (!colOf(id)) { b.remove(); chips.delete(id); }
-    for (const c of COLS) {
-      let b = chips.get(c.id);
-      if (!b) { b = document.createElement("button"); b.className = "gl"; b.dataset.f = c.id; b.innerHTML = `<i class="gk">${CK}</i>${esc(c.n)}`; chips.set(c.id, b); }
-      if (gf.children[COLS.indexOf(c) + 1] !== b) gf.insertBefore(b, gf.children[COLS.indexOf(c) + 1] || null);
-      const on = S.f.includes(c.id); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    const snap = !main.w || still.matches;                                         // 처음에는 움직이지 않고 제자리에 놓는다
+    for (const [id, c] of chips) if (!colOf(id)) { c.b.remove(); c.i.remove(); chips.delete(id); }
+    for (const c of COLS) if (!chips.has(c.id)) {
+      const b = document.createElement("button"), i = document.createElement("i");
+      b.className = "gl"; b.dataset.f = c.id; b.innerHTML = `<i class="gk">${CK}</i><span>${esc(c.n)}</span>`; gfin.appendChild(b); goo.appendChild(i);
+      chips.set(c.id, { b, i, x: main.x + main.w, tx: 0, vx: 0, w: chipW(b, false), tw: 0, vw: 0 });
     }
-    gfAll.classList.toggle("on", !S.f.length); gfAll.setAttribute("aria-pressed", !S.f.length); gfAll.setAttribute("aria-label", "전체 보기");
+    const any = S.f.length > 0, put = (c, x, on) => { c.tx = x; c.tw = chipW(c.b, on); c.b.classList.toggle("on", on); c.b.setAttribute("aria-pressed", on); return x + c.tw; };
+    gfAll.classList.toggle("on", !any); gfAll.classList.toggle("sel", any); gfAll.setAttribute("aria-pressed", !any); gfAll.setAttribute("aria-label", "전체 보기");
+    main.i.classList.toggle("sel", any);
+    let x = X0 + chipW(gfAll, !any);
+    for (const id of S.f) x = put(chips.get(id), x - LAP, true);
+    main.tw = x - X0; x += GAP;
+    for (const c of COLS) if (!S.f.includes(c.id)) x = put(chips.get(c.id), x, false) + GAP;
+    gfin.style.width = x - GAP + X0 + "px";
+    if (snap) for (const c of [main, ...chips.values()]) { c.x = c.tx; c.w = c.tw; c.vx = c.vw = 0; draw(c); }
+    else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     const n = list().length, ds = String(n);                                       // 지금 보이는 개수. 숫자가 굴러가며 바뀐다
     $("#gfN").parentElement.setAttribute("aria-label", `릴스 및 게시물 ${n}개`);
     $("#gfN").querySelectorAll("i").forEach((el, k) => {
       const d = ds[k - (3 - ds.length)]; el.classList.toggle("no", d === undefined); el.firstElementChild.style.transform = `translateY(${-10 * (d || 0)}%)`;
     });
   }
-  // 고른 알약이 화면 안에 보이게
-  function showChip(id, how) {
-    const b = chips.get(id); if (!b) return;
-    const l = b.offsetLeft - gf.offsetLeft, r = l + b.offsetWidth + 24, w = gf.clientWidth;
-    if (l - 16 < gf.scrollLeft) gf.scrollTo({ left: l - 16, behavior: how }); else if (r + 16 > gf.scrollLeft + w) gf.scrollTo({ left: r + 16 - w, behavior: how });
-  }
+  new ResizeObserver(() => renderFilter()).observe(gf);                            // 숨어 있다가 열리거나 폭이 바뀌면 글자 폭을 다시 잰다
+  document.fonts.ready.then(() => renderFilter());
+  // 고른 알약들이 붙은 자리의 오른쪽 끝이 화면 안에 보이게
+  const showPicked = how => gf.scrollTo({ left: Math.max(0, X0 + main.tw - gf.clientWidth + 60), behavior: how });
   function pickFilter(id) {
     S.f = S.f.includes(id) ? S.f.filter(o => o !== id) : [...S.f, id];
-    renderFilter(); renderTools(); renderGrid(); showChip(id, "smooth");
+    renderFilter(); renderTools(); renderGrid(); showPicked("smooth");
   }
 
   // ---- 컬렉션 목록 ----
@@ -431,7 +457,7 @@
   function openAt(names) {
     closeLayer(); if (!post.hidden) backPost();
     Object.assign(S, { col: null, from: "", pick: null, csel: null, favOnly: false, sort: "new", f: COLS.filter(c => names.includes(c.n)).map(c => c.id) });
-    cview.hidden = true; render(); scroll.scrollTop = 0; gf.scrollLeft = 0; if (S.f.length) showChip(S.f[0], "auto");
+    cview.hidden = true; render(); scroll.scrollTop = 0; showPicked("auto");
   }
   addEventListener("message", e => {
     const d = e.data; if (!d || d.ips !== "saved") return;

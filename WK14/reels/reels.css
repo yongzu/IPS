@@ -94,19 +94,8 @@ html.solo .cbar{display:block}
 html.solo .tabbar{display:none}
 .homebar{left:129.3px;bottom:8.5px;width:143.5px;height:4.5px;border-radius:2.25px;background:#fff;z-index:2}
 
-/* 컬렉션 메뉴 (피그마 C안_5 3444:16703 — 152x323 r14 #191c1f, 줄 44, 원 18). 오른쪽 체크 원 20은 지금 앱의 '컬렉션에 추가' 시트에서 가져왔다 */
-.pop{right:61px;bottom:165.5px;width:152px;height:323px;border-radius:14px;background:#191c1f;color:#e9eaea;overflow:hidden;
-  transform-origin:100% 90%;animation:popin .16s ease-out}
-@keyframes popin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-.pop .list{position:absolute;inset:0;padding:6px 0 12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-.pop .list::-webkit-scrollbar{display:none}
-.pop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:87px;background:linear-gradient(rgba(25,28,31,0),rgba(25,28,31,.92));pointer-events:none;transition:opacity .15s}
-.pop.end::after{opacity:0}
-.pop .m{display:flex;align-items:center;width:100%;height:44px;padding:0 14px 0 16px;color:inherit;font-size:13px;font-weight:400;line-height:17px;text-align:left;white-space:nowrap}
-.pop .m span{flex:1}
-.pop .cpl,.pop .ck{flex:none;width:20px;height:20px;margin-right:8px;display:grid;place-items:center}
-.pop .ck{border-radius:50%;box-shadow:inset 0 0 0 1.5px #7b8087;color:transparent}
-.pop .m[aria-checked=true] .ck{background:#fff;box-shadow:none;color:#191c1f}
+/* 컬렉션 메뉴의 자리. 모양은 ../proto/savemenu.js. 피그마 3827:9054 의 화면 좌표 그대로: x101 y436 (402x874 에서 오른쪽 62, 아래 107) */
+.pop{right:62px;bottom:107px}
 .shield{position:absolute;inset:0;z-index:0;pointer-events:auto}
 
 /* 앱(WK14/proto) 안에 끼워 넣을 때. embed.js 가 클래스를 단다 */

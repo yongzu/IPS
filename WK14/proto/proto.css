@@ -354,20 +354,9 @@ html.framed #s-chat{--cb:42.5px}
 [data-k]{display:block}
 [data-k] svg{width:100%;height:100%}
 
-/* 새 화면: 컬렉션 메뉴 (WK14/reels 와 같은 치수 152x323 r14. 흰 화면이라 흰 바탕에 검은 체크) */
+/* 컬렉션 메뉴의 자리. 모양은 savemenu.js(릴스와 같은 것). 흰 화면이라 흰 유리에 검은 글자 */
 .layer:empty{display:none}
 .shield{position:absolute;inset:0;z-index:30}
-.pop{position:absolute;z-index:31;width:152px;height:323px;border-radius:14px;background:#fff;color:#0c1014;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.06);
-  transform-origin:100% 90%;animation:popin .16s ease-out}
-@keyframes popin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-.pop .list{position:absolute;inset:0;padding:6px 0 12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-.pop .list::-webkit-scrollbar{display:none}
-.pop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:87px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.92));pointer-events:none;transition:opacity .15s}
-.pop.end::after{opacity:0}
-.pop .m{display:flex;align-items:center;width:100%;height:44px;padding:0 14px 0 16px;color:inherit;font-size:13px;font-weight:400;line-height:17px;text-align:left;white-space:nowrap}
-.pop .m span{flex:1}
-.pop .cpl,.pop .ck{flex:none;width:20px;height:20px;margin-right:8px;display:grid;place-items:center}
-.pop .ck{border-radius:50%;box-shadow:inset 0 0 0 1.5px #6f7680;color:transparent}
-.pop .m[aria-checked=true] .ck{background:#0c1014;box-shadow:none;color:#fff}
+.pop{z-index:31}
 
 /* 저장됨에서 합치기·나누기 단추 줄이 떠 있을 때(app.js) 화면 고르기를 숨긴다 */
